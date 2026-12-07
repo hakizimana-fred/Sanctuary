@@ -1,0 +1,74 @@
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/jetbrains-mono/400.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tokens are space-separated RGB triplets so Tailwind opacity modifiers work.
+   Semantic roles: obsidian = app bg, midnight = panel bg, charcoal = raised surface,
+   ivory = primary text, line = hairline border. */
+:root, :root[data-theme="dark"] {
+  --obsidian: 10 10 13;
+  --midnight: 16 17 22;
+  --charcoal: 23 23 29;
+  --gold: 198 165 107;
+  --bronze: 140 117 80;
+  --ivory: 232 224 210;
+  --forest: 38 58 48;
+  --slate: 110 118 132;
+  --parchment: 214 202 178;
+  --line: 232 224 210;
+  --line-alpha: 0.09;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --obsidian: 244 239 229;
+  --midnight: 250 247 240;
+  --charcoal: 236 230 218;
+  --gold: 138 104 48;
+  --bronze: 120 96 56;
+  --ivory: 32 29 24;
+  --forest: 52 82 66;
+  --slate: 92 98 110;
+  --parchment: 70 60 44;
+  --line: 32 29 24;
+  --line-alpha: 0.12;
+  color-scheme: light;
+}
+
+html { font-size: calc(16px * var(--font-scale, 1)); }
+body { @apply bg-obsidian text-ivory font-sans antialiased; overflow: hidden; }
+
+.glass {
+  background: linear-gradient(180deg, rgb(var(--midnight) / 0.78), rgb(var(--midnight) / 0.6));
+  border: 1px solid rgb(var(--line) / var(--line-alpha));
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.25);
+  backdrop-filter: blur(16px) saturate(120%);
+}
+.scripture { @apply font-serif; font-size: 1.2em; line-height: 1.7; }
+.meta { @apply font-mono text-[11px] uppercase tracking-[0.12em] text-slate; }
+
+:focus-visible { outline: 2px solid rgb(var(--gold)); outline-offset: 2px; border-radius: 4px; }
+
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--bronze) / 0.5) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--bronze) / 0.4); border-radius: 8px; }
+
+[data-reduce-motion="true"] *, [data-reduce-motion="true"] *::before { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+
+.md { @apply text-sm leading-relaxed text-ivory/85; }
+.md h1, .md h2, .md h3 { @apply font-serif text-ivory mt-4 mb-2; }
+.md h1 { @apply text-2xl; } .md h2 { @apply text-xl; } .md h3 { @apply text-lg; }
+.md p { @apply my-2; }
+.md ul { @apply list-disc pl-5 my-2; } .md ol { @apply list-decimal pl-5 my-2; }
+.md blockquote { @apply border-l-2 border-bronze/60 pl-3 text-ivory/65 my-2; }
+.md code { @apply rounded bg-charcoal px-1 font-mono text-xs; }
+.md pre { @apply my-2 overflow-x-auto rounded bg-charcoal p-3; }
+.md a { @apply text-gold underline; }
+.md table { @apply my-2 w-full text-xs; } .md th, .md td { @apply border border-line/15 px-2 py-1; }
+mark, .hl { background: rgb(var(--gold) / 0.28); color: inherit; border-radius: 2px; }

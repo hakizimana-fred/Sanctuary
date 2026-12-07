@@ -1,0 +1,41 @@
+{
+  "slug": "biblical-studies/introduction-to-the-bible",
+  "sample": true,
+  "source": "Sanctuary development sample (short factual outline written for testing the import workflow; not a substitute for a real course)",
+  "license": "CC0-1.0",
+  "overview": "DEVELOPMENT SAMPLE. A very short orientation to how the Bible is organised, used to test course import, lessons, quizzes, flashcards and the AI tutor.",
+  "objectives": ["Describe the basic structure of the Protestant Bible", "Distinguish the main literary genres in Scripture"],
+  "lessons": [
+    {
+      "title": "How the Bible is organised",
+      "body": "The Protestant Bible contains 66 books: 39 in the Old Testament and 27 in the New Testament. Catholic and Orthodox Bibles include additional books (often called deuterocanonical or apocryphal, depending on tradition) in their Old Testaments.\n\nThe Old Testament is traditionally grouped as Law (Genesis-Deuteronomy), History (Joshua-Esther), Wisdom and Poetry (Job-Song of Solomon), and Prophets (Isaiah-Malachi). The New Testament contains the Gospels (Matthew, Mark, Luke, John), Acts, the Epistles, and Revelation.\n\nThe Old Testament was written mostly in Hebrew, with some Aramaic portions (for example parts of Daniel and Ezra). The New Testament was written in Koine Greek.",
+      "scriptureRefs": ["Luke 24:44", "2 Timothy 3:16"],
+      "historicalContext": "The Hebrew Bible's threefold division (Law, Prophets, Writings) is reflected in Luke 24:44, which mentions the Law of Moses, the Prophets and the Psalms.",
+      "academicNotes": "Ordering of books differs between the Hebrew Bible, the Septuagint tradition and modern English Bibles.",
+      "sources": "General reference knowledge; verify against a standard Bible introduction."
+    },
+    {
+      "title": "Genres in Scripture",
+      "body": "Scripture contains narrative, law, poetry, wisdom literature, prophecy, gospel, letters (epistles) and apocalyptic literature. Reading a text well begins by asking what kind of writing it is: a Psalm is poetry and prayer, while Acts is historical narrative and Romans is a theological letter.\n\nRecognising genre guides expectations: proverbs state general truths rather than universal promises, and apocalyptic literature such as Revelation uses symbolic imagery.",
+      "scriptureRefs": ["Psalm 23", "Romans 1:1-7"],
+      "sources": "General reference knowledge; verify against a standard hermeneutics text."
+    }
+  ],
+  "quizzes": [
+    {
+      "title": "Orientation quiz",
+      "kind": "quiz",
+      "questions": [
+        { "prompt": "How many books are in the Protestant Old Testament?", "choices": ["27", "39", "46", "66"], "answerIndex": 1, "explanation": "The Protestant Bible has 39 Old Testament and 27 New Testament books." },
+        { "prompt": "In which language was the New Testament originally written?", "choices": ["Hebrew", "Latin", "Koine Greek", "Aramaic"], "answerIndex": 2 }
+      ]
+    }
+  ],
+  "flashcards": [
+    { "front": "Number of books in the Protestant Bible", "back": "66 (39 OT + 27 NT)" },
+    { "front": "Original language of most of the Old Testament", "back": "Hebrew (with some Aramaic portions)" }
+  ],
+  "assignments": [
+    { "title": "Genre survey", "prompt": "Choose one book from each of three different genres and write a short paragraph on how its genre should shape the way you read it." }
+  ]
+}
