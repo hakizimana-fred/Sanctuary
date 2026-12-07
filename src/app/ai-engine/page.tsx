@@ -8,7 +8,7 @@ import { useAsync } from "@/lib/useAsync";
 import { useSettings } from "@/stores/settings";
 
 interface Status {
-  binaryPath: string | null; reachable: boolean; version: string | null; managedPid: number | null; lastError: string | null;
+  backend: "ollama" | "llamacpp"; binaryPath: string | null; reachable: boolean; version: string | null; managedPid: number | null; lastError: string | null;
   models: { name: string; size: number; quantization: string; parameterSize: string; family: string }[];
   running: { name: string; size: number; sizeVram: number }[];
   totalRamBytes: number; freeRamBytes: number; recommended: { tag: string; note: string }[]; selected: string;
@@ -33,7 +33,7 @@ export default function AiEnginePage() {
 
   return (
     <>
-      <PageHeader title="AI Engine" meta="Local inference" subtitle="Runs entirely on this computer through a local Ollama runtime. No prompts leave the machine." />
+      <PageHeader title="AI Engine" meta="Local inference" subtitle="Runs entirely on this computer, through Ollama or a local llama.cpp server, using the models already installed here. No prompts leave the machine." />
       <ErrorNote error={error ?? err} />
       <div className="mt-4 grid gap-5 xl:grid-cols-2">
         <GlassPanel className="p-5">
@@ -41,8 +41,9 @@ export default function AiEnginePage() {
           {loading && !data ? <Spinner /> : data && (
             <>
               <dl className="grid grid-cols-[8rem_1fr] gap-y-1.5 font-mono text-xs text-ivory/70">
+                <dt>Runtime</dt><dd>{data.backend === "llamacpp" ? "llama.cpp (llama-server), auto-detected" : "Ollama"}</dd>
                 <dt>Installed</dt><dd>{data.binaryPath ?? "not found"}</dd>
-                <dt>Status</dt><dd className={data.reachable ? "text-gold" : "text-ivory/50"}>{data.reachable ? `running (Ollama ${data.version})` : "stopped"}</dd>
+                <dt>Status</dt><dd className={data.reachable ? "text-gold" : "text-ivory/50"}>{data.reachable ? `running (${data.backend === "llamacpp" ? "llama.cpp" : "Ollama " + data.version})` : "stopped"}</dd>
                 <dt>RAM</dt><dd>{gb(data.freeRamBytes)} free of {gb(data.totalRamBytes)}</dd>
                 {data.lastError && <><dt>Last error</dt><dd className="break-all">{data.lastError}</dd></>}
               </dl>
@@ -71,7 +72,7 @@ export default function AiEnginePage() {
         <GlassPanel className="p-5 xl:col-span-2">
           <p className="meta mb-3">Local models</p>
           {data && data.models.length === 0 ? (
-            <EmptyState icon={Cpu} title="No local models installed">
+            <EmptyState icon={Cpu} title={data.backend === "llamacpp" ? "No GGUF model found" : "No local models installed"}>
               <p>Install the Ollama runtime, then provision a Qwen model while you still have a connection (you can disconnect afterwards):</p>
               <pre className="mt-2 overflow-x-auto rounded bg-obsidian p-3 font-mono text-xs text-ivory/80">{`curl -fsSL https://ollama.com/install.sh | sh\n${data.recommended.map((r) => `ollama pull ${r.tag}`).join("\n")}\nollama pull ${EMBED_MODEL_SUGGESTION}   # optional, for semantic library search`}</pre>
               <p className="mt-2">Fully offline? Download a GGUF file elsewhere, then run <code className="font-mono text-xs">ollama create sanctuary-qwen -f Modelfile</code> with <code className="font-mono text-xs">FROM /path/to/model.gguf</code>. See <code className="font-mono text-xs">scripts/provision-model.mjs</code>.</p>

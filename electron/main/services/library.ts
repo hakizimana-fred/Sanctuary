@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { unzipSync, strFromU8 } from "fflate";
 import { z } from "zod";
-import * as ollama from "../ai-runtime/ollama";
+import * as ollama from "../ai-runtime/runtime";
 import { getAllSettings, openDatabase } from "../database";
 import { pickFiles } from "../filesystem";
 import { emit, rpc } from "../rpc";

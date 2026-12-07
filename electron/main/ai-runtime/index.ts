@@ -4,16 +4,17 @@ import { recommendModels, systemPrompt, type ProfileId } from "../../shared/prof
 import { getAllSettings, openDatabase } from "../database";
 import { emit, rpc } from "../rpc";
 import { open, seal } from "../services/vault";
-import * as ollama from "./ollama";
-import * as supervisor from "./supervisor";
+import type * as ollamaTypes from "./ollama";
+import * as rt from "./runtime";
 
 const profileSchema = z.enum(["scholar", "companion", "formation", "recovery", "examiner", "discernment"]);
 const inflight = new Map<string, AbortController>();
 
-function params(profile: ProfileId) {
+async function params(_profile: ProfileId) {
+  const model = await rt.autoSelectModel();
+  if (!model) throw new Error("No local model found. Open the AI Engine to see what was detected.");
   const s = getAllSettings();
-  if (!s.aiModel) throw new Error("No model selected. Open the AI Engine and choose a local model.");
-  return { model: s.aiModel, temperature: s.aiTemperature, numCtx: s.aiNumCtx, numThread: s.aiNumThread };
+  return { model, temperature: s.aiTemperature, numCtx: s.aiNumCtx, numThread: s.aiNumThread };
 }
 
 const friendly = (e: unknown) => {
@@ -36,39 +37,46 @@ function fit(messages: { role: string; content: string }[], numCtx: number) {
 }
 
 export async function complete(profile: ProfileId, prompt: string, context?: string, json = false): Promise<string> {
-  const p = params(profile);
+  const p = await params(profile);
   let text = "";
   try {
-    await ollama.chatStream({ ...p, json, messages: fit([{ role: "system", content: systemPrompt(profile, context) }, { role: "user", content: prompt }], p.numCtx) }, (t) => (text += t), AbortSignal.timeout(10 * 60_000));
+    await rt.chatStream({ ...p, json, messages: fit([{ role: "system", content: systemPrompt(profile, context) }, { role: "user", content: prompt }], p.numCtx) }, (t) => (text += t), AbortSignal.timeout(10 * 60_000));
   } catch (e) { throw new Error(friendly(e)); }
   return text;
 }
 
 export function registerAiRpc(): void {
   rpc("ai.status", z.undefined(), async () => {
-    const st = await supervisor.status();
-    let models: ollama.OllamaModel[] = [];
-    let running: ollama.RunningModel[] = [];
-    if (st.reachable) {
-      [models, running] = await Promise.all([ollama.listModels().catch(() => []), ollama.runningModels().catch(() => [])]);
+    const st = await rt.status();
+    let models: ollamaTypes.OllamaModel[] = [];
+    let running: ollamaTypes.RunningModel[] = [];
+    // llama.cpp models are files on disk, so they are listable even while the server is stopped
+    if (st.reachable || st.backend === "llamacpp") {
+      [models, running] = await Promise.all([rt.listModels().catch(() => []), rt.runningModels().catch(() => [])]);
+      if (models.length) await rt.autoSelectModel();
     }
     const totalGb = os.totalmem() / 1024 ** 3;
     return { ...st, models, running, totalRamBytes: os.totalmem(), freeRamBytes: os.freemem(), recommended: recommendModels(totalGb), selected: getAllSettings().aiModel };
   });
-  rpc("ai.start", z.undefined(), () => supervisor.start());
-  rpc("ai.stop", z.undefined(), () => supervisor.stop());
-  rpc("ai.load", z.object({ model: z.string().min(1) }), ({ model }) => ollama.loadModel(model));
-  rpc("ai.unload", z.object({ model: z.string().min(1) }), ({ model }) => ollama.unloadModel(model));
+  rpc("ai.start", z.undefined(), () => rt.start());
+  rpc("ai.stop", z.undefined(), () => rt.stop());
+  rpc("ai.load", z.object({ model: z.string().min(1) }), ({ model }) => rt.loadModel(model));
+  rpc("ai.unload", z.object({ model: z.string().min(1) }), ({ model }) => rt.unloadModel(model));
 
   rpc("ai.diagnostic", z.undefined(), async () => {
     const steps: { name: string; ok: boolean; detail: string }[] = [];
     const add = (name: string, ok: boolean, detail: string) => steps.push({ name, ok, detail });
-    const bin = await supervisor.findBinary();
-    add("Ollama installed", !!bin, bin ?? "Not found on this machine");
-    const v = await ollama.version();
-    add("Runtime reachable", v !== null, v ? `Ollama ${v} at ${getAllSettings().aiEndpoint}` : "No response from the endpoint");
-    if (v) {
-      const models = await ollama.listModels().catch(() => []);
+    const st = await rt.status();
+    const label = st.backend === "llamacpp" ? "llama.cpp (llama-server)" : "Ollama";
+    add(`${label} installed`, !!st.binaryPath, st.binaryPath ?? "Not found on this machine");
+    const models = await rt.listModels().catch(() => []);
+    if (st.backend === "llamacpp") {
+      if (models.length) await rt.autoSelectModel();
+      if (!st.reachable && models.length) { try { await rt.start(); } catch (e) { add("Runtime starts", false, friendly(e)); } }
+    }
+    const st2 = st.backend === "llamacpp" ? await rt.status() : st;
+    add("Runtime reachable", st2.reachable, st2.reachable ? `${label}${st2.version && st.backend === "ollama" ? " " + st2.version : ""} at 127.0.0.1` : st2.lastError ?? "No response; use Start runtime");
+    if (st2.reachable) {
       add("Models installed", models.length > 0, `${models.length} found`);
       const sel = getAllSettings().aiModel;
       add("Selected model present", !!sel && models.some((m) => m.name === sel), sel || "No model selected");
@@ -76,13 +84,13 @@ export function registerAiRpc(): void {
         try {
           const t0 = Date.now();
           let n = 0;
-          const stats = await ollama.chatStream({ model: sel, messages: [{ role: "user", content: "Reply with the single word: ready" }], temperature: 0, numCtx: 512, numThread: getAllSettings().aiNumThread }, () => n++, AbortSignal.timeout(180_000));
+          const stats = await rt.chatStream({ model: sel, messages: [{ role: "user", content: "Reply with the single word: ready" }], temperature: 0, numCtx: 512, numThread: getAllSettings().aiNumThread }, () => n++, AbortSignal.timeout(180_000));
           add("Test generation", true, `${((Date.now() - t0) / 1000).toFixed(1)}s total, ${stats.tokensPerSec.toFixed(1)} tokens/s`);
         } catch (e) { add("Test generation", false, friendly(e)); }
       }
       const emb = getAllSettings().aiEmbedModel;
       if (emb) {
-        try { const e = await ollama.embed(emb, ["test"]); add("Embedding model", true, `${emb} (${e[0].length} dims)`); } catch (err) { add("Embedding model", false, friendly(err)); }
+        try { const e = await rt.embed(emb, ["test"]); add("Embedding model", true, `${emb} (${e[0].length} dims)`); } catch (err) { add("Embedding model", false, friendly(err)); }
       } else add("Embedding model", false, "Not configured; library search will use keyword search only");
     }
     return steps;
@@ -100,14 +108,14 @@ export function registerAiRpc(): void {
   });
   rpc("ai.conversation.clear", z.object({ id: z.number().int() }), ({ id }) => { openDatabase().prepare("DELETE FROM ai_message WHERE conversation_id = ?").run(id); });
 
-  rpc("ai.send", z.object({ requestId: z.string().min(1).max(80), conversationId: z.number().int(), text: z.string().min(1).max(20000), profile: profileSchema, context: z.string().max(60000).optional() }), ({ requestId, conversationId, text, profile, context }) => {
+  rpc("ai.send", z.object({ requestId: z.string().min(1).max(80), conversationId: z.number().int(), text: z.string().min(1).max(20000), profile: profileSchema, context: z.string().max(60000).optional() }), async ({ requestId, conversationId, text, profile, context }) => {
     const db = openDatabase();
     const conv = db.prepare("SELECT scope FROM ai_conversation WHERE id = ?").get(conversationId) as { scope: string } | undefined;
     if (!conv) throw new Error("Conversation not found");
     const sealed = conv.scope === "recovery";
     const store = (v: string) => (sealed ? seal(v) : v);
-    let p: ReturnType<typeof params>;
-    try { p = params(profile); } catch (e) { emit("ai:stream", { requestId, type: "error", error: friendly(e) }); return { requestId }; }
+    let p!: Awaited<ReturnType<typeof params>>;
+    try { p = await params(profile); } catch (e) { emit("ai:stream", { requestId, type: "error", error: friendly(e) }); return { requestId }; }
 
     db.prepare("INSERT INTO ai_message (conversation_id, role, content) VALUES (?, 'user', ?)").run(conversationId, store(text));
     const history = (db.prepare("SELECT role, content FROM ai_message WHERE conversation_id = ? ORDER BY id DESC LIMIT 14").all(conversationId) as { role: string; content: string }[]).reverse().map((m) => ({ role: m.role, content: open(m.content) ?? "" }));
@@ -116,7 +124,7 @@ export function registerAiRpc(): void {
     const ac = new AbortController();
     inflight.set(requestId, ac);
     let acc = "";
-    void ollama.chatStream({ ...p, messages }, (t) => { acc += t; emit("ai:stream", { requestId, type: "token", token: t }); }, ac.signal)
+    void rt.chatStream({ ...p, messages }, (t) => { acc += t; emit("ai:stream", { requestId, type: "token", token: t }); }, ac.signal)
       .then((stats) => {
         const id = Number(db.prepare("INSERT INTO ai_message (conversation_id, role, content, model, tokens_per_sec) VALUES (?, 'assistant', ?, ?, ?)").run(conversationId, store(acc), p.model, stats.tokensPerSec).lastInsertRowid);
         db.prepare("UPDATE ai_conversation SET updated_at = datetime('now') WHERE id = ?").run(conversationId);
@@ -136,7 +144,7 @@ export function registerAiRpc(): void {
   rpc("ai.complete", z.object({ profile: profileSchema, prompt: z.string().max(60000), context: z.string().max(60000).optional(), json: z.boolean().optional() }), ({ profile, prompt, context, json }) => complete(profile, prompt, context, json));
 }
 
-export function shutdownAi(): void { for (const a of inflight.values()) a.abort(); supervisor.stop(); }
+export function shutdownAi(): void { for (const a of inflight.values()) a.abort(); rt.stop(); }
 export async function maybeAutoStart(): Promise<void> {
-  if (getAllSettings().aiAutoStart) await supervisor.start().catch(() => {});
+  if (getAllSettings().aiAutoStart) await rt.start().catch(() => {});
 }
