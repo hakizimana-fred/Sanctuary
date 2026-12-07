@@ -22,6 +22,7 @@ import { z } from "zod";
 import { installMenu } from "./menu";
 import { installProtocolAndNetworkPolicy, registerSchemePrivileges } from "./security";
 import { createMainWindow } from "./window-manager";
+import { ensureAutostartDefault } from "./autostart";
 
 // Chromium aborts the whole app if the GPU process cannot start (seen on some Linux drivers). The UI is light
 // enough for software rendering, so it is the safe default; set SANCTUARY_GPU=1 to opt in to GPU acceleration.
@@ -54,6 +55,7 @@ app.whenReady().then(() => {
     rpc("e2e.importCourse", z.object({ path: z.string() }), ({ path: p }) => importCourse(fs.readFileSync(p, "utf8")));
   }
   installProtocolAndNetworkPolicy(path.resolve(__dirname, "../../out"));
+  ensureAutostartDefault();
   installMenu();
   createMainWindow();
   void seedReferenceData().then(() => seedLibrary());

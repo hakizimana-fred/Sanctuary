@@ -1,7 +1,7 @@
 {
   "name": "sanctuary",
   "version": "0.1.0",
-  "description": "THE SANCTUARY \u2014 offline theology and spiritual formation desktop terminal",
+  "description": "THE SANCTUARY — offline theology and spiritual formation desktop terminal",
   "main": "dist-electron/main/main.js",
   "author": {
     "name": "Sanctuary",
@@ -74,6 +74,10 @@
     ],
     "extraResources": [
       {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      },
+      {
         "from": "resources",
         "to": "resources",
         "filter": [
@@ -84,12 +88,25 @@
     ],
     "linux": {
       "target": [
-        "AppImage",
-        "deb"
+        "deb",
+        "AppImage"
       ],
       "category": "Education",
       "maintainer": "Sanctuary <sanctuary@localhost>",
-      "synopsis": "Offline theology and spiritual formation terminal"
+      "synopsis": "Offline theology and spiritual formation terminal",
+      "icon": "build/icons",
+      "executableName": "the-sanctuary",
+      "description": "Study Scripture, theology and church history, pray, and journal, entirely offline with a local AI.",
+      "desktop": {
+        "entry": {
+          "Name": "The Sanctuary",
+          "Comment": "Offline theology and spiritual formation",
+          "Keywords": "bible;scripture;theology;prayer;study;",
+          "StartupWMClass": "The Sanctuary",
+          "Categories": "Education;Literature;Utility;",
+          "Terminal": "false"
+        }
+      }
     },
     "deb": {
       "depends": [

@@ -1,6 +1,30 @@
+<p align="center"><img src="docs/screenshots/icon.png" width="128" alt="The Sanctuary icon"></p>
+
 # The Sanctuary
 
 Offline desktop theology, Scripture study and spiritual-formation terminal (Electron + Next.js static export + SQLite + local Ollama). See `ARCHITECTURE.md` for design decisions.
+
+## What is it?
+
+A quiet, private desktop app for Bible study and spiritual formation. Everything, including the full Bible, a 75-course theology curriculum, a library of classic books and prayers, is bundled and works with **no internet connection**. Your notes and progress stay on your computer, and an optional local AI model (Ollama or llama.cpp) can help you study without sending anything to a remote service.
+
+| | |
+|---|---|
+| ![Home](docs/screenshots/home.png) **Home**: today's Scripture, courses to continue, and a gentle practice log | ![Scripture Terminal](docs/screenshots/scripture.png) **Scripture Terminal**: read, search, cross-reference and study the original languages |
+| ![Theology Academy](docs/screenshots/academy.png) **Theology Academy**: 75 courses across eight departments, with lessons, quizzes and flashcards | ![Theological Library](docs/screenshots/library.png) **Theological Library**: public-domain classics with bookmarks, highlights and notes |
+| ![Prayer Studio](docs/screenshots/prayer.png) **Prayer Studio**: attributed prayers, Lectio Divina and silent prayer | ![Heaven Room](docs/screenshots/heaven-room.png) **Heaven Room**: calm environments with ambient sound for reflection |
+| ![Inner Sanctum](docs/screenshots/inner-sanctum.png) **Inner Sanctum**: recovery lessons, urge sessions and a trigger journal | ![Observatory](docs/screenshots/observatory.png) **Spiritual Realm Observatory**: topics with perspectives, debates and references |
+| ![AI Engine](docs/screenshots/ai-engine.png) **AI Engine**: detects your local model; no remote APIs | |
+
+## Install
+
+Build the packages with `npm run dist`, then on Debian/Ubuntu:
+
+```bash
+sudo dpkg -i release/sanctuary_0.1.0_amd64.deb
+```
+
+On Linux the installed app launches automatically when you log in. Turn that off any time from **Sanctuary → Launch at login**.
 
 ## Run
 

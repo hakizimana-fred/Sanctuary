@@ -1,4 +1,4 @@
-import { BrowserWindow, shell } from "electron";
+import { app, BrowserWindow, shell } from "electron";
 import path from "node:path";
 import { rendererOrigin } from "./security";
 
@@ -14,6 +14,7 @@ export function createMainWindow(): BrowserWindow {
     show: false,
     backgroundColor: "#0A0A0D",
     title: "The Sanctuary",
+    icon: path.join(app.isPackaged ? process.resourcesPath : path.resolve(__dirname, "../.."), app.isPackaged ? "icon.png" : "build/icon.png"),
     webPreferences: {
       preload: path.join(__dirname, "../preload/index.js"),
       contextIsolation: true,
