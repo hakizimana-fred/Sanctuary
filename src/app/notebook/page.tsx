@@ -22,7 +22,7 @@ export default function Notebook() {
   const cits = useAsync(() => call<Cit[]>("citation.list"), []);
   const [cur, setCur] = useState<Note | null>(null);
   const [mode, setMode] = useState<"notes" | "citations">("notes");
-  const [dirty, setDirty] = useState(false); const [err, setErr] = useState<string | null>(null); const [msg, setMsg] = useState<string | null>(null);
+  const [dirty, setDirty] = useState(false); const [err, setErr] = useState<string | null>(null); const [msg, setMsg] = useState<string | null>(null); const [refInput, setRefInput] = useState<string | null>(null);
   const t = useDefaultTranslation();
   const noteIntent = useApp((s) => s.noteId);
 
@@ -42,8 +42,8 @@ export default function Notebook() {
   const bib = used.length ? "\n\n## References\n" + used.map((c) => `- ${[c.author, c.year && `(${c.year})`, `*${c.title}*`, c.publisher, c.pages && `pp. ${c.pages}`].filter(Boolean).join(". ")}`).join("\n") : "";
   const fullMd = cur ? expand(cur.body) + bib : "";
   const link = async (e: React.MouseEvent) => { const a = (e.target as HTMLElement).closest("a"); const h = a?.getAttribute("href"); if (h?.startsWith("#note:")) { e.preventDefault(); const r = await call<{ id: number } | null>("note.byTitle", { title: decodeURIComponent(h.slice(6)) }); if (r) { await save(); await open(r.id); } else setMsg("No note with that title yet"); } };
-  const insertScripture = async () => {
-    const r = prompt("Scripture reference (e.g. John 3:16-17)"); if (!r || !cur) return;
+  const insertScripture = async (r: string) => { // window.prompt() is unavailable in Electron, so the reference comes from an inline field
+    setRefInput(null); if (!r.trim() || !cur) return;
     if (!t) return setErr("Import a Bible translation first.");
     const v = await call<Verse[]>("scripture.passage", { translationId: t.id, ref: r });
     if (!v.length) return setErr("Passage not found in the imported translation.");
@@ -80,7 +80,7 @@ export default function Notebook() {
                   <input value={cur.title} onChange={(e) => { setCur({ ...cur, title: e.target.value }); setDirty(true); }} aria-label="Title" className={`${inputCls} !w-72 font-serif text-lg`} />
                   <input value={cur.tags.join(", ")} onChange={(e) => { setCur({ ...cur, tags: e.target.value.split(",").map((x) => x.trim()).filter(Boolean) }); setDirty(true); }} placeholder="tags, comma separated" aria-label="Tags" className={`${inputCls} !w-52`} />
                   <select value={cur.collectionId ?? 0} onChange={(e) => { setCur({ ...cur, collectionId: Number(e.target.value) || null }); setDirty(true); }} aria-label="Move to collection" className={`${inputCls} !w-40`}><option value={0}>No collection</option>{cols.data?.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
-                  <Button onClick={insertScripture}>Insert Scripture</Button><Button onClick={() => exp("md")}>.md</Button><Button onClick={() => exp("html")}>.html</Button><Button onClick={() => exp("pdf")}>.pdf</Button>
+                  {refInput === null ? <Button onClick={() => setRefInput("")}>Insert Scripture</Button> : <span className="inline-flex gap-1"><input autoFocus value={refInput} onChange={(e) => setRefInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") void insertScripture(refInput); if (e.key === "Escape") setRefInput(null); }} placeholder="e.g. John 3:16-17" aria-label="Scripture reference" className={`${inputCls} !w-44`} /><Button onClick={() => void insertScripture(refInput)}>Insert</Button></span>}<Button onClick={() => exp("md")}>.md</Button><Button onClick={() => exp("html")}>.html</Button><Button onClick={() => exp("pdf")}>.pdf</Button>
                   <Button variant="danger" onClick={async () => { if (confirm("Delete this note?")) { await call("note.delete", { id: cur.id }); setCur(null); list.reload(); } }}>Delete</Button>
                   <span className="text-xs text-gold">{dirty ? "Unsaved…" : msg}</span>
                 </div>

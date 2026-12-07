@@ -24,7 +24,7 @@ export function Tree({ openCourse }: { openCourse: (id: number) => void }) {
     <>
       <div className="mb-4 flex items-center gap-3">
         <Button variant="primary" onClick={async () => { try { const id = await call<number | null>("academy.import"); reload(); if (id) openCourse(id); } catch (e) { setErr(e instanceof Error ? e.message : String(e)); } }}>Import course content…</Button>
-        <span className="text-xs text-ivory/50">The curriculum structure is built in; lesson content comes only from material you import (see docs/COURSE_FORMAT.md).</span>
+        <span className="text-xs text-ivory/50">Courses ship with the app and work offline. You can add your own course files too (see docs/COURSE_FORMAT.md).</span>
       </div>
       <ErrorNote error={error ?? err} />
       <div className="grid gap-5 xl:grid-cols-2">
@@ -35,7 +35,7 @@ export function Tree({ openCourse }: { openCourse: (id: number) => void }) {
               {d.courses.map((c) => (
                 <li key={c.id}><button onClick={() => openCourse(c.id)} className="flex w-full items-center justify-between gap-3 py-2 text-left text-sm hover:text-gold">
                   <span>{c.title}</span>
-                  <span className="meta shrink-0">{c.status === "empty" ? "no content" : `${c.completed}/${c.lessons}${c.isSample ? " · sample" : ""}`}</span>
+                  <span className="meta shrink-0">{c.status === "empty" ? "import a course file" : c.lessons === 0 ? "syllabus" : `${c.completed}/${c.lessons}${c.isSample ? " · sample" : ""}`}</span>
                 </button></li>
               ))}
             </ul>

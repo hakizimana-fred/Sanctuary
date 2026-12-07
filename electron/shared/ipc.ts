@@ -14,6 +14,9 @@ export const SETTING_KEYS = [
   "aiNumThread",
   "aiAutoStart",
   "defaultTranslation",
+  "heavenAudioOn",
+  "heavenVolume",
+  "heavenSoundscape",
 ] as const;
 export type SettingKey = (typeof SETTING_KEYS)[number];
 
@@ -32,6 +35,9 @@ export const settingValueSchemas = {
   aiNumThread: z.number().int().min(0).max(256),
   aiAutoStart: z.boolean(),
   defaultTranslation: z.number().int().min(0),
+  heavenAudioOn: z.boolean(),
+  heavenVolume: z.number().min(0).max(1),
+  heavenSoundscape: z.string().max(40),
 } satisfies Record<SettingKey, z.ZodTypeAny>;
 
 export type SettingsShape = { [K in SettingKey]: z.infer<(typeof settingValueSchemas)[K]> };
@@ -49,6 +55,9 @@ export const DEFAULT_SETTINGS: SettingsShape = {
   aiNumThread: 0,
   aiAutoStart: false,
   defaultTranslation: 0,
+  heavenAudioOn: true, // ambient sound on by default on first entry; once the user mutes it the choice persists
+  heavenVolume: 0.6,
+  heavenSoundscape: "", // "" = the environment's own soundscape
 };
 
 export const workspaceSchema = z.object({

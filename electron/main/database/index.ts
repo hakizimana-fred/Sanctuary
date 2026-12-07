@@ -10,8 +10,9 @@ import m0002 from "./migrations/0002_vault_ai_scripture.sql";
 import m0003 from "./migrations/0003_academy.sql";
 import m0004 from "./migrations/0004_sanctum_prayer.sql";
 import m0005 from "./migrations/0005_library_notes.sql";
+import m0006 from "./migrations/0006_bundled_content.sql";
 const MIGRATIONS: { version: number; sql: string }[] = [
-  { version: 1, sql: m0001 }, { version: 2, sql: m0002 }, { version: 3, sql: m0003 }, { version: 4, sql: m0004 }, { version: 5, sql: m0005 },
+  { version: 1, sql: m0001 }, { version: 2, sql: m0002 }, { version: 3, sql: m0003 }, { version: 4, sql: m0004 }, { version: 5, sql: m0005 }, { version: 6, sql: m0006 },
 ];
 
 let db: Database.Database | null = null;

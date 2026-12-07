@@ -50,7 +50,7 @@ Status: Phases 1-10 implemented; see README.md "Known limits". Library embedding
 No theological text is fabricated. Content enters through **import workflows** with a license field recorded per source:
 
 - Bible: importer for OSIS/USFM/JSON/CSV into `bible_verse` + FTS5. Bundled defaults only for public-domain texts (e.g. WEB, KJV) that the user places in `resources/bible/` or imports; original-language lexicons (e.g. openly licensed Strong's/OpenScriptures) likewise via importer with license metadata.
-- Courses: a course is a folder of Markdown + frontmatter (`course.yaml`, `lessons/*.md`, `quiz/*.json`). Importer validates and loads into DB. Curriculum *structure* (8 departments, course titles from the spec) ships as a manifest; lesson bodies are empty until content is imported, and the UI says so.
+- Courses: a course is a folder of Markdown + frontmatter (`course.yaml`, `lessons/*.md`, `quiz/*.json`). Importer validates and loads into DB. Curriculum structure ships as a manifest and bundled courses (`resources/courses/*.json`, compiled from `content/courses/*.txt`) are seeded idempotently by content hash (`services/seed.ts`); a user's own import is never overwritten.
 - Library: EPUB/PDF/TXT/MD import with page-aware chunking.
 - Dev-only sample data is flagged `is_sample = 1` and rendered with a visible "sample" badge.
 

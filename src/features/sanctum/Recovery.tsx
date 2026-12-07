@@ -5,6 +5,8 @@ import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Too
 import { Button, EmptyState, ErrorNote, GlassPanel, inputCls } from "@/components/ui";
 import { call } from "@/lib/rpc";
 import { useAsync } from "@/lib/useAsync";
+import { useApp } from "@/stores/app";
+import { HELP, TEMPLATES } from "./learn";
 
 export interface Goal { id: number; name: string; category: string; why: string; startedAt: string; habits: { id: number; text: string }[]; urgeCount: number }
 const CATEGORIES = ["Pornography use", "Compulsive sexual behaviour", "Gambling", "Substance use", "Excessive social media", "Anger", "Procrastination", "Lying", "Other"];
@@ -27,7 +29,9 @@ export function Overview() {
       </GlassPanel>
       <GlassPanel className="p-5">
         <p className="meta mb-3">Urge intensity: start vs. end of each session (weekly average)</p>
-        {!d || d.urgeWeeks.length === 0 ? <EmptyState icon={HeartHandshake} title="No urge sessions yet">Use “Urge support” when you need it. Trends appear here from your own records.</EmptyState> : (
+        {!d || d.urgeWeeks.length === 0 ? <div className="space-y-3 text-sm text-ivory/75"><p>This chart fills in from your own records. A session takes a few minutes and walks you through: pause, ground, name the urge and its trigger, choose an alternative, optional Scripture and prayer, then record what happened.</p>
+          <div className="flex flex-wrap gap-2"><Button variant="primary" onClick={() => useApp.getState().set({ intent: "urge" })}>Start a session</Button><Button onClick={() => useApp.getState().set({ intent: null })}>Not now</Button></div>
+          <p className="text-xs text-ivory/50">New here? Open the <strong>Learn</strong> tab for short lessons on urges, triggers, habits, emotions, accountability and grace, or the <strong>Goals</strong> tab to start a plan from a template.</p></div> : (
           <div role="img" aria-label="Line chart of average urge intensity at start and end of sessions by week" className="h-56">
             <ResponsiveContainer><LineChart data={d.urgeWeeks}><CartesianGrid stroke={GRID} /><XAxis dataKey="wk" tick={{ fill: SLATE, fontSize: 10 }} /><YAxis domain={[0, 10]} tick={{ fill: SLATE, fontSize: 10 }} /><Tooltip contentStyle={{ background: "#17171D", border: "1px solid #333" }} />
               <Line dataKey="avgStart" name="Start" stroke={SLATE} dot /><Line dataKey="avgEnd" name="End" stroke={GOLD} dot /></LineChart></ResponsiveContainer></div>)}
@@ -62,7 +66,9 @@ export function Goals() {
         </form>
       </GlassPanel>
       <div className="space-y-4">
-        {goals.data?.length === 0 && <EmptyState icon={HeartHandshake} title="No goals yet">Goals are private, and encrypted at rest if you enabled the vault. You can change or archive them any time.</EmptyState>}
+        {goals.data?.length === 0 && <GlassPanel className="p-5"><p className="meta mb-1">Start from a template</p><p className="mb-3 text-xs text-ivory/55">Starter plans you can adjust or delete. Goals are private, and encrypted at rest if you enabled the vault.</p>
+          <ul className="space-y-3">{TEMPLATES.map((t) => <li key={t.name} className="rounded-lg border border-line/10 p-3"><div className="flex items-start justify-between gap-3"><div><p className="font-serif text-lg">{t.name}</p><p className="text-xs italic text-ivory/55">“{t.why}”</p><p className="mt-1 text-xs text-ivory/60">Replacement habits: {t.habits.join(" · ")}</p></div>
+            <Button onClick={async () => { try { const id = await call<number>("goal.create", { name: t.name, category: t.category, why: t.why }); for (const h of t.habits) await call("habit.add", { goalId: id, text: h }); goals.reload(); } catch (x) { setErr(x instanceof Error ? x.message : String(x)); } }}>Use this plan</Button></div></li>)}</ul></GlassPanel>}
         {goals.data?.map((g) => (
           <GlassPanel key={g.id} className="p-5">
             <div className="flex items-start justify-between"><div><h3 className="font-serif text-xl">{g.name}</h3><p className="meta mt-1">{g.category} · since {g.startedAt} · {g.urgeCount} urge session{g.urgeCount === 1 ? "" : "s"}</p></div>
@@ -96,7 +102,7 @@ export function Triggers() {
           {F("response", "What I did")}{F("outcome", "Outcome")}{F("reflection", "Reflection", true)}
           <Button type="submit" variant="primary">Save entry</Button></form></GlassPanel>
       <div className="space-y-3"><ErrorNote error={list.error} />
-        {list.data?.length === 0 && <EmptyState icon={HeartHandshake} title="No entries yet">Writing down what happened, without judging it, is how patterns become visible.</EmptyState>}
+        {list.data?.length === 0 && <GlassPanel className="p-5 text-sm text-ivory/70"><p className="meta mb-1">How to use this journal</p><p>Record a moment when you felt a pull: what was happening, what you felt, what set it off, what you did and how it turned out. After a week or two the Overview shows your most common triggers and feelings. Urge sessions you complete add entries here automatically.</p><p className="mt-2 text-xs text-ivory/50">Example: “Situation: alone in the evening. Emotion: bored, tired. Trigger: phone in bed. Response: went for a walk. Outcome: urge passed in 15 minutes.”</p></GlassPanel>}
         {list.data?.map((t) => <GlassPanel key={t.id} className="p-4 text-sm"><div className="flex justify-between"><span className="meta">{t.at.slice(0, 16)} · intensity {t.intensity}/10</span><button className="text-xs text-ivory/40 hover:text-gold" onClick={async () => { await call("trigger.delete", { id: t.id }); list.reload(); }}>delete</button></div>
           <dl className="mt-2 grid grid-cols-[7rem_1fr] gap-y-1 text-ivory/80">{([["Situation", t.situation], ["Emotion", t.emotion], ["Trigger", t.trigger], ["Response", t.response], ["Outcome", t.outcome], ["Reflection", t.reflection]] as const).filter(([, v]) => v).map(([k, v]) => <><dt key={k} className="text-ivory/45">{k}</dt><dd key={k + "v"}>{v}</dd></>)}</dl></GlassPanel>)}</div>
     </div>
@@ -118,7 +124,8 @@ export function Support() {
       <GlassPanel className="p-5 text-sm leading-relaxed text-ivory/75"><p className="meta mb-3">Please read</p>
         <p>This app supports reflection and practical habits. It is <strong>not</strong> medical or psychological treatment, and prayer alone is not a substitute for professional help with serious addiction, depression, anxiety or trauma.</p>
         <p className="mt-3">Stopping alcohol, opioids or benzodiazepines suddenly can be medically dangerous — speak to a doctor first. If you are thinking about harming yourself, contact your local emergency number or a crisis service right now, and tell someone near you.</p>
-        <p className="mt-3">Seeking a counsellor, doctor or support group is a sign of wisdom. Struggle and relapse do not mean God has abandoned you.</p></GlassPanel>
+        <p className="mt-3">Seeking a counsellor, doctor or support group is a sign of wisdom. Struggle and relapse do not mean God has abandoned you.</p>
+        <p className="meta mb-2 mt-5">Where to find help</p><ul className="space-y-2 text-xs">{HELP.map((h) => <li key={h.name}><strong className="text-ivory">{h.name}</strong><br />{h.detail}</li>)}</ul></GlassPanel>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Passage } from "@/components/scripture/Passage";
 import { Button, GlassPanel, PageHeader } from "@/components/ui";
-import { AmbientControls } from "@/components/ui/AmbientControls";
+import { HeavenAudioPanel, useHeavenAudio } from "@/features/heaven/Audio";
 import { Scene, type EnvId } from "@/features/heaven/Scene";
 import { ambient } from "@/lib/audio";
 import { call } from "@/lib/rpc";
@@ -23,13 +23,13 @@ export default function HeavenRoom() {
   const [sel, setSel] = useState<(typeof ENVS)[number] | null>(null);
   const [open, setOpen] = useState(false);
   const [mins, setMins] = useState(10); const [left, setLeft] = useState(0); const [intensity, setIntensity] = useState(0.5);
-  const [verses, setVerses] = useState(true); const [sound, setSound] = useState(false); const [ui, setUi] = useState(true); const [vi, setVi] = useState(0);
+  const [verses, setVerses] = useState(true); const [ui, setUi] = useState(true); const [vi, setVi] = useState(0);
   const started = useRef(0); const idle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const wake = () => { setUi(true); clearTimeout(idle.current); idle.current = setTimeout(() => setUi(false), 3500); };
   const end = async () => {
     const m = Math.round((Date.now() - started.current) / 60000);
-    ambient.stop(); setOpen(false); setSound(false);
+    ambient.stop(); setOpen(false);
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
     if (m >= 1 && sel) await call("session.save", { kind: "heaven-room", minutes: m, passageRef: sel.refs[vi] }).catch(() => {});
   };
@@ -39,6 +39,7 @@ export default function HeavenRoom() {
   useEffect(() => { if (!open || !sel) return; const t = setInterval(() => setVi((v) => (v + 1) % sel.refs.length), 45000); return () => clearInterval(t); }, [open, sel]);
   useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => { if (e.key === "Escape") void end(); else wake(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => ambient.stop(0.2), []);
+  useHeavenAudio(open, sel?.preset);
 
   return (
     <>
@@ -61,8 +62,7 @@ export default function HeavenRoom() {
           <div className={`absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-6 bg-gradient-to-t from-black/70 to-transparent p-4 text-xs text-ivory/80 transition-opacity duration-700 ${ui ? "opacity-100" : "pointer-events-none opacity-0"}`}>
             <label>Intensity <input type="range" min={0} max={1} step={0.05} value={intensity} onChange={(e) => setIntensity(Number(e.target.value))} aria-label="Intensity" className="ml-2 align-middle" /></label>
             <label className="flex items-center gap-1"><input type="checkbox" checked={verses} onChange={(e) => setVerses(e.target.checked)} />Scripture</label>
-            <label className="flex items-center gap-1"><input type="checkbox" checked={sound} onChange={(e) => { setSound(e.target.checked); if (e.target.checked) { ambient.start(); ambient.applyPreset(sel.preset); } else ambient.stop(); }} />Ambient sound</label>
-            {sound && <AmbientControls compact />}
+            <HeavenAudioPanel envPreset={sel.preset} />
           </div>
         </div>
       )}

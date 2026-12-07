@@ -1,0 +1,498 @@
+=== course systematic-theology/theology-proper
+source: Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases mainstream scholarship and public-domain creeds; it is not a quotation of any published work.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Explain the Christian doctrine of the Trinity and the biblical and historical reasons for it
+ - Describe the main attributes of God and distinguish incommunicable from communicable attributes
+ - Identify common errors (modalism, tritheism, subordinationism) and why the church rejected them
+@overview
+**Theology proper** is the doctrine of God: who God is, what God is like, and how God is one yet three. It is the foundation for every other doctrine. This course presents the classic Christian consensus (Nicene Trinitarianism) while noting where traditions differ, for example the *filioque* between East and West and the debate about divine simplicity and impassibility.
+
+=== lesson The Triune God
+refs: Deuteronomy 6:4; Matthew 28:19; John 1:1-14; John 14:15-26; 2 Corinthians 13:14; Ephesians 1:3-14
+@context
+The Trinity was not formulated in a vacuum. Early Christians, being Jewish monotheists, found themselves worshipping Jesus and experiencing the Spirit, and had to explain how this fit with "the LORD is one." The controversies of the third and fourth centuries (Sabellius/modalism, Arius, Pneumatomachians) produced the Nicene Creed (325, expanded at Constantinople 381): the Son is *homoousios* ("of one substance/being") with the Father, and the Spirit is worshipped and glorified together with them.
+@notes
+The Western church added *filioque* ("and from the Son") to the Creed's statement about the procession of the Spirit (Toledo, 589, and later widely); the Eastern churches reject the addition both for its content and because it was made unilaterally. Social Trinitarianism (stressing the three persons in loving communion) and "classical" Trinitarianism (stressing one divine essence and inseparable operations) differ in emphasis; both claim to be Nicene. Debates about eternal functional subordination of the Son (EFS) have divided some evangelical theologians. This lesson presents the common core.
+@sources
+Primary text (public domain): the Nicene Creed (325/381) and Athanasius, Four Discourses Against the Arians and On the Incarnation, available in English in the Nicene and Post-Nicene Fathers series (series 2, vol. 4; hosted at newadvent.org and ccel.org). Scholarly background consulted (paraphrased): J. N. D. Kelly, Early Christian Doctrines, 5th ed. (Continuum, 2000); Gerald Bray, The Doctrine of God (IVP, 1993); Fred Sanders, The Deep Things of God, 2nd ed. (Crossway, 2017). Lesson text: original synthesis, AI-assisted.
+@body
+## Introduction
+
+Christianity inherited Israel's confession, "Hear, O Israel: the LORD our God, the LORD is one" (Deuteronomy 6:4). It also confessed that the Father sent the Son and the Spirit, and baptised "in the name of the Father and of the Son and of the Holy Spirit" (Matthew 28:19). The doctrine of the **Trinity** is the church's attempt to hold these together: **one God, eternally existing as three persons — Father, Son and Holy Spirit.**
+
+## The biblical pattern
+
+The New Testament never gives a formula, but it constantly presents three who share the divine identity:
+
+- The **Word** who "was with God and was God" and became flesh (John 1:1–14).
+- The **Spirit**, sent by the Father in the Son's name, who teaches and reminds (John 14:15–26).
+- Blessings and baptismal formulas naming all three together (2 Corinthians 13:14; Ephesians 1:3–14).
+
+## The historical shaping
+
+Several early ideas were judged inadequate:
+
+| Teaching | Claim | Why rejected |
+|---|---|---|
+| **Modalism** (Sabellianism) | One God who appears in three "modes" or masks | Collapses real relations: the Father does not become the Son |
+| **Arianism** | The Son is the highest creature, not eternally God | Denies that the Son is truly God; undermines worship and salvation |
+| **Tritheism** | Three separate gods | Abandons monotheism |
+| **Subordinationism** | The Son/Spirit are lesser in being | Denies equality of nature |
+
+The Nicene settlement affirms that the Son is **begotten, not made**, of the same being as the Father, and that the Spirit proceeds from the Father (Constantinople, 381). The Cappadocian fathers (Basil, Gregory of Nazianzus, Gregory of Nyssa) gave the lasting vocabulary: **one *ousia* (being), three *hypostases* (persons).**
+
+## Why it matters
+
+The Trinity shapes how Christians understand love (God is eternally a communion of giving and receiving), salvation (the Father sends, the Son redeems, the Spirit applies) and worship (prayer to the Father through the Son in the Spirit). It also humbles speculation: the Trinity is a mystery to be confessed with care, not a puzzle to be solved with a neat analogy. Common analogies (water as ice/liquid/steam, a three-leaf clover) usually slide into modalism or tritheism.
+
+## Key terminology
+
+- **Trinity** — one God in three persons.
+- **Homoousios** — "of the same substance/being."
+- **Person (hypostasis)** — a distinct subsistence within the one divine being.
+- **Procession** — the Spirit's eternal relation to the Father (and, in the West, the Son).
+- **Perichoresis** — the mutual indwelling of the persons.
+
+## Discussion questions
+
+1. Why do analogies for the Trinity often mislead?
+2. How does the Trinity change what "God is love" (1 John 4:8) can mean?
+3. What is at stake in the East–West dispute over the *filioque*?
+
+## Review questions
+
+1. What did the Council of Nicaea affirm about the Son?
+2. Define modalism.
+3. Which fathers gave the vocabulary "one being, three persons"?
+
+=== lesson The Attributes of God
+refs: Exodus 3:13-15; Exodus 34:5-7; Psalm 139:1-12; Isaiah 6:1-5; Malachi 3:6; 1 John 4:7-12
+@context
+Christian reflection on God's attributes drew on Scripture and on philosophical vocabulary from Greek thought (Platonic, Aristotelian and Stoic). Medieval theologians such as Anselm and Thomas Aquinas systematised the divine attributes ("perfect being theology"). Reformed scholastics later organised them into incommunicable and communicable attributes.
+@notes
+Key debates: divine simplicity (God is not composed of parts; his attributes are identical with his being) — affirmed in classical theism but challenged by some recent theologians; impassibility (God is not subject to emotion/change imposed from outside) versus God's real love and compassion; timelessness versus everlastingness; open theism's denial of exhaustive foreknowledge. Always distinguish what Scripture says (God is holy, faithful, merciful) from systematic inferences (immutable, simple, timeless).
+@sources
+Primary text (public domain): Thomas Aquinas, Summa Theologiae I, qq. 3–26 (English Dominican translation, public domain; at newadvent.org/summa/). Scholarly background consulted (paraphrased): Wayne Grudem, Systematic Theology (Zondervan, 1994), chs. 11–13; Herman Bavinck, The Doctrine of God (Baker, 1977; Dutch original 1895–1901); Stephen R. Holmes, The Quest for the Trinity (IVP Academic, 2012). Lesson text: original synthesis, AI-assisted.
+@body
+## Introduction
+
+What is God like? Scripture answers in stories and titles: "I AM WHO I AM" (Exodus 3:14), "merciful and gracious, slow to anger, abounding in steadfast love" (Exodus 34:6). Theology collects such statements into **attributes**. We never describe God exhaustively; we speak truly but analogically.
+
+## Two ways of grouping
+
+**Incommunicable attributes** — those in which God is unlike creatures:
+- **Aseity** — God depends on nothing.
+- **Immutability** — God's character and purposes do not change (Malachi 3:6).
+- **Eternity** — God is not bound by time as we are.
+- **Omnipresence** — God is not limited by space (Psalm 139:7–12).
+- **Omniscience / Omnipotence** — perfect knowledge and power.
+
+**Communicable attributes** — those reflected in humans made in God's image:
+- **Holiness** — utterly set apart and pure (Isaiah 6:3).
+- **Love** — "God is love" (1 John 4:8) — not merely something God does but who God is.
+- **Justice, mercy, wisdom, faithfulness.**
+
+## Holding attributes together
+
+God's attributes are not parts added together. God's holiness is loving; his love is holy. Exodus 34:6–7 itself pairs compassion with justice. A common mistake is to imagine a conflict between attributes (an angry Father versus a kind Son); the biblical story presents the whole Trinity acting in love and justice.
+
+## Method: from what to what
+
+Good theology moves carefully:
+1. **Text** — what God reveals about himself.
+2. **Inference** — what must be true if those statements are true.
+3. **Humility** — recognising the limits of our categories; Isaiah's response to a vision of God's holiness is "Woe is me" (Isaiah 6:5).
+
+## Key terminology
+
+- **Attribute** — a characteristic truly ascribed to God.
+- **Aseity** — self-existence.
+- **Immutability** — unchangeableness.
+- **Divine simplicity** — the doctrine that God is not made of parts.
+- **Analogy** — language that is true of God but not in the same way as of creatures.
+
+## Discussion questions
+
+1. If God is unchanging, how do we understand passages where God "relents"?
+2. How does Exodus 34:5–7 hold justice and mercy together?
+3. Which attribute do you find hardest to hold alongside suffering in the world?
+
+## Review questions
+
+1. Define aseity.
+2. Give two incommunicable and two communicable attributes.
+3. What is the meaning of "analogical" language about God?
+
+=== quiz Theology Proper — Review quiz
+Q: What does homoousios mean?
+A*: Of the same being
+A: Of similar being
+A: Of a different being
+A: Of created being
+E: The Nicene Creed uses homoousios to affirm the Son is of one being with the Father.
+Q: Which heresy teaches that Father, Son and Spirit are only three modes of one person?
+A: Arianism
+A*: Modalism
+A: Docetism
+A: Pelagianism
+E: Modalism (Sabellianism) denies distinct persons.
+Q: Which is an incommunicable attribute of God?
+A: Love
+A: Holiness
+A*: Aseity
+A: Wisdom
+E: Aseity (self-existence) belongs to God alone.
+Q: The Cappadocian formula for the Trinity is:
+A: One person, three essences
+A*: One being, three persons
+A: Three beings, one person
+A: One being, one person
+E: One ousia, three hypostases.
+=== cards
+Trinity :: One God eternally existing as Father, Son and Holy Spirit.
+Homoousios :: "Of the same being"; the Nicene term for the Son's relation to the Father.
+Filioque :: "And from the Son"; the Western addition to the Creed about the Spirit's procession.
+Aseity :: God's self-existence; God depends on nothing.
+Perichoresis :: The mutual indwelling of the three divine persons.
+
+=== course systematic-theology/christology
+source: Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases mainstream scholarship and public-domain creeds; it is not a quotation of any published work.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Summarise New Testament witness to the identity and work of Jesus
+ - Explain the Chalcedonian definition and the heresies it addressed
+ - Compare the main theories of the atonement and their biblical grounding
+@overview
+**Christology** studies the person (who Jesus is) and work (what Jesus accomplished) of Christ. This course follows the church's path from the New Testament confession "Jesus is Lord" to the Council of Chalcedon (451), then turns to the meaning of the cross.
+
+=== lesson Who Is Jesus? From the New Testament to Chalcedon
+refs: Philippians 2:5-11; Colossians 1:15-20; John 1:1-14; Hebrews 1:1-4; Hebrews 4:14-16
+@context
+Early hymnic texts (Philippians 2:5–11; Colossians 1:15–20) show that very high claims about Christ were made within a few decades of his death. In the following centuries the church asked how Christ could be fully divine and fully human. Docetism denied his real humanity; Arianism denied his full divinity; Apollinarianism denied a full human mind; Nestorianism (as traditionally understood) separated the two natures into two persons; Eutychianism (monophysitism) fused them into one nature.
+@notes
+Chalcedon's reception was not universal: the Oriental Orthodox churches (Coptic, Ethiopian, Syriac, Armenian) did not accept it and are sometimes called "miaphysite" (one united nature from two); modern dialogues have found that much of the dispute turned on vocabulary. The Assyrian Church of the East traditionally rejects the title "Mother of God" for Mary but modern agreements have found shared Christology. Scholars also debate "high" versus "low" Christology in the New Testament and how early worship of Jesus emerged (Larry Hurtado, Richard Bauckham, Bart Ehrman take differing views).
+@sources
+Primary text (public domain): the Definition of Chalcedon (451), in English in Philip Schaff and Henry Wace (eds.), Nicene and Post-Nicene Fathers, series 2, vol. 14, and in Schaff's The Creeds of Christendom. Athanasius, On the Incarnation (public domain translation; newadvent.org/fathers/2802.htm). Scholarly background consulted (paraphrased): Larry W. Hurtado, Lord Jesus Christ: Devotion to Jesus in Earliest Christianity (Eerdmans, 2003); Richard Bauckham, Jesus and the God of Israel (Eerdmans, 2008); J. N. D. Kelly, Early Christian Doctrines (Continuum). Lesson text: original synthesis, AI-assisted.
+@body
+## Introduction
+
+"Who do you say that I am?" (Mark 8:29). Every generation of Christians has answered with the New Testament's own confession — Jesus is the Christ, the Son of God, Lord — and has asked what those words entail.
+
+## The New Testament witness
+
+- **Fully divine.** The Word "was God" and "became flesh" (John 1:1, 14). In Colossians 1:15–20 the Son is "the image of the invisible God" through whom all things were created. Hebrews 1:1–4 calls him the "radiance of God's glory."
+- **Fully human.** He was hungry, tired, grieved; he "learned obedience" and is a high priest who can sympathise with weakness (Hebrews 4:14–16).
+- **One person.** The New Testament never splits Jesus into two subjects; the same Lord who was crucified is the Lord of glory.
+- **Humble Lord.** Philippians 2:5–11 shows him not grasping equality with God but pouring himself out, receiving the name above every name.
+
+## The church's definition
+
+Councils clarified these claims. At **Nicaea (325)** the Son is *homoousios* with the Father. At **Constantinople (381)** the full humanity of Christ against Apollinarius was affirmed. At **Ephesus (431)** Mary was given the title *Theotokos* ("God-bearer") to safeguard the unity of Christ's person. At **Chalcedon (451)** the church confessed one Christ "in two natures, without confusion, without change, without division, without separation." The **Chalcedonian definition** is a boundary statement, not an explanation of *how* it can be so.
+
+## Why it matters
+
+Early writers like Athanasius argued that only one who is truly God can save and only one who is truly human can save humans: "that which is not assumed is not healed" (Gregory of Nazianzus). A Christ who is only divine does not stand with us; a Christ who is only human cannot rescue us.
+
+## Key terminology
+
+- **Incarnation** — God the Son taking human nature.
+- **Hypostatic union** — the union of divine and human natures in one person.
+- **Theotokos** — "God-bearer," a title for Mary affirming Christ's divinity.
+- **Docetism** — the idea that Christ only seemed to be human.
+- **Miaphysite** — the Oriental Orthodox view of one united nature, distinct from monophysitism.
+
+## Discussion questions
+
+1. What is at stake in affirming both Jesus' full divinity and his full humanity?
+2. How does Philippians 2:5–11 shape your picture of the Incarnation?
+3. Why might Oriental Orthodox and Chalcedonian churches have remained separate for 1500 years, and what has dialogue shown?
+
+## Review questions
+
+1. What four adverbs describe Chalcedon's account of the two natures?
+2. What was the issue at Ephesus (431)?
+3. Define Docetism.
+
+=== lesson The Cross: Theories of the Atonement
+refs: Isaiah 53:4-6; Mark 10:45; Romans 3:21-26; 2 Corinthians 5:18-21; Colossians 2:13-15; Hebrews 9:11-14; 1 Peter 2:21-25
+@context
+The New Testament uses many images for what Christ accomplished: sacrifice, ransom, redemption, reconciliation, victory, example, justification. The church has never adopted a single official "theory" of the atonement. Theories emphasise different biblical images.
+@notes
+The "classic" or *Christus Victor* motif (Gustaf Aulén's 1931 book on this theme) is prominent in many Church Fathers; Anselm's *Cur Deus Homo* (11th c.) gave the "satisfaction" model; Calvinist theology developed penal substitution; Abelard is associated with the moral influence view. Recent debates include the place of penal substitution (critiqued by some, e.g. in Joel Green and Mark Baker's *Recovering the Scandal of the Cross*, and strongly defended in *Pierced for Our Transgressions* by Jeffery, Ovey and Sach). Many recent writers advocate a combined, multi-image approach.
+@sources
+Primary texts (public domain): Anselm of Canterbury, Cur Deus Homo (English translation by S. N. Deane, 1903; at CCEL and Project Gutenberg); Athanasius, On the Incarnation, sections 8–10. Scholarly background consulted (paraphrased): Gustaf Aulén, Christus Victor (SPCK, 1931); Joel B. Green and Mark D. Baker, Recovering the Scandal of the Cross, 2nd ed. (IVP Academic, 2011); Steve Jeffery, Michael Ovey and Andrew Sach, Pierced for Our Transgressions (IVP, 2007); Fleming Rutledge, The Crucifixion (Eerdmans, 2015). Lesson text: original synthesis, AI-assisted.
+@body
+## Introduction
+
+"For the Son of Man also came not to be served but to serve, and to give his life as a ransom for many" (Mark 10:45). Christians agree that Christ's death accomplished something decisive. They have used several pictures to say what.
+
+## Biblical images
+
+| Image | Key passage | Idea |
+|---|---|---|
+| Sacrifice | Hebrews 9:11–14 | Christ's offering cleanses and opens access |
+| Substitution | Isaiah 53:4–6; 1 Peter 2:24 | He bears what we deserved |
+| Ransom / redemption | Mark 10:45 | Release from bondage |
+| Reconciliation | 2 Corinthians 5:18–21 | Enemies made friends |
+| Victory over powers | Colossians 2:13–15 | Principalities disarmed |
+| Righteousness / justification | Romans 3:21–26 | Declared righteous through faith |
+| Example | 1 Peter 2:21 | Following in his steps |
+
+## Major models in church history
+
+- **Ransom / Christus Victor** (many Fathers): Christ defeats sin, death and the devil.
+- **Satisfaction** (Anselm): sin dishonours God; the God-man offers what humanity owes.
+- **Penal substitution** (Reformation): Christ bears the penalty of sin in our place.
+- **Moral influence** (Abelard): the cross draws forth our love.
+- **Recapitulation** (Irenaeus): Christ re-lives and heals human existence.
+- **Participation / theosis** (Eastern tradition): Christ unites us to the divine life.
+
+## Reading well
+
+Each model is rooted in some texts and risks distortion when made exclusive. Many theologians propose a **many-sided** account where Christ is victor, substitute, example and healer. The shared ground: the cross is God's costly act of love for sinners (Romans 5:8), not a transaction in which a loving Son appeases an unwilling Father — the Trinity acts together.
+
+## Key terminology
+
+- **Atonement** — "at-one-ment"; how Christ's death reconciles God and humanity.
+- **Propitiation** — turning aside wrath (translators differ whether Romans 3:25 means propitiation or expiation).
+- **Expiation** — removal of sin or guilt.
+- **Substitution** — Christ in our place.
+- **Theosis** — participation in the divine life.
+
+## Discussion questions
+
+1. Which biblical image of the cross do you find most meaningful? Which is least familiar to you?
+2. What are the dangers of making one model exclusive?
+3. How does the Trinity guard against portraying the cross as a Son appeasing an angry Father?
+
+## Review questions
+
+1. Name three atonement images used in the New Testament.
+2. Who proposed the satisfaction view?
+3. What is *Christus Victor*?
+
+=== quiz Christology — Review quiz
+Q: What term did Ephesus (431) approve for Mary?
+A: Christotokos
+A*: Theotokos
+A: Anthropotokos
+A: Pneumatotokos
+E: Theotokos safeguards the unity of Christ's person.
+Q: Which council confessed Christ "in two natures, without confusion, without change, without division, without separation"?
+A: Nicaea
+A: Constantinople
+A: Ephesus
+A*: Chalcedon
+E: Chalcedon, 451.
+Q: Which model of the atonement is associated with Anselm?
+A: Moral influence
+A*: Satisfaction
+A: Recapitulation
+A: Christus Victor
+E: Cur Deus Homo develops the satisfaction view.
+Q: Docetism taught that Christ:
+A: was merely a creature
+A*: only seemed to be human
+A: had two persons
+A: was not risen
+E: Docetism (from dokeo, "to seem") denied his real humanity.
+=== cards
+Incarnation :: God the Son taking human nature in Jesus of Nazareth.
+Hypostatic union :: The union of divine and human natures in one person.
+Theotokos :: "God-bearer"; title for Mary affirming the divinity of her Son.
+Atonement :: How Christ's death reconciles God and humanity.
+Christus Victor :: The model that sees the cross as victory over sin, death and the powers.
+Penal substitution :: The view that Christ bore the penalty of sin in our place.
+
+=== course systematic-theology/pneumatology
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe the Spirit's person and work in Scripture
+ - Compare cessationist and continuationist views on spiritual gifts
+ - Explain the filioque dispute in outline
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added. See also the Observatory topic "Holy Spirit" for a bundled overview.
+
+## What the course covers
+
+The Spirit in the Old Testament (creation, empowerment, prophecy); the Spirit and Jesus; Pentecost (Acts 2); the Spirit in Paul (adoption, fruit, gifts, union); the personhood and deity of the Spirit; the *filioque*; baptism with/in the Spirit (Pentecostal, charismatic, Reformed and Catholic readings); spiritual gifts and their continuation.
+
+## Key passages
+
+Genesis 1:1-2; Ezekiel 36:26-27; John 14:15-26; Acts 2:1-21; Romans 8:1-17; 1 Corinthians 12-14; Galatians 5:16-26.
+
+## Reading list (published works)
+
+- Gordon D. Fee, *God's Empowering Presence* (Hendrickson, 1994).
+- Sinclair B. Ferguson, *The Holy Spirit* (IVP, 1996).
+- Amos Yong, *Spirit-Word-Community* (Ashgate, 2002) for Pentecostal-ecumenical perspectives.
+
+=== course systematic-theology/anthropology
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Explain the image of God and its main interpretations (structural, relational, functional)
+ - Compare monist and dualist accounts of the human person
+ - Describe human dignity and vocation in a Christian framework
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Created in the image of God (Genesis 1:26–28; Psalm 8); male and female; body, soul and spirit (dichotomy, trichotomy, holistic monism); human dignity and disability; vocation and work; the Fall's effects; Christ as the true human (Romans 5; Hebrews 2).
+
+## Key passages
+
+Genesis 1:26-28; Genesis 2:7; Psalm 8; Psalm 139:13-16; Romans 5:12-21; Hebrews 2:5-18.
+
+## Reading list (published works)
+
+- Anthony A. Hoekema, *Created in God's Image* (Eerdmans, 1986).
+- Joel B. Green, *Body, Soul, and Human Life* (Baker Academic, 2008).
+- David H. Kelsey, *Eccentric Existence: A Theological Anthropology*, 2 vols. (Westminster John Knox, 2009).
+
+=== course systematic-theology/hamartiology
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Define sin biblically and describe its personal, communal and structural dimensions
+ - Compare views of original sin (Augustinian, Eastern, Pelagian, Wesleyan)
+ - Relate sin and grace without minimising either
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added. This course is written with grace in view: sin is serious because God's love for people is serious.
+
+## What the course covers
+
+Biblical vocabulary of sin (missing the mark, rebellion, iniquity); Genesis 3 and Romans 5; the Augustine–Pelagius debate (Council of Carthage 418, Orange 529); original sin and total depravity; Eastern ancestral sin; social and structural sin; sin and addiction; guilt, shame and forgiveness.
+
+## Key passages
+
+Genesis 3; Psalm 51; Isaiah 59:1-2; Romans 3:9-26; Romans 5:12-21; Romans 7:14-25; 1 John 1:5-2:2.
+
+## Reading list (published works)
+
+- Cornelius Plantinga Jr., *Not the Way It's Supposed to Be: A Breviary of Sin* (Eerdmans, 1995).
+- Augustine, *On the Spirit and the Letter* and *Confessions* (public domain; newadvent.org/fathers).
+- Henri Blocher, *Original Sin: Illuminating the Riddle* (Eerdmans, 1997).
+
+=== course systematic-theology/soteriology
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe the components of salvation (calling, justification, adoption, sanctification, glorification)
+ - Compare Catholic, Orthodox, Lutheran, Reformed, Wesleyan and Pentecostal accounts
+ - Explain the grace/free will debate and the main positions (Calvinism, Arminianism, Molinism)
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Salvation in the Old and New Testaments; justification by faith (Romans, Galatians) and the Reformation debate; the Catholic "Joint Declaration on the Doctrine of Justification" (1999) with the Lutheran World Federation; Orthodox theosis; election and free will; the *ordo salutis*; assurance and perseverance.
+
+## Key passages
+
+Ephesians 2:1-10; Romans 3:21-4:8; Romans 8:28-39; Philippians 2:12-13; James 2:14-26; Titus 3:4-7.
+
+## Reading list (published works)
+
+- Michael J. Gorman, *Becoming the Gospel* / *Inhabiting the Cruciform God* (Eerdmans) on participation in Christ.
+- Thomas R. Schreiner and Bruce A. Ware, eds., *The Grace of God, the Bondage of the Will* (Baker, 1995) and Clark H. Pinnock, ed., *The Grace of God, the Will of Man* (Zondervan, 1989) for two sides of the grace/free-will debate.
+- Lutheran World Federation and the Catholic Church, *Joint Declaration on the Doctrine of Justification* (1999).
+
+=== course systematic-theology/ecclesiology
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe the biblical images of the church and the four creedal marks (one, holy, catholic, apostolic)
+ - Compare forms of church government and views of the sacraments/ordinances
+ - Discuss unity and division among Christians
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Church as people of God, body of Christ, temple of the Spirit; marks of the church; word, sacrament and discipline; baptism and the Lord's Supper across traditions; episcopal, presbyterian and congregational governance; mission; the ecumenical movement.
+
+## Key passages
+
+Matthew 16:13-20; Acts 2:42-47; 1 Corinthians 12:12-27; Ephesians 4:1-16; 1 Peter 2:4-10.
+
+## Reading list (published works)
+
+- Edmund P. Clowney, *The Church* (IVP, 1995).
+- Miroslav Volf, *After Our Likeness* (Eerdmans, 1998).
+- Lesslie Newbigin, *The Household of God* (SCM, 1953).
+
+=== course systematic-theology/eschatology
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe the biblical hope of resurrection and new creation
+ - Compare millennial views (premillennial, amillennial, postmillennial) fairly
+ - Discuss judgement, hell and universalism as debated topics with their biblical grounds
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added. See the Observatory for topic overviews of Heaven, Resurrection, Judgment and Eternal Life.
+
+## What the course covers
+
+Old Testament hope; Jesus' kingdom and the "already/not yet"; the intermediate state; resurrection of the body (1 Corinthians 15); the return of Christ; the millennium (Revelation 20); final judgement; annihilationism, eternal conscious torment and universalism as debated views; new creation.
+
+## Key passages
+
+Isaiah 65:17-25; Daniel 12:1-3; Matthew 24-25; 1 Corinthians 15:12-58; 1 Thessalonians 4:13-5:11; Revelation 20-22.
+
+## Reading list (published works)
+
+- N. T. Wright, *Surprised by Hope* (HarperOne, 2008).
+- Darrell L. Bock, ed., *Three Views on the Millennium and Beyond* (Zondervan, 1999).
+- Four Views on Hell, 2nd ed., ed. Preston Sprinkle (Zondervan, 2016).
+
+=== course systematic-theology/angelology
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe what Scripture says about angels without extrapolating beyond the text
+ - Trace how the tradition developed angelology (Pseudo-Dionysius, Aquinas)
+ - Discuss the biblical and traditional views on Satan and demons
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added. See the Observatory topics "Angels" and "Demons".
+
+## What the course covers
+
+Angels as messengers and servants; cherubim and seraphim; the "angel of the LORD"; named angels (Michael, Gabriel); guardian angels (Matthew 18:10; Acts 12:15); Satan and the fall of angels in tradition; limits of speculation (Colossians 2:18; Revelation 22:8-9).
+
+## Key passages
+
+Psalm 91:11-12; Isaiah 6:1-7; Daniel 10; Luke 1:26-38; Hebrews 1:5-14; Revelation 12:7-12.
+
+## Reading list (published works)
+
+- Michael S. Heiser, *The Unseen Realm* (Lexham, 2015) — a popular but contested work on the divine council; read with critical commentary.
+- Thomas Aquinas, *Summa Theologiae* I, qq. 50–64 (public domain English translation; newadvent.org/summa/).
+- Pseudo-Dionysius, *The Celestial Hierarchy* (public domain translations exist).
+
+=== course systematic-theology/theology-of-creation
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Explain creation *ex nihilo* and the goodness of the material world
+ - Describe providence and its relation to science and natural causes
+ - Discuss stewardship and care for creation
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Creation *ex nihilo*; creation and Trinity; the goodness of matter against Gnostic and dualist tendencies; providence (preservation, concurrence, governance); creation and evolutionary science (young-earth, old-earth, evolutionary creation views); sabbath; ecology and stewardship; new creation.
+
+## Key passages
+
+Genesis 1-2; Job 38-41; Psalm 19:1-6; Psalm 104; John 1:1-5; Colossians 1:15-20; Romans 8:18-25.
+
+## Reading list (published works)
+
+- Colin E. Gunton, *The Triune Creator* (Eerdmans, 1998).
+- Ian G. Barbour, *When Science Meets Religion* (HarperOne, 2000).
+- Richard Bauckham, *Living with Other Creatures* (Baylor University Press, 2011).

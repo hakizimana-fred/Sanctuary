@@ -1,0 +1,780 @@
+=== course christian-philosophy/problem-of-evil
+source: Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases the cited scholarship and is not a quotation of it; the Stanford Encyclopedia of Philosophy entry is an open-access reference.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Distinguish the logical and evidential problems of evil and the emotional/pastoral problem
+ - Explain free-will defence, soul-making theodicy and skeptical theism
+ - Respond to suffering with both intellectual care and compassion
+@overview
+If God is all-good and all-powerful, why is there evil and suffering? This is among the oldest and most serious objections to theism and among the hardest pastoral questions. This course examines the main philosophical arguments and responses, alongside the Bible's own treatment in Job, the Psalms and the cross.
+
+=== lesson The Logical and Evidential Problems
+refs: Job 1:1-22; Job 38:1-11; Psalm 22:1-5; Habakkuk 1:2-4; Romans 8:18-25
+@context
+Ancient formulations of the problem are attributed to Epicurus (preserved by later writers such as Lactantius). David Hume's *Dialogues Concerning Natural Religion* (1779) gave a classic modern statement. In the 20th century J. L. Mackie argued for a *logical* contradiction between God and evil ("Evil and Omnipotence," *Mind*, 1955), while Alvin Plantinga's free-will defence (1974) is widely regarded as showing that no such contradiction has been demonstrated. Attention then shifted to the *evidential* problem (William Rowe, Paul Draper).
+@notes
+The standard distinctions: *logical* problem (the existence of God is incompatible with the existence of evil); *evidential* problem (the amount and kind of evil makes God's existence improbable); *existential/pastoral* problem (how to live, grieve and believe in the face of actual suffering). *Defence* (showing a possible reason) vs. *theodicy* (proposing the actual reason). Philosophers (Christian and non-Christian) differ on whether evidential arguments succeed; this lesson presents them without a verdict.
+@sources
+Primary texts (public domain): Augustine, Enchiridion and Confessions, Book 7 (NPNF1-03 and NPNF1-01); Leibniz, Theodicy (1710); David Hume, Dialogues Concerning Natural Religion (1779). Open-access reference: Michael Tooley, "The Problem of Evil," Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/evil/ (consult the entry for the full bibliography). Scholarly background consulted (paraphrased): Alvin Plantinga, God, Freedom, and Evil (Eerdmans, 1977); Marilyn McCord Adams, Horrendous Evils and the Goodness of God (Cornell University Press, 1999); William L. Rowe, "The Problem of Evil and Some Varieties of Atheism," American Philosophical Quarterly 16 (1979). Lesson text: original synthesis, AI-assisted.
+@body
+## Introduction
+
+Evil takes many forms: **moral evil** (cruelty, injustice, abuse) and **natural evil** (disease, earthquake, famine). The question is not only abstract. The biblical writers themselves cry out: "How long, LORD, will I cry, and you will not hear?" (Habakkuk 1:2).
+
+## The classic argument
+
+A familiar way to set out the problem:
+
+1. If God is all-powerful, God can prevent evil.
+2. If God is all-good, God wants to prevent evil.
+3. Evil exists.
+4. Therefore, God is not both all-powerful and all-good (or does not exist).
+
+## Logical vs. evidential
+
+The **logical** problem claims that propositions 1–3 are *contradictory*. Plantinga's **free-will defence** replies that it is *possible* that God could not create free creatures who always choose rightly, so a world with real freedom and real moral good might require the possibility of moral evil. Most philosophers on all sides now regard the strict logical argument as unsuccessful.
+
+The **evidential** problem asks whether the *amount* and *kind* of evil — especially gratuitous suffering such as the agony of an animal in a forest fire or the death of an infant — is better explained without God. William Rowe's famous example of a fawn dying slowly illustrates the form of the argument.
+
+## Major responses
+
+| Response | Core idea | Notes |
+|---|---|---|
+| **Free-will defence** | God values free agency; evil results from misuse | Addresses moral evil; less clear for natural evil |
+| **Augustinian** | Evil as privation of good, resulting from the fall | Draws on Genesis 3; critiqued in light of evolutionary history |
+| **Irenaean / soul-making** (Irenaeus, John Hick) | The world is a place for moral and spiritual growth | Critiqued for the scale of unredeemed suffering |
+| **Skeptical theism** | We cannot expect to grasp God's reasons | Questions our inference from "no apparent reason" to "no reason" |
+| **Open theism / process** | God does not control every event | Controversial doctrinally |
+| **Christological / cruciform** | God enters and bears suffering in Christ | Moves from explanation toward solidarity and hope |
+
+## What Scripture does
+
+The Bible neither denies evil nor offers a single explanation. **Job** rejects simple retribution theology (his friends' view that suffering equals punishment) and presents God's response not as an explanation but as a revelation of divine wisdom (Job 38–41). The **Psalms of lament** (Psalm 22, 88) give permission to complain to God. **Romans 8:18–25** places present suffering within a hope for creation's redemption. The cross shows God not at a distance from suffering. None of these "solves" the philosophical problem; together they give a framework for facing it.
+
+## Key terminology
+
+- **Theodicy** — an attempt to justify God's ways in the face of evil.
+- **Defence** — an argument that evil does not make God's existence impossible.
+- **Gratuitous evil** — evil that serves no justifying purpose.
+- **Privation** — the view that evil is the absence of good, not a substance.
+- **Lament** — an honest prayer of grief and protest.
+
+## Discussion questions
+
+1. Why do some philosophers think the evidential problem is stronger than the logical?
+2. What is the difference between giving an *explanation* for suffering and offering *comfort* to someone who suffers?
+3. How do Job's friends go wrong, and how does God's response in Job 38 address (or not address) Job's question?
+
+## Review questions
+
+1. Define "theodicy."
+2. What is the free-will defence?
+3. Distinguish moral and natural evil.
+
+=== lesson Suffering, Lament and Hope
+refs: Psalm 13:1-6; Psalm 88:1-18; Lamentations 3:19-26; John 11:32-36; 2 Corinthians 1:3-7; Revelation 21:3-4
+@context
+Pastoral care for the suffering has long drawn on lament. Walter Brueggemann has argued that the church's liturgies of praise need to be balanced with the Bible's liturgies of complaint. Modern writers such as C. S. Lewis (*A Grief Observed*, 1961), Nicholas Wolterstorff (*Lament for a Son*, 1987) and Marilyn McCord Adams combine philosophical and personal reflection.
+@notes
+This lesson is a bridge between philosophy and pastoral care. It does not replace professional support. If you or someone you know is in crisis, contact local emergency or crisis services; the Inner Sanctum section of this app lists guidance on finding professional help.
+@sources
+Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased): Nicholas Wolterstorff, Lament for a Son (Eerdmans, 1987); C. S. Lewis, A Grief Observed (Faber & Faber, 1961); Walter Brueggemann, "The Costly Loss of Lament," Journal for the Study of the Old Testament 36 (1986). Primary texts: passages cited, in the bundled World English Bible.
+@body
+## Introduction
+
+Philosophy can map the problem of evil. It cannot by itself comfort a grieving person. The Bible gives a language for pain that is neither denial nor despair.
+
+## The language of lament
+
+Lament psalms share a pattern: **address** to God; **complaint** ("How long?"); **petition**; **trust** or **vow of praise**. Psalm 13 moves in six verses from "How long, LORD? Will you forget me forever?" to "I will sing to the LORD." Psalm 88 is unusual: it ends in darkness ("my companions are in the dark"), showing that the Bible makes room even for prayer that does not resolve.
+
+Lamentations 3 mixes anguish with the declaration, "The LORD's loving kindnesses indeed never cease; his mercies never fail" (3:22), spoken from the ruins of Jerusalem.
+
+## Jesus and suffering
+
+In John 11 Jesus meets Mary, who tells him that her brother would not have died had he been there. He does not offer an argument; he is "deeply moved" and weeps (11:33–35). The Gospels depict Jesus using the language of Psalm 22 on the cross. Christians see in the cross God's solidarity with the suffering and in the resurrection the promise that evil will not have the last word.
+
+## Comforting well
+
+2 Corinthians 1:3–7 describes God as the "Father of mercies and God of all comfort" who comforts us so that we can comfort others. Practically:
+
+- Presence matters more than explanation. Job's friends did well while they sat silently with him for seven days, and badly when they began to speak.
+- Avoid quick answers such as "everything happens for a reason" or "God needed another angel," which are not biblical and can wound.
+- Encourage honest prayer, including anger.
+- Recognise when grief or depression requires professional help.
+
+## Hope
+
+Revelation 21:3–4 promises that God will dwell with his people and "wipe away every tear". Christian hope does not deny present pain; it names a future in which it is undone. Theologians call this **eschatological theodicy**: the justification of God is finally given not in an argument but in a renewed creation.
+
+## Key terminology
+
+- **Lament** — a prayer or song expressing grief and protest to God.
+- **Eschatological** — concerning the final purposes of God.
+- **Solidarity** — standing with those who suffer.
+
+## Discussion questions
+
+1. Why might the Bible include psalms like Psalm 88 that end without resolution?
+2. What practices of comfort have you found most (and least) helpful?
+3. How can hope be affirmed without minimising present suffering?
+
+## Review questions
+
+1. List the four elements of a typical lament psalm.
+2. What does Jesus do at the tomb of Lazarus?
+3. What is meant by "eschatological theodicy"?
+
+=== quiz Problem of Evil — Review quiz
+Q: What is a theodicy?
+A: A proof that God does not exist
+A*: An attempt to justify God's ways in the face of evil
+A: A theory of knowledge
+A: A prayer of confession
+E: A defence argues only for possibility; a theodicy proposes the actual reason.
+Q: Which philosopher developed the modern free-will defence?
+A: J. L. Mackie
+A: David Hume
+A*: Alvin Plantinga
+A: William Rowe
+E: Plantinga, God, Freedom, and Evil (1974/1977).
+Q: The evidential problem of evil concerns:
+A: A contradiction between premises
+A*: Whether the amount and kind of evil makes God's existence improbable
+A: Natural science only
+A: The authority of Scripture
+E: It is probabilistic rather than strictly logical.
+Q: Which psalm ends without resolution?
+A: Psalm 23
+A: Psalm 13
+A*: Psalm 88
+A: Psalm 150
+E: Psalm 88 ends in darkness.
+=== cards
+Theodicy :: An attempt to justify God's goodness and power in view of evil.
+Free-will defence :: The argument that God's gift of freedom makes the possibility of moral evil coherent with divine goodness.
+Gratuitous evil :: Evil that serves no justifying purpose.
+Privation :: The Augustinian view that evil is the lack or corruption of good.
+Lament :: A prayer of grief and protest addressed to God.
+
+=== course christian-philosophy/arguments-for-god-s-existence
+source: Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases the cited scholarship and is not a quotation of it; the Stanford Encyclopedia of Philosophy entries are open-access references.
+license: Original content bundled with The Sanctuary
+objectives:
+ - State the ontological, cosmological, teleological and moral arguments in their classical and modern forms
+ - Evaluate strengths and standard objections without overstating what arguments prove
+ - Explain how arguments relate to faith
+@overview
+Philosophers have offered many arguments for God's existence. This course studies the main families fairly, including objections, and asks what such arguments can and cannot do.
+
+=== lesson Four Families of Arguments
+refs: Psalm 19:1-4; Romans 1:18-20; Acts 17:22-28
+@context
+Natural theology — the attempt to know something of God by reason and experience of the world — has biblical roots (Psalm 19; Romans 1; Acts 17) and a long philosophical history: Plato and Aristotle, Anselm (11th c.), Thomas Aquinas' "Five Ways" (13th c.), Descartes, Leibniz, Paley, Kant's critique (18th c.), and contemporary work by Plantinga, Swinburne, Craig and critics such as J. L. Mackie and Graham Oppy.
+@notes
+Reformed epistemology (Plantinga, Wolterstorff) argues that belief in God can be rational without arguments ("properly basic"). Karl Barth rejected natural theology as a basis for knowing God; Catholic teaching (Vatican I) affirms God can be known by reason. Kant argued that theoretical reason cannot prove God; he gave a moral argument instead. Notes on the debates and bibliographies are in the SEP entries.
+@sources
+Primary texts (public domain): Anselm, Proslogion (English translation by S. N. Deane, 1903; Project Gutenberg and CCEL); Thomas Aquinas, Summa Theologiae I, q. 2, a. 3 (Fathers of the English Dominican Province translation; newadvent.org/summa/1002.htm); William Paley, Natural Theology (1802). Open-access references (consult for details and bibliography): Stanford Encyclopedia of Philosophy entries "Ontological Arguments" (https://plato.stanford.edu/entries/ontological-arguments/), "Cosmological Argument" (https://plato.stanford.edu/entries/cosmological-argument/), "Teleological Arguments for God's Existence" (https://plato.stanford.edu/entries/teleological-arguments/). Scholarly background consulted (paraphrased): Richard Swinburne, The Existence of God, 2nd ed. (Oxford University Press, 2004); J. L. Mackie, The Miracle of Theism (Oxford University Press, 1982). Lesson text: original synthesis, AI-assisted.
+@body
+## Introduction
+
+Do arguments matter for faith? The Bible rarely argues *for* God's existence; it assumes it and points to creation (Psalm 19:1–4; Romans 1:20). Yet in every age Christians have asked whether reason can support belief. Arguments are tools for clarifying and testing belief, not substitutes for trust.
+
+## 1. The ontological argument
+
+Anselm (*Proslogion*, 1078) defined God as "that than which nothing greater can be conceived." Something that exists in reality is greater than something that exists only in the mind; so God must exist in reality. Gaunilo replied with a "perfect island"; Kant objected that "existence is not a predicate." Modern modal versions (Plantinga) argue that if God's existence is possible, it is necessary. Many philosophers find the argument intriguing but not persuasive; others find the modal version valid, contesting only the premise that God's existence is possible.
+
+## 2. The cosmological argument
+
+Starting from the existence of the universe or of contingent things, it argues for a necessary first cause or sufficient reason. Aquinas' first three "Ways" (motion, causation, contingency) and Leibniz's *principle of sufficient reason* are classic forms. The **kalām** argument (al-Ghazali; William Lane Craig) argues: whatever begins to exist has a cause; the universe began to exist; therefore the universe has a cause. Objections: Hume and Kant questioned the principle of causality beyond experience; critics ask why the first cause must be God, and whether a brute fact is more reasonable.
+
+## 3. The teleological (design) argument
+
+From order, purpose or fine-tuning in the universe to a designer. Paley's watchmaker (1802) was undermined, many think, by Darwin's account of natural selection; contemporary versions appeal to the *fine-tuning* of physical constants for life (the multiverse is a main objection). Aquinas' Fifth Way concerns goal-directedness in nature, not the biological design Paley discussed.
+
+## 4. The moral argument
+
+If objective moral values and duties exist, they are best grounded in God's nature; they do exist; so God exists. Responses include non-theistic moral realism, evolutionary accounts of moral belief and Euthyphro-type objections ("is something good because God commands it, or does God command it because it is good?" — classical theism answers that the good is grounded in God's own nature).
+
+## What arguments can and can't do
+
+At most, arguments show that belief in God is *reasonable*; they cannot compel assent and do not by themselves reach the God of the Gospels. Pascal famously distinguished the "God of the philosophers" from "the God of Abraham, Isaac and Jacob." Even the best arguments invite response: fear of the Lord is the beginning of wisdom, not just of argument.
+
+## Key terminology
+
+- **Natural theology** — knowledge of God through reason and nature.
+- **Contingent / necessary** — dependent / not dependent for existence.
+- **Principle of sufficient reason** — everything has an explanation.
+- **Fine-tuning** — the claim that physical constants appear precisely set for life.
+- **Kalām** — a family of cosmological arguments from medieval Islamic thought.
+
+## Discussion questions
+
+1. Do you think arguments for God's existence can strengthen faith? Why or why not?
+2. Which of the four families do you find most persuasive, and what is the best objection to it?
+3. What did Pascal mean by distinguishing the God of the philosophers from the God of Abraham?
+
+## Review questions
+
+1. State Anselm's definition of God.
+2. What is the kalām argument?
+3. What is the Euthyphro dilemma?
+
+=== quiz Arguments for God's Existence — Review quiz
+Q: Anselm's ontological argument begins with the definition of God as:
+A*: That than which nothing greater can be conceived
+A: The first mover
+A: The designer of the universe
+A: The moral lawgiver
+E: Proslogion, ch. 2.
+Q: The kalām argument says that:
+A: Existence is not a predicate
+A*: Whatever begins to exist has a cause, and the universe began to exist
+A: Design implies a designer
+A: Morality is subjective
+E: A form of cosmological argument.
+Q: Who objected that "existence is not a predicate"?
+A: Aquinas
+A: Anselm
+A*: Kant
+A: Paley
+E: Kant's critique of the ontological argument.
+=== cards
+Natural theology :: Knowledge of God through reason and the natural world.
+Ontological argument :: An a priori argument from the concept of God (Anselm).
+Cosmological argument :: An argument from the existence of the universe to a first cause or sufficient reason.
+Teleological argument :: An argument from order or purpose to a designer.
+Euthyphro dilemma :: Is the good good because God commands it, or does God command it because it is good?
+
+=== course christian-philosophy/faith-and-reason
+source: Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases the cited scholarship and is not a quotation of it.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe major models of the relationship between faith and reason
+ - Explain what faith means in Scripture and in the tradition
+ - Discuss fideism, rationalism and critical realist approaches
+@overview
+Does Christian faith depend on evidence? Does reason threaten faith? This course examines how Christian thinkers from Paul to Aquinas to Plantinga have answered.
+
+=== lesson Models of Faith and Reason
+refs: Isaiah 1:18; 1 Corinthians 1:18-25; Hebrews 11:1-3; Acts 17:16-34; 1 Peter 3:15
+@context
+Tertullian's rhetorical question, "What has Athens to do with Jerusalem?" is often taken to represent suspicion of philosophy; Justin Martyr and Clement of Alexandria represent a more positive stance ("whatever is true is ours"). Augustine's "faith seeking understanding" (*fides quaerens intellectum*, later Anselm's phrase) shaped the medieval tradition. Aquinas distinguished truths accessible to reason from those known only by revelation. The Reformation and Enlightenment raised new issues of authority and evidence.
+@notes
+Models in the literature: (1) *Conflict* (faith and reason are opposed — held by militant atheists and some fideists); (2) *Independence* (separate domains); (3) *Integration/harmony* (Aquinas, much of the Christian mainstream). Fideism (Kierkegaard is often, though contested, associated; Pascal and Tertullian are cited) holds that faith does not need rational support. Evidentialism holds beliefs should be proportioned to evidence; Reformed epistemology (Plantinga) argues belief in God can be properly basic. Fides et Ratio (John Paul II, 1998) is a Catholic statement; for an Orthodox perspective see the writings of Georges Florovsky.
+@sources
+Primary texts (public domain): Augustine, Confessions and On Christian Doctrine (NPNF1-01, NPNF1-02); Anselm, Proslogion (Deane translation, 1903); Pascal, Pensées (public domain translations). Scholarly background consulted (paraphrased): Alvin Plantinga, Warranted Christian Belief (Oxford University Press, 2000); John Paul II, Fides et Ratio (encyclical, 1998; freely available from the Vatican website); C. Stephen Evans, Faith Beyond Reason (Edinburgh University Press, 1998). Lesson text: original synthesis, AI-assisted.
+@body
+## Introduction
+
+Scripture invites reason: "Come now, and let us reason together" (Isaiah 1:18); believers are to "give an answer" for their hope (1 Peter 3:15). Scripture also warns that human wisdom can fail to know God (1 Corinthians 1:18–25). Christian thinkers have therefore asked how the two fit.
+
+## What is faith?
+
+Faith in the Bible is more than assent to propositions; it is **trust** (Hebrew *'emunah*, Greek *pistis*) grounded in God's faithfulness. Hebrews 11:1 describes faith as "assurance of things hoped for, proof of things not seen." Traditional analysis includes *notitia* (knowledge), *assensus* (assent) and *fiducia* (trust).
+
+## Models
+
+| Model | Summary | Example |
+|---|---|---|
+| **Harmony** | Reason and faith are complementary; reason prepares for and explores faith | Augustine, Anselm, Aquinas |
+| **Fideism** | Faith does not need or may be undermined by reasons | Some readings of Tertullian, Kierkegaard |
+| **Rationalism/evidentialism** | Belief should be proportioned to evidence | Locke; contemporary evidentialists |
+| **Reformed epistemology** | Belief in God can be properly basic, like belief in other minds | Plantinga, Wolterstorff |
+| **Conflict** | Faith and science/reason are fundamentally opposed | Some popular atheism; some fundamentalism |
+
+## Practising both
+
+Paul at Athens (Acts 17) engages the Athenians through their own poets and altars, reasoning and proclaiming. A balanced approach:
+
+- values honest questions and doubt as part of seeking;
+- recognises that reason is limited and fallible (including ours);
+- recognises that trust in God involves the whole person, not only the intellect;
+- distinguishes certainty (psychological) from knowledge and good reasons.
+
+## Key terminology
+
+- **Fideism** — the view that faith is independent of or opposed to reason.
+- **Evidentialism** — the view that beliefs require supporting evidence.
+- **Properly basic belief** — a belief rational without being based on other beliefs.
+- **Fides quaerens intellectum** — "faith seeking understanding."
+
+## Discussion questions
+
+1. How does Paul's speech in Acts 17 model engagement with non-Christian thought?
+2. Is there such a thing as reasonable doubt within faith?
+3. What could "faith seeking understanding" look like in your own life?
+
+## Review questions
+
+1. What are *notitia*, *assensus* and *fiducia*?
+2. What is fideism?
+3. Who is associated with "faith seeking understanding"?
+
+=== quiz Faith and Reason — Review quiz
+Q: "Faith seeking understanding" is associated with:
+A: Tertullian
+A*: Augustine and Anselm
+A: Kant
+A: Hume
+E: Fides quaerens intellectum.
+Q: Fideism is the view that:
+A*: Faith does not depend on rational support
+A: Only evidence justifies belief
+A: Faith and reason are harmonious
+A: Science disproves faith
+E: Fideism is contrasted with evidentialism.
+Q: In the traditional analysis, "fiducia" means:
+A: knowledge
+A: assent
+A*: trust
+A: doubt
+E: Notitia, assensus, fiducia.
+=== cards
+Fideism :: The view that faith does not require (and may be hindered by) rational support.
+Evidentialism :: The view that beliefs should be proportioned to evidence.
+Properly basic belief :: A belief rational to hold without inferential support.
+Fides quaerens intellectum :: "Faith seeking understanding."
+
+=== course christian-philosophy/philosophy-of-religion
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Survey the central questions of philosophy of religion
+ - Use the Stanford Encyclopedia of Philosophy and the Internet Encyclopedia of Philosophy as research starting points
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+The nature of God and divine attributes; religious language; religious experience; miracles; arguments for and against God; the problem of evil; divine foreknowledge and human freedom; religious pluralism; life after death.
+
+## Free reference works
+
+The Stanford Encyclopedia of Philosophy (https://plato.stanford.edu/) and the Internet Encyclopedia of Philosophy (https://iep.utm.edu/) are free, peer-reviewed references with extensive bibliographies; use them when online. This app does not copy their text.
+
+## Reading list (published works)
+
+- Michael Peterson, William Hasker, Bruce Reichenbach and David Basinger, *Reason and Religious Belief*, 5th ed. (Oxford University Press, 2013).
+- Charles Taliaferro, *Contemporary Philosophy of Religion* (Blackwell, 1998).
+
+=== course christian-philosophy/metaphysics
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe core metaphysical questions (being, substance, causation, time, universals)
+ - Relate classical metaphysics to Christian doctrines of God and creation
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Being and essence (Aristotle, Aquinas); substance and accident; causation; time and eternity; universals and particulars; metaphysics and the Trinity, Incarnation and Eucharist.
+
+## Reading list (published works)
+
+- Edward Feser, *Scholastic Metaphysics* (Editiones Scholasticae, 2014).
+- Peter van Inwagen, *Metaphysics*, 4th ed. (Westview, 2014).
+
+=== course christian-philosophy/ethics
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Compare virtue ethics, deontology, consequentialism and divine command theory
+ - Evaluate their fit with Christian moral teaching
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added. See also the *Christian Ethics* department.
+
+## What the course covers
+
+Aristotle and the virtues; natural law (Aquinas); Kant and duty; utilitarianism; divine command theory; Christian ethics as formed by Scripture, tradition, reason and experience.
+
+## Reading list (published works)
+
+- Alasdair MacIntyre, *After Virtue*, 3rd ed. (University of Notre Dame Press, 2007).
+- Scott B. Rae, *Moral Choices*, 4th ed. (Zondervan, 2018).
+
+=== course christian-philosophy/free-will
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Distinguish determinism, libertarianism and compatibilism
+ - Describe how Christian traditions relate divine sovereignty and human freedom
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Free will and moral responsibility; compatibilism and libertarian freedom; divine foreknowledge and providence; Calvinism, Arminianism and Molinism; Augustine versus Pelagius; neuroscience and freedom. Stanford Encyclopedia of Philosophy entry: "Free Will" (https://plato.stanford.edu/entries/freewill/).
+
+## Reading list (published works)
+
+- Robert Kane, ed., *The Oxford Handbook of Free Will*, 2nd ed. (Oxford University Press, 2011).
+- Luis de Molina, *On Divine Foreknowledge* (Cornell University Press, 1988; translated by Alfred J. Freddoso).
+
+=== course christian-philosophy/consciousness
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe the mind-body problem and major positions
+ - Relate these to Christian views of the soul
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added. See the Observatory topic "The Soul."
+
+## What the course covers
+
+Dualism (substance and property); physicalism and non-reductive physicalism; Christian anthropological views; the hard problem of consciousness; personal identity and resurrection; artificial intelligence and consciousness.
+
+## Reading list (published works)
+
+- Malcolm Jeeves and Warren S. Brown, *Neuroscience, Psychology, and Religion* (Templeton, 2009).
+- J. P. Moreland and Scott B. Rae, *Body and Soul* (IVP, 2000).
+
+=== course christian-philosophy/epistemology
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Define knowledge, justification, warrant and testimony
+ - Relate epistemology to faith, Scripture and tradition
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Knowledge as justified true belief and the Gettier problem; foundationalism and coherentism; reliabilism and virtue epistemology; testimony and trust; religious epistemology; authority of Scripture and tradition.
+
+## Reading list (published works)
+
+- Linda Zagzebski, *Virtues of the Mind* (Cambridge University Press, 1996).
+- Alvin Plantinga, *Warrant: The Current Debate* (Oxford University Press, 1993).
+
+=== course christian-ethics/forgiveness
+source: Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases the cited scholarship and is not a quotation of it.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe the biblical basis for divine and human forgiveness
+ - Distinguish forgiveness from reconciliation, excusing and forgetting
+ - Recognise when forgiveness requires safety, justice and professional support
+@overview
+Forgiveness is central to the Christian message and often misunderstood. This course explores forgiveness theologically and practically, with particular care for people who have been harmed.
+
+=== lesson What Forgiveness Is and Is Not
+refs: Matthew 6:12-15; Matthew 18:21-35; Luke 23:34; Colossians 3:12-14; Ephesians 4:31-32; Psalm 103:8-12
+@context
+The Lord's Prayer ties asking for forgiveness to forgiving others. The parable of the unforgiving servant (Matthew 18:21–35) places human forgiveness in response to the greater debt God has cancelled. In the Christian tradition, forgiveness has been tied to repentance (Luke 17:3–4), to costly love (Luke 23:34) and to the church's practice of confession and reconciliation.
+@notes
+Psychological research (Everett Worthington, Robert Enright) distinguishes *decisional* from *emotional* forgiveness and notes that reconciliation requires trustworthiness of the other party. Pastoral writers (Lewis Smedes; Miroslav Volf; Marjorie Thompson) differ on whether forgiveness is conditional on repentance; interpreters often distinguish a *heart posture* of forgiveness (releasing vengeance) from the *restoration of relationship*, which requires repentance and change. Victims of abuse should not be pressured to reconcile or to remain in unsafe situations.
+@sources
+Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased): Lewis B. Smedes, Forgive and Forget (Harper & Row, 1984); Miroslav Volf, Free of Charge (Zondervan, 2005); Everett L. Worthington Jr., Forgiveness and Reconciliation: Theory and Application (Routledge, 2006); L. Gregory Jones, Embodying Forgiveness (Eerdmans, 1995). Primary texts: passages cited, in the bundled World English Bible.
+@body
+## Introduction
+
+"Forgive us our debts, as we also have forgiven our debtors" (Matthew 6:12). Forgiveness is at the heart of the gospel: God forgives in Christ (Ephesians 4:32). It is also one of the hardest things asked of us.
+
+## What forgiveness is
+
+- **Release**: giving up the claim to revenge or repayment, entrusting justice to God.
+- **A decision** that may take time, and **a process** for the emotions to follow.
+- **A response to grace**: "forgiving each other, just as God also in Christ forgave you."
+
+## What it is not
+
+- **Not excusing** — forgiveness presupposes that a wrong was done. It does not say "it didn't matter."
+- **Not forgetting** — memory remains; healing changes how we remember.
+- **Not automatic reconciliation** — reconciliation requires the wrongdoer's repentance and a rebuilding of trust, which may be partial or impossible.
+- **Not enabling harm** — forgiving someone does not mean remaining in danger or removing consequences.
+- **Not a demand placed on the vulnerable** — those who have been abused should be supported by safe people and professionals, not rushed into a premature forgiveness.
+
+## Forgiving oneself, and receiving grace
+
+Many believers struggle to accept God's forgiveness for themselves. Psalm 103:8–12 describes a God "compassionate and gracious, slow to anger" who removes our transgressions "as far as the east is from the west." A relapse or failure is not evidence that grace has run out. The aim is repentance (turning), not shame. The Inner Sanctum treats recovery in exactly this way.
+
+## Practices
+
+1. Name the harm honestly, including its cost.
+2. Bring it to God in prayer, including anger.
+3. Ask for the grace to release the debt, and to seek good for the other where possible.
+4. Seek wise counsel on boundaries and, where needed, accountability or legal action.
+5. Revisit as needed; forgiveness can be a long road.
+
+## Key terminology
+
+- **Repentance** — a change of mind and direction (Greek *metanoia*).
+- **Reconciliation** — restored relationship.
+- **Boundary** — a limit protecting safety and integrity.
+- **Confession** — honest acknowledgment of sin to God and, in some traditions, to others.
+
+## Discussion questions
+
+1. How does the parable in Matthew 18:21–35 link divine and human forgiveness?
+2. What is the difference between forgiving and reconciling?
+3. What might responsible support look like for someone who has been seriously wronged?
+
+## Review questions
+
+1. Give two things forgiveness is not.
+2. What does Ephesians 4:32 give as the pattern for forgiving others?
+3. Why must reconciliation be distinguished from forgiveness?
+
+=== quiz Forgiveness — Review quiz
+Q: According to this lesson, forgiveness is NOT:
+A: Releasing the claim for revenge
+A*: Automatic reconciliation or excusing the wrong
+A: A response to God's grace
+A: A process that can take time
+E: Forgiveness differs from excusing and from reconciliation.
+Q: Which parable links human forgiveness to the greater debt God has cancelled?
+A: The Good Samaritan
+A*: The Unforgiving Servant
+A: The Prodigal Son
+A: The Sower
+E: Matthew 18:21–35.
+=== cards
+Forgiveness :: Releasing the claim to revenge and entrusting justice to God.
+Reconciliation :: The restoration of a relationship; requires repentance and rebuilding trust.
+Repentance :: A change of mind and direction (Greek metanoia).
+
+=== course christian-ethics/virtue
+source: Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases the cited works and public-domain sources; it is not a quotation of them.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe the classical and theological virtues
+ - Explain how habit, grace and community form character
+ - Plan small, realistic practices to grow in a chosen virtue
+@overview
+Christian ethics is not only about rules or consequences, but about the kind of people we become. This course introduces virtue ethics from Aristotle to the New Testament and the monastic tradition, with a view to practical formation.
+
+=== lesson Character, Habit and Grace
+refs: Galatians 5:22-23; 2 Peter 1:3-8; Romans 5:3-5; Philippians 4:8-9; Colossians 3:12-17
+@context
+Aristotle's *Nicomachean Ethics* described virtue as a stable disposition formed by habit, aiming at human flourishing (*eudaimonia*). Thomas Aquinas integrated Aristotle with Christian theology: the four **cardinal virtues** (prudence, justice, fortitude, temperance) can be practised by anyone, but they are perfected by the three **theological virtues** (faith, hope and love, 1 Corinthians 13:13), which are gifts of God.
+@notes
+Protestant concerns: that virtue ethics might encourage self-reliance or works-righteousness; responses emphasise that virtues are formed by grace and the Spirit (Galatians 5:22–23 calls them the "fruit of the Spirit," not human achievements). Alasdair MacIntyre's *After Virtue* (1981) revived virtue ethics; Stanley Hauerwas, N. T. Wright and Dallas Willard have written on Christian character formation. The Eastern tradition speaks of the virtues in the context of *theosis*. The monastic tradition lists eight (later seven) "deadly sins" or vices (Evagrius Ponticus, John Cassian, Gregory the Great) and corresponding virtues.
+@sources
+Primary texts (public domain): Aristotle, Nicomachean Ethics (translation by W. D. Ross, 1925; public domain in many jurisdictions); Thomas Aquinas, Summa Theologiae I-II, qq. 55–67 (newadvent.org/summa/); John Cassian, Institutes and Conferences (NPNF2-11). Scholarly background consulted (paraphrased): Alasdair MacIntyre, After Virtue, 3rd ed. (University of Notre Dame Press, 2007); N. T. Wright, After You Believe (HarperOne, 2010); Dallas Willard, Renovation of the Heart (NavPress, 2002). Lesson text: original synthesis, AI-assisted.
+@body
+## Introduction
+
+Peter urges believers to "add to your faith virtue; and to virtue, knowledge; and to knowledge, self-control; ..." (2 Peter 1:5–7), a ladder that ends in love. The New Testament assumes that character grows.
+
+## What is a virtue?
+
+A virtue is a settled disposition to think, feel and act well. It is not a one-off act but a **second nature** acquired by repeated practice. Habits shape us: a person who repeatedly tells the truth becomes truthful, and becomes the kind of person for whom lying is out of character.
+
+## The virtues in the tradition
+
+| Cardinal | Meaning |
+|---|---|
+| Prudence | Practical wisdom: seeing what to do |
+| Justice | Giving each their due |
+| Fortitude | Courage in difficulty |
+| Temperance | Self-control in pleasures |
+
+| Theological | Source |
+|---|---|
+| Faith | Trust in God |
+| Hope | Confident expectation of God's promises |
+| Love | The greatest; the form of all virtues (1 Corinthians 13) |
+
+The Bible's list of the **fruit of the Spirit** (love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control: Galatians 5:22–23) shows that virtue is also gift: the Spirit forms character in those who walk with Christ.
+
+## Grace and practice
+
+Does effort conflict with grace? Paul writes, "work out your own salvation with fear and trembling, for it is God who works in you" (Philippians 2:12–13). Spiritual disciplines (prayer, Scripture, fasting, service, community) are not ways of earning God's favour but ways of placing ourselves where grace can work, like a gardener who tends what only God makes grow.
+
+Failure belongs to this process. Romans 5:3–5 speaks of suffering producing endurance, character and hope. A believer who stumbles is not outside grace; repentance and fresh beginnings are part of the path.
+
+## A small practice
+
+1. Choose one virtue (for example patience).
+2. Notice a situation where it is tested this week.
+3. Choose a small action (pause before replying; pray the situation).
+4. Review without self-condemnation: what helped? What will you try tomorrow?
+
+## Key terminology
+
+- **Virtue** — a stable, good disposition of character.
+- **Vice** — a stable bad disposition.
+- **Cardinal virtues** — prudence, justice, fortitude, temperance.
+- **Theological virtues** — faith, hope, love.
+- **Eudaimonia** — flourishing; Aristotle's term for the good life.
+
+## Discussion questions
+
+1. How do the "fruit of the Spirit" relate to human effort?
+2. Which virtue would you like to grow in, and what small habit might help?
+3. How can a faith community support character formation?
+
+## Review questions
+
+1. Name the four cardinal virtues.
+2. What are the three theological virtues?
+3. Why is failure not the end of growth in virtue?
+
+=== quiz Virtue — Review quiz
+Q: Which of these is a theological virtue?
+A: Prudence
+A: Justice
+A*: Hope
+A: Temperance
+E: Faith, hope and love.
+Q: Galatians 5:22–23 describes virtues as:
+A: Achievements of discipline
+A*: The fruit of the Spirit
+A: Natural talents
+A: Rules of the Law
+E: Gifts formed by the Spirit.
+=== cards
+Virtue :: A stable disposition to think, feel and act well.
+Cardinal virtues :: Prudence, justice, fortitude and temperance.
+Theological virtues :: Faith, hope and love.
+Fruit of the Spirit :: Love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control (Galatians 5:22-23).
+
+=== course christian-ethics/moral-theology
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe how Scripture, tradition, reason and experience inform moral decisions
+ - Compare natural law, divine command, virtue and discipleship approaches
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Sources of moral authority; the Ten Commandments and the Sermon on the Mount; natural law; conscience; casuistry; ethical decision-making in the church.
+
+## Reading list (published works)
+
+- Oliver O'Donovan, *Resurrection and Moral Order*, 2nd ed. (Eerdmans, 1994).
+- Richard B. Hays, *The Moral Vision of the New Testament* (HarperSanFrancisco, 1996).
+- Stanley Hauerwas, *The Peaceable Kingdom* (University of Notre Dame Press, 1983).
+
+=== course christian-ethics/purity
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe the biblical meaning of purity and holiness (clean/unclean; purity of heart)
+ - Distinguish purity as wholehearted devotion from shame-based "purity culture"
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added. This course is deliberately grace-centred: it treats purity as wholehearted love of God, not as a score or a status that can be "lost."
+
+## What the course covers
+
+Holiness in Leviticus; "blessed are the pure in heart" (Matthew 5:8); Jesus on what defiles (Mark 7:14-23); cleansing and forgiveness in Christ (1 John 1:9); critiques of shame-based purity culture; desire, discipline and community.
+
+## Reading list (published works)
+
+- Mary Douglas, *Purity and Danger* (Routledge, 1966) — anthropological background on purity.
+- Linda Kay Klein, *Pure: Inside the Evangelical Movement That Shamed a Generation of Young Women* (Touchstone, 2018) for a critique, read alongside confessional treatments.
+
+=== course christian-ethics/integrity
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe integrity as integration of belief, speech and action
+ - Examine honesty, promise-keeping and accountability
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Integrity (Hebrew *tom*, *tamam*) in Job, Proverbs and the Psalms; truthfulness (Ephesians 4:25); hypocrisy (Matthew 23); integrity in work, money and public life; accountability in community.
+
+## Key passages
+
+Psalm 15; Proverbs 10:9; Matthew 5:33-37; Ephesians 4:25; James 5:12.
+
+## Reading list (published works)
+
+- Stephen L. Carter, *Integrity* (Basic Books, 1996).
+
+=== course christian-ethics/compassion
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe God's compassion and the call to imitate it
+ - Practise attentive, practical compassion
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Compassion in the character of God (Exodus 34:6; Psalm 103); Jesus' compassion in the Gospels; the Good Samaritan (Luke 10:25-37); compassion and justice; compassion fatigue and care for caregivers.
+
+## Reading list (published works)
+
+- Henri J. M. Nouwen, Donald P. McNeill and Douglas A. Morrison, *Compassion* (Doubleday, 1982).
+
+=== course christian-ethics/sexual-ethics
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe the main Christian traditions' teaching on sexuality, marriage and celibacy
+ - Discuss interpretive disagreements fairly and non-judgementally
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added. This course presents the range of positions held within Christian traditions, notes the biblical texts each side appeals to, and treats the topic with dignity and without shaming.
+
+## What the course covers
+
+Creation, marriage and sexuality (Genesis 1–2; Song of Solomon); Jesus and Paul on marriage and singleness; the historic Christian teaching; contemporary debates; pastoral care for those in difficulty, including recovery from compulsive behaviour.
+
+## Reading list (published works)
+
+- Christopher West, *Theology of the Body for Beginners* (Ascension Press, 2004) — Catholic perspective.
+- Lauren F. Winner, *Real Sex* (Brazos, 2005).
+- Preston Sprinkle, ed., *Two Views on Homosexuality, the Bible, and the Church* (Zondervan, 2016) and similar multi-view volumes.
+
+=== course christian-ethics/human-dignity
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Ground human dignity in the image of God and the incarnation
+ - Apply dignity to disability, poverty, migration and the beginning and end of life
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Imago Dei (Genesis 1:26-28; Psalm 8); the Incarnation and the dignity of flesh; the Universal Declaration of Human Rights (1948) and Christian contributions; dignity and disability; care of the vulnerable.
+
+## Reading list (published works)
+
+- Nicholas Wolterstorff, *Justice: Rights and Wrongs* (Princeton University Press, 2008).
+- Gilbert Meilaender, *Neither Beast nor God: The Dignity of the Human Person* (Encounter Books, 2009).
+
+=== course christian-ethics/justice
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe biblical justice (mishpat and tsedaqah)
+ - Compare approaches to social and economic justice in Christian traditions
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Justice and righteousness in the prophets (Amos 5:24; Micah 6:8; Isaiah 1:17); the care of the poor, the widow, the orphan and the immigrant; Catholic social teaching (*Rerum Novarum* 1891 onward); Reformed and Anabaptist views; liberation theology; restorative justice.
+
+## Reading list (published works)
+
+- Timothy Keller, *Generous Justice* (Dutton, 2010).
+- Christopher J. H. Wright, *Old Testament Ethics for the People of God* (IVP Academic, 2004).
+
+=== course christian-ethics/christian-living
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Relate faith to work, family, money, rest and citizenship
+ - Develop sustainable rhythms of life
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Vocation and work; money and generosity; family and friendship; Sabbath and rest; citizenship (Romans 13; Revelation 13); living in community; a "rule of life."
+
+## Reading list (published works)
+
+- Dallas Willard, *The Divine Conspiracy* (HarperSanFrancisco, 1998).
+- Tim Keller, *Every Good Endeavor* (Dutton, 2012).
+- Abraham J. Heschel, *The Sabbath* (Farrar, Straus & Giroux, 1951).

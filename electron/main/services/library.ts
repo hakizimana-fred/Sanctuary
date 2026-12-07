@@ -8,7 +8,7 @@ import { pickFiles } from "../filesystem";
 import { emit, rpc } from "../rpc";
 
 const db = () => openDatabase();
-export const CATEGORIES = ["Biblical commentaries", "Theological books", "Church history", "Biblical dictionaries", "Christian philosophy", "Academic theology", "Spiritual formation", "Biblical language resources"] as const;
+export const CATEGORIES = ["Biblical Studies", "Systematic Theology", "Church History", "Christian Philosophy", "Spiritual Formation", "Biblical commentaries", "Theological books", "Church history", "Biblical dictionaries", "Christian philosophy", "Academic theology", "Spiritual formation", "Biblical language resources"] as const;
 
 interface Section { page: number | null; text: string }
 interface Parsed { title: string; author: string | null; format: string; sections: Section[] }
@@ -168,12 +168,12 @@ export function registerLibraryRpc(): void {
     }
     return results;
   });
-  rpc("library.list", z.undefined(), () => db().prepare("SELECT id, title, author, category, format, pages, chunk_count AS chunks, embedded_count AS embedded, last_chunk AS lastChunk, imported_at AS importedAt FROM library_document ORDER BY id DESC").all());
+  rpc("library.list", z.undefined(), () => db().prepare("SELECT id, title, author, category, format, pages, chunk_count AS chunks, embedded_count AS embedded, last_chunk AS lastChunk, imported_at AS importedAt, bundled_key IS NOT NULL AS bundled, provenance, license, last_opened_at AS lastOpenedAt FROM library_document ORDER BY id DESC").all());
   rpc("library.update", z.object({ id: z.number().int(), title: z.string().min(1).max(300), author: z.string().max(200).nullable(), category: z.string().max(80) }), (a) => { db().prepare("UPDATE library_document SET title=?, author=?, category=? WHERE id=?").run(a.title, a.author, a.category, a.id); });
   rpc("library.delete", z.object({ id: z.number().int() }), ({ id }) => { db().prepare("DELETE FROM library_document WHERE id = ?").run(id); });
   rpc("library.chunks", z.object({ docId: z.number().int(), offset: z.number().int().min(0), limit: z.number().int().min(1).max(100).default(20) }), ({ docId, offset, limit }) =>
     db().prepare("SELECT id, idx, page, text FROM library_chunk WHERE doc_id = ? AND idx >= ? ORDER BY idx LIMIT ?").all(docId, offset, limit));
-  rpc("library.progress", z.object({ docId: z.number().int(), idx: z.number().int() }), ({ docId, idx }) => { db().prepare("UPDATE library_document SET last_chunk = ? WHERE id = ?").run(idx, docId); });
+  rpc("library.progress", z.object({ docId: z.number().int(), idx: z.number().int() }), ({ docId, idx }) => { db().prepare("UPDATE library_document SET last_chunk = ?, last_opened_at = datetime('now') WHERE id = ?").run(idx, docId); });
   rpc("library.search", z.object({ q: z.string().min(1).max(300), docIds: z.array(z.number().int()).optional() }), ({ q, docIds }) => retrieve(q, docIds ?? null, 12));
   rpc("library.retrieve", z.object({ q: z.string().min(1).max(2000), docIds: z.array(z.number().int()).optional(), k: z.number().int().min(1).max(12).default(6) }), ({ q, docIds, k }) => retrieve(q, docIds ?? null, k));
   rpc("library.embed", z.undefined(), () => { void embedPending(); });

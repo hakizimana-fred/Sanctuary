@@ -1,0 +1,304 @@
+=== course hermeneutics/principles-of-biblical-interpretation
+source: Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases mainstream scholarship; it is not a quotation of any published work.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Define hermeneutics, exegesis and application and distinguish them
+ - Describe the three worlds of a text (behind, of and in front of the text)
+ - Practise a simple observation–interpretation–application method on a passage
+@overview
+**Hermeneutics** is the theory and practice of interpretation. This course gives you a working method for reading Scripture carefully and humbly, drawing on the long history of Christian interpretation and on modern literary and historical tools.
+
+=== lesson Why Interpretation Matters
+refs: Nehemiah 8:1-8; Luke 24:25-27; Acts 8:26-35; 2 Peter 1:20-21; 2 Timothy 2:15
+@context
+Interpretation is as old as Scripture itself: Ezra and the Levites "gave the sense" so the people understood (Nehemiah 8:8); Jesus interprets "all the Scriptures" to the disciples on the road (Luke 24:27); Philip asks the Ethiopian official, "Do you understand what you are reading?" and is invited to explain Isaiah 53 (Acts 8:30–35).
+@notes
+The history of interpretation moves from the Jewish exegesis of Second Temple and rabbinic times (peshat, derash, remez, sod), through Alexandrian allegory (Origen) and Antiochene literal-historical reading (Theodore of Mopsuestia), the medieval fourfold sense (literal, allegorical, moral, anagogical), the Reformers' stress on the literal/grammatical sense and Scripture's clarity, to modern historical criticism and postmodern reader-oriented approaches. Contemporary evangelical, Catholic and Orthodox traditions emphasise different mixtures of text, tradition and reason.
+@sources
+Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased): Gordon D. Fee and Douglas Stuart, How to Read the Bible for All Its Worth, 4th ed. (Zondervan, 2014); Grant R. Osborne, The Hermeneutical Spiral, 2nd ed. (IVP Academic, 2006); Kevin J. Vanhoozer, Is There a Meaning in This Text? (Zondervan, 1998). Primary texts: passages cited, in the bundled World English Bible.
+@body
+## Introduction
+
+All reading is interpretation. We never encounter a text without assumptions: about language, genre, history and ourselves. **Hermeneutics** makes those assumptions visible and disciplines them. The goal is not clever readings but faithful ones: hearing what the text says in a way that respects its author, its first audience and its place in the canon.
+
+## Three worlds of a text
+
+Interpreters speak of three "worlds":
+
+1. **The world behind the text** — history, culture, authorship, occasion.
+2. **The world of the text** — vocabulary, grammar, structure, genre, literary devices.
+3. **The world in front of the text** — what the text does to readers: its claim on faith, imagination and life; and the reader's own situation and bias.
+
+Good interpretation attends to all three and starts with the second.
+
+## Exegesis, hermeneutics, application
+
+- **Exegesis**: careful analysis of the text in its original context.
+- **Hermeneutics**: principles that guide the process, including how meaning crosses from one setting to another.
+- **Application**: living out the text's claim in a new setting.
+
+## Distance and fusion
+
+A reader is separated from the text by **time, language, culture and worldview**. We bridge these gaps through study (dictionaries, background works, commentaries), through comparison of translations and through the church's historic reading. At the same time, we are not neutral: our tradition, experience and desires shape what we see, which is why humility and conversation matter.
+
+## A working method
+
+1. **Observe** — what does the text say? (words, structure, repetition, grammar)
+2. **Interpret** — what did it mean to its first audience? (context, genre, word meaning)
+3. **Correlate** — how does it connect to the rest of Scripture and to Christ?
+4. **Apply** — what does it call me and my community to believe and do?
+
+## Key terminology
+
+- **Hermeneutics** — the science and art of interpretation.
+- **Exegesis** — drawing the meaning *out of* a text.
+- **Authorial intent** — the meaning the author intended; much debated as a goal.
+- **Hermeneutical circle/spiral** — repeated movement between text and reader that deepens understanding.
+
+## Discussion questions
+
+1. How did Philip's question in Acts 8:30 model good interpretation?
+2. Which "world" of the text do you tend to neglect?
+3. Why does humility matter more than a perfect method?
+
+## Review questions
+
+1. Define hermeneutics and exegesis.
+2. List the three "worlds" of a text.
+3. State the four steps of the working method.
+
+=== lesson Historical-Grammatical Reading in Practice
+refs: Ephesians 2:8-10; Philippians 4:13; Jeremiah 29:11; Romans 8:28
+@context
+The **historical-grammatical** method, rooted in the Reformers' insistence on the plain sense and developed through the Enlightenment, tries to recover the meaning an author intended for original readers through attention to grammar, vocabulary, context and historical setting. Many evangelical and Reformed traditions treat it as their standard method; Catholic and Orthodox readers also value it but combine it with tradition and the "spiritual senses."
+@notes
+Common abuses that this method guards against: reading Jeremiah 29:11 ("plans to give you hope and a future") as an individual promise detached from its context (a letter to exiles in Babylon, with a 70-year timeline); reading Philippians 4:13 ("I can do all things through Christ") as a promise of athletic or career success, when Paul is speaking of contentment in every circumstance (Philippians 4:11–12). The method does not prevent applying these texts, but requires moving from original meaning to appropriate principle.
+@sources
+Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased): Robert H. Stein, A Basic Guide to Interpreting the Bible, 2nd ed. (Baker Academic, 2011); Walter C. Kaiser Jr. and Moisés Silva, Introduction to Biblical Hermeneutics, 2nd ed. (Zondervan, 2007); Douglas Stuart, Old Testament Exegesis, 4th ed. (Westminster John Knox, 2009). Primary texts: passages cited, in the bundled World English Bible.
+@body
+## Introduction
+
+The historical-grammatical method asks two questions of any passage: **What did these words mean in their grammar and context?** and **What was the situation that called them forth?**
+
+## Grammar
+
+Notice:
+- **Words and their range of meaning.** A word has different senses in different contexts ("world" in John can mean creation, humanity or opposition to God). Avoid the "root fallacy" (assuming a word means its etymology) and "illegitimate totality transfer" (importing every possible meaning into one use).
+- **Syntax.** How clauses connect: "therefore," "for," "so that." In Ephesians 2:8–10 grace/faith/works are linked by "for" and "so that": we are saved by grace through faith, not by works, *for* good works prepared beforehand.
+- **Figures of speech.** Metaphor, hyperbole, irony, idiom.
+
+## History and culture
+
+Who is speaking? To whom? When? What was going on? Jeremiah 29:11 appears in a letter to exiles in Babylon (Jeremiah 29:1–14). Reading it as a private promise misses the national setting and God's timeline. Careful interpretation then asks what the passage reveals about God that remains true: he has purposes for his people and does not abandon them; the *application* to me follows from that.
+
+## From then to now
+
+A helpful sequence is:
+
+1. **What did it mean?** (original audience)
+2. **What is the enduring principle?** (what is it about God, humans, sin or grace that stays constant?)
+3. **How does it apply?** (in my setting, consistent with the whole Bible)
+
+Romans 8:28, "God causes all things to work together for good to those who love God," is a statement of God's sovereign care, not a claim that every event is itself good. The "good" is defined in verses 29–30: conformity to Christ.
+
+## Key terminology
+
+- **Plain sense (sensus literalis)** — the sense intended by the author, including figures of speech.
+- **Word study fallacies** — common errors in dealing with words.
+- **Context** — literary (surrounding text), historical-cultural, and canonical.
+- **Principlisation** — drawing a transferable principle from a historically specific text.
+
+## Discussion questions
+
+1. How does context change the meaning of Jeremiah 29:11 and Philippians 4:13?
+2. Where might the historical-grammatical method be insufficient on its own?
+3. What risks come from skipping the step "enduring principle"?
+
+## Review questions
+
+1. What does "plain sense" mean?
+2. Name two word-study fallacies.
+3. List the three steps from "then" to "now."
+
+=== quiz Principles of Interpretation — Review quiz
+Q: Exegesis is best described as:
+A: Reading meaning into a text
+A*: Drawing meaning out of a text
+A: Applying a text to life
+A: Translating a text
+E: Eisegesis is the opposite error.
+Q: Which of these is NOT one of the "worlds" of a text?
+A: Behind
+A: Of
+A: In front of
+A*: Beneath
+E: The three worlds are behind, of and in front of the text.
+Q: Jeremiah 29:11 was originally addressed to:
+A: The returning exiles in Jerusalem
+A*: Exiles in Babylon
+A: The early church
+A: Solomon
+E: It is part of a letter to exiles in Babylon (Jeremiah 29:1–14).
+Q: The "root fallacy" means:
+A*: Assuming a word's meaning is determined by its etymology
+A: Ignoring grammar
+A: Reading only the Hebrew
+A: Treating one translation as inspired
+E: Word meaning depends on usage in context.
+=== cards
+Hermeneutics :: The science and art of interpreting texts.
+Exegesis :: Drawing the meaning out of a text in its context.
+Eisegesis :: Reading one's own ideas into a text.
+Historical-grammatical method :: Interpretation that seeks the original sense through grammar, context and history.
+Principlisation :: Moving from a historically specific text to a transferable principle.
+
+=== course hermeneutics/historical-grammatical-interpretation
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Apply grammatical, lexical and historical analysis to a passage
+ - Use reference tools (lexicons, concordances, background commentaries) responsibly
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added. Begin with the lesson "Historical-Grammatical Reading in Practice" in *Principles of Biblical Interpretation*.
+
+## What the course covers
+
+Lexical study and common fallacies; grammar and syntax; discourse analysis and structure; historical and cultural background; using lexicons and concordances.
+
+## Reading list (published works)
+
+- D. A. Carson, *Exegetical Fallacies*, 2nd ed. (Baker, 1996).
+- Moisés Silva, *Biblical Words and Their Meaning*, rev. ed. (Zondervan, 1994).
+- Craig S. Keener, *The IVP Bible Background Commentary: New Testament*, 2nd ed. (IVP Academic, 2014).
+
+=== course hermeneutics/literary-analysis
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Identify narrative, poetic and rhetorical features in biblical texts
+ - Read a biblical narrative for plot, character, setting and point of view
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Narrative criticism (plot, characterisation, repetition, irony); Hebrew poetry and parallelism; chiasm and inclusio; rhetorical criticism of the epistles.
+
+## Reading list (published works)
+
+- Robert Alter, *The Art of Biblical Narrative*, rev. ed. (Basic Books, 2011).
+- Leland Ryken, *Words of Delight: A Literary Introduction to the Bible*, 2nd ed. (Baker, 1992).
+- Adele Berlin, *Poetics and Interpretation of Biblical Narrative* (Almond Press, 1983).
+
+=== course hermeneutics/biblical-genres
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Name the main biblical genres and the reading habits each requires
+ - Explain how genre expectations prevent category mistakes
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Law; historical narrative; poetry and Psalms; wisdom; prophecy; gospels; epistles; apocalyptic. One session on each genre, with a sample passage and common pitfalls.
+
+## Key passages
+
+Exodus 21:1-11 (law); 1 Samuel 17 (narrative); Psalm 23 (poetry); Proverbs 10:1-5 (wisdom); Isaiah 40:1-11 (prophecy); Luke 15 (gospel); Philemon (epistle); Daniel 7 (apocalyptic).
+
+## Reading list (published works)
+
+- Gordon D. Fee and Douglas Stuart, *How to Read the Bible for All Its Worth*, 4th ed. (Zondervan, 2014).
+
+=== course hermeneutics/contextual-interpretation
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe the literary, historical, cultural and canonical contexts of a passage
+ - Identify how a reader's own social location affects interpretation
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Literary context; historical-cultural context; covenantal and canonical context; the reader's context (contextual and global theologies, including African, Asian and Latin American readings).
+
+## Reading list (published works)
+
+- Kwame Bediako, *Theology and Identity* (Regnum, 1992).
+- Craig S. Keener and John H. Walton, eds., *NIV Cultural Backgrounds Study Bible* (Zondervan, 2016).
+
+=== course hermeneutics/exegesis
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Carry out a complete exegesis of a short passage from observation to outline
+ - Use commentaries critically
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Selecting and bounding a passage; text-critical checks; translation comparison; structure and outline; word and grammar analysis; use of commentaries; writing up an exegetical paper. Suggested practice passage: Philippians 2:5-11.
+
+## Reading list (published works)
+
+- Douglas Stuart, *Old Testament Exegesis*, 4th ed. (Westminster John Knox, 2009).
+- Gordon D. Fee, *New Testament Exegesis*, 3rd ed. (Westminster John Knox, 2002).
+
+=== course hermeneutics/biblical-theology
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Trace a theme (covenant, kingdom, temple, exile) through the canon
+ - Distinguish biblical theology from systematic theology
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+The unity and diversity of Scripture; covenant; kingdom; temple and God's presence; exile and return; the Messiah; typology; New Testament use of the Old.
+
+## Reading list (published works)
+
+- Graeme Goldsworthy, *According to Plan* (IVP, 1991).
+- G. K. Beale, *A New Testament Biblical Theology* (Baker Academic, 2011).
+- Brevard S. Childs, *Biblical Theology of the Old and New Testaments* (Fortress, 1992).
+- BibleProject, "Themes" series: https://bibleproject.com/ (independent resource).
+
+=== course hermeneutics/canonical-interpretation
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Explain canonical criticism and the "final form" approach
+ - Read a text within the whole canon of Scripture
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Canon as interpretive context; the work of Brevard Childs and James Sanders; the "rule of faith" in the early church; intertextuality and allusion; the Christian reading of the Old Testament and Jewish concerns about it.
+
+## Reading list (published works)
+
+- Brevard S. Childs, *Introduction to the Old Testament as Scripture* (Fortress, 1979).
+- Richard B. Hays, *Reading Backwards* (Baylor University Press, 2014).
+
+=== course hermeneutics/interpretive-disagreements
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe why sincere readers reach different conclusions from the same text
+ - Practise charitable, evidence-based disagreement
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added. The Observatory lists major debates for each topic.
+
+## What the course covers
+
+Sources of disagreement (text, translation, genre, tradition, philosophy); examples: baptism, predestination, spiritual gifts, creation, the millennium, women in ministry; distinguishing essentials, convictions and opinions (the "primary, secondary, tertiary" doctrines approach).
+
+## Reading list (published works)
+
+- Zondervan *Counterpoints* series (multi-view volumes on many topics).
+- Kevin J. Vanhoozer, *Is There a Meaning in This Text?* (Zondervan, 1998).

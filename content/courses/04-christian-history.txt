@@ -1,0 +1,749 @@
+=== course christian-history/early-christianity
+source: Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases mainstream historical scholarship and public-domain primary sources; it is not a quotation of any published work.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Narrate the spread of Christianity from Jerusalem across the Roman world to the Edict of Milan (313)
+ - Describe the causes and character of the persecutions
+ - Explain how Christian communities organised worship, leadership and belief
+@overview
+The first three centuries of Christianity saw a small Jewish movement become a multi-ethnic church across the Mediterranean world and beyond. This course traces that expansion through Acts, the writings of the "apostolic fathers", Roman reports and the martyrs' accounts.
+
+=== lesson From Jerusalem to the Empire
+refs: Acts 2:41-47; Acts 11:19-26; Acts 15:1-21; Romans 16:1-16
+@context
+Early Christianity emerged within Second Temple Judaism under Roman rule. The movement's expansion was helped by Roman roads and sea routes, a shared Greek language, the existing network of Jewish synagogues across the Mediterranean, and the Gentile "God-fearers" attached to them. Antioch, where followers of Jesus were first called "Christians" (Acts 11:26), became the base of the Gentile mission.
+@notes
+Estimates of the size of the early church vary widely. Rodney Stark estimated about 1,000 Christians in 40 CE growing roughly 40% per decade to several million by the early 300s; these figures are modelled estimates rather than records and have been criticised. Keith Hopkins, Larry Hurtado and others offer other estimates. The extent of Christian presence by 300 varied by region: strong in Asia Minor, Syria, Egypt and North Africa; weaker in Gaul and Britain.
+@sources
+Primary texts (public domain): Acts of the Apostles (in the bundled World English Bible); Eusebius, Ecclesiastical History, Book 3 (NPNF2-01; newadvent.org/fathers/250103.htm); Pliny the Younger, Letters 10.96–97 (to Trajan). Scholarly background consulted (paraphrased): Rodney Stark, The Rise of Christianity (Princeton University Press, 1996); Larry W. Hurtado, Destroyer of the Gods (Baylor University Press, 2016); Justo L. González, The Story of Christianity, vol. 1 (HarperOne, 2010). Lesson text: original synthesis, AI-assisted.
+@body
+## Introduction
+
+Within a generation of Jesus' death, communities of his followers were meeting in cities from Jerusalem to Rome. Understanding how this happened helps explain much about later Christian thought, institutions and mission.
+
+## The Jerusalem community
+
+Acts 2:41–47 describes the first believers devoted to the apostles' teaching, fellowship, breaking of bread and prayer, sharing goods and meeting in the temple and from house to house. The earliest Christians were Jewish; the church's central question in the first generation was how Gentiles could belong. The Jerusalem council (Acts 15) concluded that Gentiles need not be circumcised or keep the whole Law to be part of the people of God, though they were to avoid certain practices offensive to Jewish neighbours.
+
+## Mission and cities
+
+Paul's letters and Acts show house-churches in major cities: Antioch, Ephesus, Corinth, Philippi, Rome (Romans 16 lists believers by name, including women such as Phoebe, "a servant of the assembly," and Prisca). Christianity was an urban movement, strongest among diverse people of modest status, with some wealthier patrons.
+
+## Communities and structures
+
+By the second century we see a pattern: baptism and the Eucharist; Sunday worship; Scripture reading; a three-fold ministry of bishop, presbyters and deacons in many regions (Ignatius of Antioch, writing about 110 CE, strongly urges it); and a "rule of faith" summarising apostolic teaching.
+
+## The wider world
+
+Romans were suspicious of private religious societies and of Christians' refusal to worship the emperor and the gods. Pliny, governor of Bithynia around 112 CE, wrote to Trajan asking how to handle Christians, describing their meeting before dawn to sing a hymn to Christ "as to a god" and to bind themselves by an oath to avoid crime. Trajan's reply: do not seek them out, but punish those who refuse to recant when accused.
+
+## Key terminology
+
+- **God-fearers** — Gentiles who worshipped the God of Israel without full conversion.
+- **Apostolic Fathers** — early Christian writers after the apostles (Clement, Ignatius, Polycarp, the *Didache*).
+- **Episcopos / presbyteros / diakonos** — overseer (bishop), elder, deacon.
+- **Rule of faith** — a summary of apostolic teaching used to guard the gospel.
+
+## Discussion questions
+
+1. Why did the Jerusalem council's decision (Acts 15) matter so much for the church's future?
+2. What does Pliny's letter reveal about how outsiders saw early Christian practice?
+3. What factors helped Christianity spread in the first three centuries?
+
+## Review questions
+
+1. Where were the disciples first called "Christians"?
+2. What was Ignatius's view of church leadership?
+3. What was Trajan's policy toward Christians according to his reply to Pliny?
+
+=== lesson Persecution and the Martyrs
+refs: Matthew 5:10-12; Acts 7:54-60; 1 Peter 4:12-19; Revelation 2:8-11
+@context
+Persecution of Christians was sporadic and local until the mid-third century: Nero's scapegoating after the fire of Rome (64 CE) is attested by Tacitus; empire-wide persecutions came under Decius (250), Valerian (257–60) and Diocletian (303–311, the "Great Persecution"). Constantine and Licinius issued the Edict of Milan (313), granting toleration.
+@notes
+Historians debate how widespread and systematic early persecution was (G. E. M. de Ste. Croix, Candida Moss's The Myth of Persecution (HarperOne, 2013) argues that later memory exaggerated early persecution, while others maintain that persecution was a real and formative experience). The Martyrdom of Polycarp (c. 155–160) is among the earliest reliable martyr accounts. The word "martyr" means "witness."
+@sources
+Primary texts (public domain): The Martyrdom of Polycarp (in the Apostolic Fathers collections; Roberts–Donaldson translation, Ante-Nicene Fathers vol. 1); Tertullian, Apology (ANF vol. 3); Tacitus, Annals 15.44; Eusebius, Ecclesiastical History, Books 6–8. Scholarly background consulted (paraphrased): W. H. C. Frend, Martyrdom and Persecution in the Early Church (Blackwell, 1965); Candida Moss, The Myth of Persecution (HarperOne, 2013). Lesson text: original synthesis, AI-assisted.
+@body
+## Introduction
+
+"Blessed are those who have been persecuted for righteousness' sake" (Matthew 5:10). The memory of martyrs — those who bore witness to Christ even to death — shaped Christian identity, worship and the veneration of saints.
+
+## Why Christians were suspect
+
+- **Refusal to sacrifice** to the emperor and gods, seen as endangering the community's security.
+- **Secrecy**: gatherings at night, rumours (false) of cannibalism and immorality from the Eucharist and "love feasts."
+- **Exclusive claims**, in a world accustomed to adding gods.
+
+## Waves of persecution
+
+Persecutions were mostly local until **Decius (250)**, who ordered all citizens to sacrifice and obtain a certificate. Many lapsed; this raised a question that shaped the church: how should the *lapsed* (those who denied the faith under pressure) be restored? Debates produced the penitential discipline of the church and, in some places, schism (the Novatianists; later, the Donatists). **Diocletian's** persecution (303 onward) was the most severe, with attempts to destroy Scriptures, church buildings and clergy.
+
+## The martyrs' witness
+
+The **Martyrdom of Polycarp**, bishop of Smyrna (c. 155–160), records that when urged to say "Caesar is Lord" and curse Christ, he replied that he had served Christ eighty-six years and he had done him no wrong; how could he blaspheme his king and saviour? Tertullian wrote that "the blood of the martyrs is the seed of the church" (a paraphrase of a line in his *Apology*, chapter 50).
+
+## Reading carefully
+
+Martyr acts are theological and pastoral texts as much as records. They shaped a theology that sees suffering as participation in Christ's passion (1 Peter 4:12–19). They also invite caution: nothing in this tradition justifies seeking death or glorifying violence.
+
+## Key terminology
+
+- **Martyr** — "witness."
+- **Lapsed** — Christians who denied the faith under persecution.
+- **Confessor** — one who suffered for the faith but did not die.
+- **Edict of Milan (313)** — the agreement of Constantine and Licinius granting religious toleration.
+
+## Discussion questions
+
+1. Why did the question of the "lapsed" divide churches?
+2. How does the Christian view of martyrdom differ from a seeking of death?
+3. What can persecution teach about faith and political power?
+
+## Review questions
+
+1. Who was the emperor behind the first empire-wide persecution in 250?
+2. What does "martyr" mean?
+3. What was granted by the Edict of Milan?
+
+=== quiz Early Christianity — Review quiz
+Q: Where were the disciples first called "Christians" according to Acts?
+A: Jerusalem
+A*: Antioch
+A: Rome
+A: Corinth
+E: Acts 11:26.
+Q: Which emperor ordered the first empire-wide persecution in 250?
+A: Nero
+A*: Decius
+A: Diocletian
+A: Trajan
+E: Decius required all citizens to sacrifice.
+Q: What does "martyr" mean?
+A: Preacher
+A*: Witness
+A: Teacher
+A: Priest
+E: The Greek martys means witness.
+Q: What did Constantine and Licinius issue in 313?
+A: The Nicene Creed
+A: The Edict of Thessalonica
+A*: The Edict of Milan
+A: The Vulgate
+E: It granted religious toleration.
+=== cards
+God-fearers :: Gentiles who worshipped Israel's God without becoming full converts to Judaism.
+Apostolic Fathers :: Early Christian writers soon after the apostles, such as Clement, Ignatius and Polycarp.
+Martyr :: "Witness"; one who dies for the faith.
+Lapsed :: Christians who denied the faith under persecution.
+Edict of Milan :: 313 CE; granted toleration of Christianity in the Roman Empire.
+
+=== course christian-history/church-fathers
+source: Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases mainstream historical scholarship and public-domain primary sources; it is not a quotation of any published work.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Name the major Greek, Latin and Syriac fathers and summarise each one's contribution
+ - Explain the role of the fathers in shaping creed, canon and interpretation
+ - Read short excerpts critically with attention to context
+@overview
+"Church Fathers" is the traditional name for influential Christian teachers and writers of the first several centuries. Their works are public domain and widely available in the *Ante-Nicene* and *Nicene and Post-Nicene* Fathers collections. This course introduces who they were and why they still matter.
+
+=== lesson Who Were the Fathers?
+refs: 1 Corinthians 4:15; Titus 1:9; 2 Timothy 2:2
+@context
+The term "fathers" reflects the bishops and teachers who passed on the apostolic faith. The patristic age is usually dated from the apostolic fathers (c. 90 CE) to John of Damascus in the East (c. 750) and Gregory the Great or Isidore of Seville in the West (c. 600–636). Not all were bishops, and women's voices (like Perpetua, Macrina, Egeria) appear in other forms.
+@notes
+Distinguish "Church Fathers" (by place in tradition) from "patristic theology" (the content). Catholic and Orthodox traditions give the fathers considerable authority as witnesses of tradition; Protestants generally treat them as valuable but fallible interpreters under Scripture. Some fathers held views no tradition now defends (e.g. Origen's apokatastasis or Tertullian's later Montanism), so critical reading is necessary.
+@sources
+Primary texts (public domain): Ante-Nicene Fathers, ed. Alexander Roberts and James Donaldson (10 vols.); Nicene and Post-Nicene Fathers, series 1 and 2, ed. Philip Schaff (and Henry Wace) — available at newadvent.org/fathers/ and ccel.org. Individual works cited in this lesson: Irenaeus, Against Heresies (ANF vol. 1); Athanasius, On the Incarnation (NPNF2-04); Augustine, Confessions (NPNF1-01). Scholarly background consulted (paraphrased): Henry Chadwick, The Early Church, rev. ed. (Penguin, 1993); Everett Ferguson, ed., Encyclopedia of Early Christianity, 2nd ed. (Garland, 1997). Lesson text: original synthesis, AI-assisted.
+@body
+## Introduction
+
+Reading the Church Fathers is like entering a long conversation already in progress. They quote Scripture constantly, argue with philosophers and heretics, preach to ordinary congregations and shape the creeds still recited today.
+
+## A map of the fathers
+
+| Group | Examples | Typical concern |
+|---|---|---|
+| **Apostolic Fathers** (c. 90–150) | Clement of Rome, Ignatius of Antioch, Polycarp, the *Didache* | Church order, unity, martyrdom |
+| **Apologists** (2nd c.) | Justin Martyr, Tertullian, Athenagoras | Defending Christianity to Roman society |
+| **Against heresy** | Irenaeus of Lyons | Apostolic tradition against Gnostic teachings |
+| **Alexandrian** | Clement, Origen, Athanasius | Scripture, Logos, allegory, defence of Nicaea |
+| **Cappadocians** | Basil, Gregory of Nazianzus, Gregory of Nyssa | Trinity, Spirit, spirituality |
+| **Latin Fathers** | Tertullian, Cyprian, Ambrose, Jerome, Augustine | Church, sin and grace, Bible translation |
+| **Syriac** | Ephrem the Syrian, Aphrahat | Poetry, hymns, Semitic imagery |
+| **Desert Fathers/Mothers** | Antony, Pachomius, Macarius, Syncletica | Asceticism, prayer, monasticism |
+
+## Key figures in brief
+
+- **Irenaeus (c. 130–200)** — insisted the apostolic tradition, the rule of faith and the four Gospels guard against Gnostic distortions; developed *recapitulation*.
+- **Origen (c. 185–254)** — brilliant exegete and systematic thinker; some speculations (pre-existence of souls, universal restoration) were later condemned.
+- **Athanasius (c. 296–373)** — defender of Nicene faith; his *On the Incarnation* argues that the Word became human so that humans might share in divine life; his Festal Letter of 367 lists the 27 NT books.
+- **Augustine (354–430)** — bishop of Hippo in North Africa; *Confessions* and *City of God*; shaped Western views on grace, sin and the church.
+- **Ephrem the Syrian (c. 306–373)** — hymnwriter and theologian using rich poetic imagery.
+
+## Why read them?
+
+They show the early church's *reading of Scripture*, the formation of doctrine and the shape of Christian life before later divisions. Their writings can inspire, challenge and sometimes correct our assumptions. Reading them also reveals that Christianity in the early centuries was strongly African and Asian as well as European: Alexandria, Carthage, Hippo, Antioch and Edessa were major centres.
+
+## Key terminology
+
+- **Patristics** — the study of the Church Fathers.
+- **Apologist** — one who gives a reasoned defence of the faith.
+- **Rule of faith** — a short summary of apostolic teaching.
+- **Logos** — the Word; Christ as the Word of God.
+
+## Discussion questions
+
+1. Why might Protestants and Catholics value the fathers differently?
+2. What do you learn by noticing where the major fathers lived and wrote?
+3. Pick one father from the table. What question about faith do they help you think about?
+
+## Review questions
+
+1. What did Irenaeus oppose?
+2. Which father wrote *City of God*?
+3. Name two Cappadocian fathers.
+
+=== quiz Church Fathers — Review quiz
+Q: Which father is known for the Festal Letter of 367 listing the 27 New Testament books?
+A: Origen
+A*: Athanasius
+A: Jerome
+A: Basil
+E: Athanasius of Alexandria.
+Q: Which father wrote against Gnostic teachings and developed the theme of recapitulation?
+A*: Irenaeus
+A: Cyprian
+A: Ambrose
+A: Ephrem
+E: Irenaeus of Lyons, Against Heresies.
+Q: Augustine served as bishop of:
+A: Carthage
+A: Alexandria
+A*: Hippo
+A: Milan
+E: Hippo Regius in North Africa.
+=== cards
+Patristics :: The study of the Church Fathers and their writings.
+Apologist :: A Christian writer who defended the faith to outsiders.
+Rule of faith :: A summary of apostolic teaching used against heresy.
+Cappadocian Fathers :: Basil of Caesarea, Gregory of Nazianzus and Gregory of Nyssa.
+
+=== course christian-history/councils
+source: Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases mainstream historical scholarship and public-domain primary sources; it is not a quotation of any published work.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Identify the seven ecumenical councils, their dates and their main decisions
+ - Explain why the councils were called and how they were received
+ - Assess how councils relate to Scripture and church authority in different traditions
+@overview
+Councils were gatherings of bishops to settle disputes of doctrine and discipline. This course follows the first seven ecumenical councils (325–787), recognised by Catholic and Orthodox Christians, whose Christological and Trinitarian decisions are accepted by most Protestants as well.
+
+=== lesson Nicaea to Chalcedon
+refs: Acts 15:6-29; Matthew 18:18-20
+@context
+After Constantine's victory over Licinius (324), he convened the Council of Nicaea (325) to resolve the Arian controversy and unify the church. The empire's involvement shaped later councils: emperors summoned and often presided; bishops of Rome sent legates; and doctrinal decisions had imperial enforcement.
+@notes
+The details of Nicaea are debated: attendance figures traditionally say 318 bishops; scholars estimate 250–300. The popular claim that Nicaea "decided the canon of Scripture" or "invented the divinity of Christ" is not supported by the sources; the canon was not discussed, and belief in Christ's divinity predated the council. Oriental Orthodox churches do not accept Chalcedon; the Church of the East did not accept Ephesus. The "seven councils" scheme is Catholic/Orthodox; many Protestants accept the first four or five as authoritative on doctrine.
+@sources
+Primary texts (public domain): Canons and creeds in Philip Schaff and Henry Wace (eds.), Nicene and Post-Nicene Fathers, series 2, vol. 14, The Seven Ecumenical Councils; Eusebius, Life of Constantine, Book 3 (NPNF2-01); Socrates Scholasticus, Ecclesiastical History (NPNF2-02). Scholarly background consulted (paraphrased): Norman P. Tanner, ed., Decrees of the Ecumenical Councils (Georgetown University Press, 1990); Leo Donald Davis, The First Seven Ecumenical Councils (Liturgical Press, 1983); Lewis Ayres, Nicaea and Its Legacy (Oxford University Press, 2004). Lesson text: original synthesis, AI-assisted.
+@body
+## Introduction
+
+The model for church councils is found in Acts 15, where apostles and elders met to resolve whether Gentile believers must keep the Law, and wrote a letter conveying "it seemed good to the Holy Spirit and to us." Later councils tried to continue that pattern.
+
+## The seven councils
+
+| Council | Year | Main issue | Outcome |
+|---|---|---|---|
+| **Nicaea I** | 325 | Arius: is the Son a creature? | Son *homoousios* with the Father; original creed; date of Easter |
+| **Constantinople I** | 381 | Spirit's divinity; Apollinarianism | Nicene-Constantinopolitan Creed |
+| **Ephesus** | 431 | Nestorius: how to speak of Christ's unity | Mary as *Theotokos*; condemnation of Nestorius |
+| **Chalcedon** | 451 | Eutyches and Christ's natures | Christ in two natures, one person |
+| **Constantinople II** | 553 | Three Chapters controversy | Attempt to reconcile with miaphysites |
+| **Constantinople III** | 680–81 | Monothelitism | Christ has two wills |
+| **Nicaea II** | 787 | Iconoclasm | Veneration (not worship) of icons affirmed |
+
+## The Council of Nicaea (325)
+
+Arius, a presbyter in Alexandria, taught that the Son was the first and greatest of creatures: "there was when he was not." Bishop Alexander, and his deacon Athanasius, opposed him. The council produced a creed stating that the Son is "begotten, not made, of one substance (*homoousios*) with the Father." Arius was condemned, though the dispute continued for decades with several emperors favouring Arian or semi-Arian positions until Constantinople I (381).
+
+## Councils and authority
+
+Traditions differ about authority. The **Catholic** church holds that ecumenical councils, approved by the pope, are infallible in defining doctrine. The **Orthodox** emphasise the reception of councils by the whole church. **Protestants** generally hold that councils are valuable but subject to Scripture (the Reformers esteemed the first four). All agree that the councils intended to protect, not add to, the apostolic faith.
+
+## Key terminology
+
+- **Ecumenical council** — a council representing the whole church.
+- **Canon (conciliar)** — a disciplinary rule issued by a council (distinct from the biblical canon).
+- **Creed** — a short statement of faith.
+- **Anathema** — a formal condemnation of a teaching.
+- **Iconoclasm** — the rejection of religious images.
+
+## Discussion questions
+
+1. Does Acts 15 provide a good model for church councils? What similarities and differences do you see?
+2. What would the church have lost if Nicaea had decided the other way?
+3. How do different traditions understand the authority of councils?
+
+## Review questions
+
+1. What two things did the First Council of Constantinople add to the Nicene Creed's teaching?
+2. Which council defined Christ's two natures?
+3. What was the issue at Nicaea II (787)?
+
+=== quiz Councils — Review quiz
+Q: Which council declared the Son homoousios with the Father?
+A*: Nicaea I (325)
+A: Constantinople I (381)
+A: Ephesus (431)
+A: Chalcedon (451)
+E: Nicaea I.
+Q: Which council defined Christ in two natures, one person?
+A: Nicaea I
+A: Ephesus
+A*: Chalcedon
+A: Constantinople II
+E: Chalcedon (451).
+Q: What was the main issue at Nicaea II (787)?
+A: Arianism
+A: Original sin
+A*: The veneration of icons
+A: The date of Easter
+E: It ended the first period of iconoclasm.
+=== cards
+Homoousios :: "Of one substance"; the Nicene term for the Son's relation to the Father.
+Theotokos :: "God-bearer"; Ephesus's title for Mary.
+Ecumenical council :: A council representing the whole church; seven are recognised by Catholics and Orthodox.
+Iconoclasm :: The rejection of religious images; addressed at Nicaea II.
+
+=== course christian-history/reformation
+source: Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases mainstream historical scholarship and public-domain primary sources; it is not a quotation of any published work.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Explain the religious, political and intellectual causes of the Reformation
+ - Summarise the main teachings of Luther, Zwingli, Calvin and the Radical Reformers
+ - Describe the Catholic response at Trent
+@overview
+The sixteenth-century Reformation reshaped Western Christianity. This course introduces its causes, leaders, doctrines and results with an even-handed approach to Protestant and Catholic perspectives.
+
+=== lesson Luther and the Protestant Reformation
+refs: Romans 1:16-17; Ephesians 2:8-9; Galatians 2:16
+@context
+By 1500, Europe saw growing calls for reform: criticism of clerical abuses, the conciliar movement, Renaissance humanism (Erasmus's Greek New Testament, 1516), the printing press and rising national identities. The sale of indulgences to fund St Peter's Basilica sparked Luther's protest in 1517.
+@notes
+The popular image of Luther nailing 95 theses to the Wittenberg church door on 31 October 1517 is traditional but historians debate whether and how it happened (the earliest account comes from Melanchthon after Luther's death); what is certain is that Luther sent the *Disputation on the Power and Efficacy of Indulgences* to Archbishop Albert of Mainz around that date, and that the theses circulated in print rapidly. Catholic historians stress Luther's medieval Augustinian context and the pre-existing reform currents; Protestant historians stress the doctrinal breakthrough on justification.
+@sources
+Primary texts (public domain): Martin Luther, Ninety-Five Theses (1517), Preface to the Latin Writings (1545), The Freedom of a Christian (1520) — English translations available at CCEL and Project Gutenberg; Canons and Decrees of the Council of Trent (Schroeder translation, 1941, public domain). Scholarly background consulted (paraphrased): Heiko A. Oberman, Luther: Man between God and the Devil (Yale University Press, 1989); Carlos M. N. Eire, Reformations: The Early Modern World, 1450–1650 (Yale University Press, 2016); Diarmaid MacCulloch, The Reformation (Viking, 2003). Lesson text: original synthesis, AI-assisted.
+@body
+## Introduction
+
+The word "Reformation" names a complex set of movements, not one event: Lutheran, Reformed (Zwingli, Calvin), Anabaptist, Anglican, and the Catholic reform that followed. All raised the question: what is the authority of Scripture, and what is the way of salvation?
+
+## Luther's breakthrough
+
+Martin Luther (1483–1546), an Augustinian friar and professor at Wittenberg, was tormented by the question "How can I find a gracious God?" Studying Romans 1:16–17, he came to understand "the righteousness of God" not as God's demand but as God's gift received by faith. His slogans summarise the Reformation principles:
+
+- **Sola scriptura** — Scripture alone is the final authority.
+- **Sola gratia** — salvation is by grace alone.
+- **Sola fide** — justification is by faith alone.
+- **Solus Christus** — Christ alone is mediator.
+- **Soli Deo gloria** — to God alone be glory.
+
+In 1517 his protest against indulgences, and by 1520 his writings on the church and Christian freedom, led to excommunication (1521). Called before the Diet of Worms, he refused to recant unless shown wrong from Scripture or plain reason. Under the protection of Frederick the Wise he translated the New Testament into German (1522).
+
+## Others
+
+- **Ulrich Zwingli** (Zurich) pursued reform on a stricter scriptural principle; he differed from Luther on the Lord's Supper (symbol vs. real presence).
+- **John Calvin** (Geneva) systematised Reformed theology in the *Institutes of the Christian Religion*, emphasising God's sovereignty, election and the church's order.
+- **Anabaptists** ("rebaptisers") argued for believer's baptism and separation of church and state and were persecuted by Catholics and Protestants alike.
+- **England** broke with Rome under Henry VIII (1534) for political reasons, but doctrinal reform followed under Edward VI and Elizabeth I.
+
+## The Catholic response
+
+The **Council of Trent** (1545–63) reaffirmed Catholic teaching on Scripture and tradition, justification (by grace, cooperating with free will), seven sacraments and the Mass, reformed the training of clergy, and began the Counter-Reformation (Jesuits, Ignatius Loyola, Teresa of Ávila).
+
+## Legacy
+
+Division and conflict (religious wars until 1648); vernacular Bibles, literacy and education; new forms of church-state relations; and a lasting debate over how grace and faith relate to works. Today Lutheran–Catholic dialogue has produced the 1999 *Joint Declaration on the Doctrine of Justification*.
+
+## Key terminology
+
+- **Indulgence** — in medieval Catholic practice, remission of temporal punishment for sin.
+- **Justification** — being declared righteous before God.
+- **Sola scriptura / sola fide** — Scripture alone / faith alone.
+- **Anabaptist** — "re-baptiser": a member of the Radical Reformation.
+- **Counter-Reformation** — Catholic reform and response.
+
+## Discussion questions
+
+1. How does Romans 1:16–17 shape Luther's understanding of grace?
+2. In what ways were the Reformers continuing medieval themes, and in what ways breaking with them?
+3. Why was the Lord's Supper so divisive among Protestants?
+
+## Review questions
+
+1. List the five "solas."
+2. What did the Council of Trent do?
+3. Who wrote the *Institutes of the Christian Religion*?
+
+=== quiz Reformation — Review quiz
+Q: What triggered Luther's 1517 protest?
+A: The Council of Trent
+A*: The sale of indulgences
+A: The fall of Constantinople
+A: The Peace of Augsburg
+E: The sale of indulgences to fund St Peter's in Rome.
+Q: Which Reformer wrote the Institutes of the Christian Religion?
+A: Luther
+A: Zwingli
+A*: Calvin
+A: Menno Simons
+E: John Calvin.
+Q: Which council defined the Catholic response to the Reformation?
+A: Chalcedon
+A: Lateran IV
+A*: Trent
+A: Vatican I
+E: The Council of Trent, 1545–63.
+=== cards
+Sola scriptura :: Scripture alone is the final authority for faith and life.
+Sola fide :: Justification by faith alone.
+Indulgence :: Medieval remission of temporal punishment for sin; its sale sparked the Reformation.
+Anabaptist :: Member of the Radical Reformation who practised believer's baptism.
+Counter-Reformation :: The Catholic reform and response to Protestantism.
+
+=== course christian-history/african-christianity
+source: Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases mainstream historical scholarship and public-domain primary sources; it is not a quotation of any published work.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe Christianity's ancient roots in Egypt, North Africa, Nubia and Ethiopia
+ - Explain the contributions of African thinkers to early Christian theology
+ - Trace missionary-era and independent church movements and the shift of Christianity's centre of gravity southward
+@overview
+Christianity is an African religion as well as a European and Asian one. Alexandria, Carthage and Axum shaped doctrine, monasticism and worship in the first centuries; since the nineteenth century African Christianity has grown dramatically and today Africa is home to one of the largest Christian populations. This course surveys both ancient and modern African Christianity.
+
+=== lesson Ancient African Christianity
+refs: Acts 8:26-40; Acts 2:10; Acts 13:1; Psalm 68:31; Matthew 2:13-15
+@context
+By the second century Christianity was established in Alexandria (traditionally by Mark), in Roman Africa (Carthage, Hippo), and soon in Nubia and Axum (Ethiopia). The Ethiopian official in Acts 8 is the first African convert described in Scripture; the Ethiopian tradition traces its Christian origins to him, though historians usually date the conversion of the Axumite kingdom to King Ezana under the missionary Frumentius in the fourth century.
+@notes
+Scholars (Thomas Oden, Kwame Bediako, Lamin Sanneh) argue that Africa's contribution to Christian theology has often been neglected in Western accounts. Some claims in popular works (for example, that all Latin theology originates from African thinkers, or that specific fathers were "black") are overstated or anachronistic; ethnic identification of ancient figures is difficult. Careful works distinguish documented African origins (Tertullian, Cyprian, Athanasius, Augustine, Origen of Alexandria) from speculation.
+@sources
+Primary texts (public domain): Tertullian, Apology; Athanasius, Life of Antony; Augustine, Confessions (NPNF1-01); Rufinus, Ecclesiastical History (on Frumentius). Scholarly background consulted (paraphrased): Thomas C. Oden, How Africa Shaped the Christian Mind (IVP Academic, 2007); David W. Phillipson, Ancient Ethiopia (British Museum Press, 1998); W. H. C. Frend, The Donatist Church (Clarendon Press, 1952); Kwame Bediako, Christianity in Africa: The Renewal of a Non-Western Religion (Edinburgh University Press / Orbis, 1995). Lesson text: original synthesis, AI-assisted.
+@body
+## Introduction
+
+The Bible itself already connects Africa and the gospel: Egypt shelters the infant Jesus (Matthew 2:13–15); people from Cyrene and Egypt are present at Pentecost (Acts 2:10); an Ethiopian official, reading Isaiah, is baptised by Philip (Acts 8:26–40); Simeon "called Niger" and Lucius of Cyrene are leaders at Antioch (Acts 13:1).
+
+## Egypt and Alexandria
+
+Alexandria, with its great library and large Jewish community, was the home of the **Septuagint**, of the Jewish philosopher Philo, and of the first Christian "catechetical school", which produced **Clement** and **Origen**. **Athanasius**, bishop of Alexandria, defended Nicene faith through repeated exile. Egypt also gave the church **monasticism**: **Antony** (c. 251–356) withdrew to the desert, and **Pachomius** founded communal monasteries. The "sayings of the Desert Fathers and Mothers" remain widely read. The Coptic Church, one of the Oriental Orthodox churches, continues today.
+
+## Roman North Africa
+
+Carthage was the home of **Tertullian** (c. 160–225; the first major Latin theologian, who coined the term *trinitas*), **Cyprian** (bishop martyred in 258), and later **Augustine** of Hippo (354–430). North African Christianity was shaped by persecution and by the Donatist controversy over whether sacraments by lapsed clergy were valid. The Vandal and then Arab conquests (fifth–seventh centuries) eventually reduced Christianity there to small minorities.
+
+## Nubia and Ethiopia
+
+Christian kingdoms flourished in Nubia (Makuria, Nobatia, Alodia) for roughly a thousand years. In Ethiopia, **King Ezana of Axum** (fourth century) adopted Christianity, and the Ethiopian Orthodox Tewahedo Church, with its own canon, liturgy in Ge'ez, rich monastic and artistic heritage and distinctive practices, remains one of the oldest continuous Christian traditions.
+
+## Key terminology
+
+- **Copt** — an Egyptian Christian; the Coptic Orthodox Church.
+- **Ge'ez** — the classical liturgical language of Ethiopia.
+- **Tewahedo** — "being made one," the Ethiopian term for the miaphysite understanding of Christ.
+- **Donatism** — a North African movement that rigorously insisted on the purity of clergy and church.
+
+## Discussion questions
+
+1. Why have African contributions to early Christianity been underemphasised in many Western accounts?
+2. How might remembering that Augustine, Athanasius and Tertullian were African change how we view "Western" theology?
+3. What can the Ethiopian and Coptic churches teach other Christians about endurance?
+
+## Review questions
+
+1. Where did the earliest catechetical school develop?
+2. Who coined the term *trinitas*?
+3. Name two Nubian or Ethiopian Christian kingdoms.
+
+=== lesson African Christianity Since 1800
+refs: Acts 1:8; Ephesians 4:11-16; Revelation 7:9-10
+@context
+European and American missions expanded in the nineteenth century alongside (and entangled with) colonialism. Africans were not passive recipients: Bible translators such as Samuel Ajayi Crowther (c. 1809–1891, first African Anglican bishop), African catechists and evangelists, and prophetic leaders such as William Wadé Harris (c. 1865–1929) and Simon Kimbangu (1887–1951) carried the gospel and formed independent churches. In 1900 about 9 million Africans were Christian; estimates for 2020 exceed 600 million.
+@notes
+Statistics come from compilations such as the World Christian Database / Todd Johnson and Gina Zurlo (Center for the Study of Global Christianity), Pew Research Center reports, and Philip Jenkins' The Next Christendom (Oxford University Press, 2002). Estimates vary with definitions of "Christian." Scholars debate the role of missions in colonisation: Lamin Sanneh argues that vernacular Bible translation empowered local culture and agency; others stress colonial complicity. Both claims have evidence.
+@sources
+Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased): Lamin Sanneh, Whose Religion Is Christianity? (Eerdmans, 2003) and Translating the Message, rev. ed. (Orbis, 2009); Kwame Bediako, Christianity in Africa (Edinburgh University Press, 1995); Philip Jenkins, The Next Christendom, 3rd ed. (Oxford University Press, 2011); Todd M. Johnson and Gina A. Zurlo, eds., World Christian Database (Brill). Primary texts: passages cited, in the bundled World English Bible.
+@body
+## Introduction
+
+In 1900 about one in ten Africans was Christian. A century later Africa had become one of the main centres of world Christianity. This shift is one of the most important developments in church history.
+
+## Key movements
+
+- **Mission churches** — Anglican, Presbyterian, Methodist, Catholic and others, bringing schools, hospitals and Bible translation. Translation into hundreds of African languages is a major legacy.
+- **African Independent / Initiated Churches** — founded by Africans, often blending local forms of worship with Christian faith: the Kimbanguist Church in Congo, Zionist churches in southern Africa, Aladura churches in Nigeria, and the Harrist movement in West Africa.
+- **East African Revival** (from the 1930s) — an evangelical renewal emphasising repentance, confession and fellowship across ethnic lines, spreading from Rwanda and Uganda through Kenya and beyond.
+- **Pentecostal and charismatic growth** — especially since the late twentieth century, with large urban churches.
+- **African theology** — voices such as John Mbiti, Kwame Bediako, Mercy Amba Oduyoye, Lamin Sanneh and Jesse Mugambi, working on questions of inculturation, ancestors, community, healing and liberation.
+
+## Questions and tensions
+
+Churches in Africa face questions of colonial legacy, poverty and corruption, the "prosperity gospel," interreligious relations (especially with Islam and African traditional religions), and engagement with sexual ethics and politics. African Christians increasingly send missionaries to the global north.
+
+## Reading with care
+
+The numerical growth does not tell the whole story, and generalisations about "African Christianity" should be avoided: it is hugely diverse. Seek out African authors and local church histories.
+
+## Key terminology
+
+- **Inculturation** — expressing the Christian message in local cultural forms.
+- **African Initiated Church (AIC)** — a church founded by Africans rather than foreign missions.
+- **Vernacular translation** — rendering Scripture into local languages.
+- **Prosperity gospel** — the teaching that faith leads to material wealth, widely critiqued.
+
+## Discussion questions
+
+1. How did Bible translation into African languages shape both church and culture?
+2. What do you think are the strengths and risks of African Initiated Churches?
+3. How does the shift of Christianity's centre of gravity southward change what "global church" means?
+
+## Review questions
+
+1. Who was Samuel Ajayi Crowther?
+2. What is inculturation?
+3. Name two features of the East African Revival.
+
+=== quiz African Christianity — Review quiz
+Q: Which African father is credited with the Latin term trinitas?
+A*: Tertullian
+A: Athanasius
+A: Origen
+A: Cyril
+E: Tertullian of Carthage.
+Q: Who baptised the Ethiopian official in Acts 8?
+A: Peter
+A: Paul
+A*: Philip
+A: Barnabas
+E: Acts 8:26–40.
+Q: The Ethiopian Orthodox church is described as:
+A: Chalcedonian
+A*: Tewahedo (miaphysite)
+A: Nestorian
+A: Lutheran
+E: Tewahedo means "made one".
+Q: Who was the first African Anglican bishop?
+A: Desmond Tutu
+A*: Samuel Ajayi Crowther
+A: Janani Luwum
+A: Simon Kimbangu
+E: Crowther was consecrated in 1864.
+=== cards
+Coptic Church :: The Egyptian Oriental Orthodox church, tracing its origin to Mark.
+Ge'ez :: Classical Ethiopian language used in the liturgy of the Ethiopian Orthodox Church.
+Inculturation :: Expressing the Christian message in local cultural forms.
+African Initiated Church :: A church founded by Africans rather than by foreign missions.
+East African Revival :: A 20th-century renewal movement stressing repentance and fellowship, beginning in Rwanda and Uganda.
+
+=== course christian-history/east-african-christianity
+source: Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases mainstream historical scholarship; it is not a quotation of any published work.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Outline the history of Christianity in Ethiopia, the Swahili coast, Uganda, Kenya, Tanzania, Rwanda and Burundi
+ - Describe the East African Revival and its legacy
+ - Discuss contemporary issues facing the East African church
+@overview
+East Africa has some of the oldest and some of the newest Christian communities in the world: Ethiopia's ancient church (4th century), Portuguese Catholic presence on the coast (16th–17th centuries), 19th-century missions in Uganda and Kenya, and a major revival movement in the twentieth century.
+
+=== lesson Missions, Martyrs and Revival
+refs: Acts 8:26-40; 1 John 1:5-10; Luke 15:11-24
+@context
+Anglican (Church Missionary Society) missionaries reached Buganda in 1877, followed by French Catholic White Fathers in 1879. In Buganda, a mid-1880s persecution under Kabaka Mwanga II killed many young Christian converts: the **Uganda Martyrs** (executed 1885–87; Catholic and Anglican). The Catholic Church canonised 22 of them in 1964. The East African Revival began in the 1920s–30s at Gahini in Rwanda, spreading through Uganda and Kenya under figures such as Joe Church, Simeon Nsibambi and Blasio Kigozi.
+@notes
+Sources for the Uganda Martyrs include missionary accounts and Ugandan oral history; scholars (John A. Rowe, J. B. Wasswa, Holger Bernt Hansen) debate the political context (struggles between religious factions at court) in addition to religious conviction. The East African Revival (the "Balokole," "the saved ones", in Luganda) is understood by historians such as Derek Peterson as a movement with social and ecclesial reform dimensions, not only individual piety. Its emphasis on public confession, "walking in the light" (1 John 1:7) and fellowship across ethnic and racial lines made it countercultural.
+@sources
+Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased): Adrian Hastings, A History of African Christianity 1950–1975 (Cambridge University Press, 1979); Derek R. Peterson, Ethnic Patriotism and the East African Revival (Cambridge University Press, 2012); Kevin Ward and Emma Wild-Wood, eds., The East African Revival: History and Legacies (Ashgate, 2012); Ethiopian and Coptic studies as cited in the "African Christianity" course. Primary text: 1 John 1:5–10, in the bundled World English Bible.
+@body
+## Introduction
+
+East African Christianity combines an ancient northern church (Ethiopia) with newer communities from the nineteenth and twentieth centuries. It is characterised by strong lay leadership, lively worship and a historic commitment to reconciliation.
+
+## Ethiopia
+
+The Ethiopian Orthodox Tewahedo Church claims continuity from the Ethiopian official's conversion (Acts 8) and, historically, from King Ezana's adoption of Christianity (fourth century). Its life centres on fasting, the liturgy in Ge'ez, the Ark of the Covenant tradition (*Tabot*) in each church, and a large biblical canon.
+
+## The coast and the interior
+
+Portuguese Catholic missions on the Swahili coast (sixteenth–seventeenth centuries) had limited lasting impact; Protestant and Catholic missions reached the interior in the nineteenth century, following explorers, traders and anti-slavery movements. Mission stations brought schools, hospitals and printing presses; Bible translation into Luganda, Kiswahili, Kikuyu and other languages was central.
+
+## The Uganda Martyrs
+
+In 1885–87 at least 45 Christians (Catholic and Anglican) were executed at the order of Kabaka Mwanga II, including 22 Catholics canonised in 1964. Their witness became a founding memory for Ugandan Christianity.
+
+## The East African Revival
+
+Beginning in the 1930s, the Revival emphasised repentance, confession, and joyful testimony. Those who joined often "walked in the light" together, sharing fellowship and breaking down barriers of tribe, class and denomination. It shaped Anglican and other churches in Rwanda, Uganda, Kenya, Tanzania and Burundi. The Revival also faced stresses: tensions with church hierarchy, difficulties in times of political violence (such as the Rwandan genocide of 1994 in which church leaders and members acted both heroically and tragically).
+
+## Today
+
+Rapid growth of Pentecostal and charismatic churches, an expanding Catholic and Anglican presence, and widespread theological education are accompanied by challenges: poverty, ethnic politics, debates over sexuality and gender, prosperity teaching, and relationship with Islam.
+
+## Key terminology
+
+- **Balokole** — Luganda for "the saved ones," the name of Revival members.
+- **Kabaka** — the king of Buganda.
+- **Tabot** — in the Ethiopian tradition, a replica of the tablets of the Law, kept in every church.
+- **Walking in the light** — Revival expression drawn from 1 John 1:7.
+
+## Discussion questions
+
+1. What can churches learn from the East African Revival's emphasis on confession and fellowship across barriers?
+2. How do the Uganda Martyrs shape memory and identity in Uganda?
+3. What challenges does the church face in times of political violence and ethnic division?
+
+## Review questions
+
+1. When did the Uganda Martyrs die?
+2. What does "Balokole" mean?
+3. Which verse is associated with "walking in the light"?
+
+=== quiz East African Christianity — Review quiz
+Q: Where did the East African Revival begin?
+A: Nairobi
+A: Kampala
+A*: Gahini, Rwanda
+A: Addis Ababa
+E: Gahini, in the 1920s–30s.
+Q: "Balokole" means:
+A*: the saved ones
+A: the elders
+A: the martyrs
+A: the missionaries
+E: Luganda for the saved ones.
+Q: In which year were 22 of the Uganda Martyrs canonised by the Catholic Church?
+A: 1885
+A*: 1964
+A: 1990
+A: 1914
+E: Pope Paul VI canonised them in 1964.
+=== cards
+Balokole :: "The saved ones"; members of the East African Revival.
+Uganda Martyrs :: Christians executed under Kabaka Mwanga II in 1885-87.
+Tabot :: The Ethiopian replica of the tablets of the Law, kept in each church.
+
+=== course christian-history/patristic-theology
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Summarise the main doctrinal developments of the patristic era
+ - Read selected patristic texts alongside scholarly guides
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Trinity and Christology; the rule of faith; interpretation (allegory and literal reading); grace, free will and sin (Augustine, Pelagius); theosis; the sacraments; monastic spirituality. Recommended primary texts are in the public domain: Athanasius, *On the Incarnation*; Irenaeus, *Against Heresies*; Gregory of Nyssa, *Life of Moses*; Augustine, *Confessions*.
+
+## Reading list (published works)
+
+- J. N. D. Kelly, *Early Christian Doctrines*, 5th ed. (Continuum, 2000).
+- Jaroslav Pelikan, *The Christian Tradition*, vol. 1 (University of Chicago Press, 1971).
+- Ante-Nicene and Nicene and Post-Nicene Fathers (public domain; newadvent.org/fathers/).
+
+=== course christian-history/medieval-christianity
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe the main developments of Christianity from 500 to 1500
+ - Explain monasticism, scholasticism, the papacy and the East-West schism
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Monasticism (Benedict, Cluny, Cistercians); the conversion of Europe; the papacy and the Holy Roman Empire; the schism of 1054; the Crusades (with their moral problems); scholasticism (Anselm, Abelard, Aquinas); mysticism (Bernard, Hildegard, Julian of Norwich, Meister Eckhart); medieval Christianity beyond Europe (Church of the East, Ethiopia, Nubia); late-medieval reform movements (Wycliffe, Hus).
+
+## Reading list (published works)
+
+- R. W. Southern, *Western Society and the Church in the Middle Ages* (Penguin, 1970).
+- Bernard McGinn, *The Presence of God: A History of Western Christian Mysticism*, multiple vols. (Crossroad).
+- Julian of Norwich, *Revelations of Divine Love* (public domain translations are available).
+
+=== course christian-history/protestant-traditions
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Compare Lutheran, Reformed, Anglican, Anabaptist, Methodist, Baptist and Pentecostal traditions
+ - Identify what these traditions share and where they differ
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Lutheran (justification, the means of grace); Reformed (sovereignty, covenant); Anglican (*via media*, Book of Common Prayer); Anabaptist/Mennonite (believer's baptism, peace witness); Baptist (soul liberty); Methodist/Wesleyan (holiness, free grace); Pentecostal/Charismatic (the Spirit's gifts); evangelicalism.
+
+## Reading list (published works)
+
+- Roger E. Olson, *The Story of Christian Theology* (IVP Academic, 1999).
+- Mark A. Noll, *The Rise of Evangelicalism* (IVP, 2003).
+- Alister E. McGrath, *Christianity's Dangerous Idea* (HarperOne, 2007).
+
+=== course christian-history/catholic-theology
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe Catholic teaching on Scripture, tradition, church and sacraments
+ - Summarise the significance of Vatican II (1962-65)
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Scripture, tradition and magisterium; seven sacraments; Mary and the saints; grace and justification (Trent and the 1999 Joint Declaration); social teaching; Vatican II and its documents (*Lumen Gentium*, *Dei Verbum*, *Gaudium et Spes*).
+
+## Reading list (published works)
+
+- *Catechism of the Catholic Church*, 2nd ed. (Libreria Editrice Vaticana, 1997/2012; also freely available from the Vatican).
+- Vatican II documents (freely available from vatican.va).
+- Avery Dulles, *Models of the Church*, expanded ed. (Doubleday, 1987).
+
+=== course christian-history/orthodox-theology
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe Eastern Orthodox and Oriental Orthodox teaching and worship
+ - Explain theosis, the liturgy, icons and the apophatic tradition
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+The Orthodox understanding of tradition and the councils; the Divine Liturgy; icons; theosis (participation in divine life); apophatic and cataphatic theology; the Jesus Prayer and hesychasm; Oriental Orthodox churches (Coptic, Ethiopian, Armenian, Syriac); relations with the Catholic and Protestant churches.
+
+## Reading list (published works)
+
+- Kallistos Ware, *The Orthodox Church*, new ed. (Penguin, 1993) and *The Orthodox Way* (St Vladimir's Seminary Press, 1979).
+- Vladimir Lossky, *The Mystical Theology of the Eastern Church* (James Clarke, 1957).
+- Alexander Schmemann, *For the Life of the World* (St Vladimir's Seminary Press, 1963).
+
+=== course christian-history/modern-christianity
+source: Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.
+license: Original content bundled with The Sanctuary
+objectives:
+ - Describe major movements in Christianity since 1700
+ - Discuss the global shift of Christianity to the Global South
+@overview
+**Syllabus edition.** Complete plan; written lessons are still being added.
+
+## What the course covers
+
+Pietism and the Great Awakenings; the Enlightenment and its challenges; modern missions; liberal theology and fundamentalism; the Holocaust and the Church; Vatican II; liberation theology; Pentecostalism; the rise of world Christianity.
+
+## Reading list (published works)
+
+- Mark A. Noll, *Turning Points*, 4th ed. (Baker Academic, 2012).
+- Philip Jenkins, *The Next Christendom*, 3rd ed. (Oxford University Press, 2011).
+- Dale T. Irvin and Scott W. Sunquist, *History of the World Christian Movement*, 2 vols. (Orbis, 2001, 2012).

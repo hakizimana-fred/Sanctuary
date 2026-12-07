@@ -11,6 +11,7 @@ import { registerNotesRpc } from "./services/notes";
 import { registerPrayerRpc } from "./services/prayer";
 import { registerSanctumRpc } from "./services/sanctum";
 import { registerScriptureRpc } from "./services/scripture";
+import { seedBundledContent, seedLibrary, seedReferenceData } from "./services/seed";
 import { registerVaultRpc } from "./services/vault";
 import { importBibleFile } from "./services/scripture";
 import { importCourse } from "./services/academy";
@@ -41,6 +42,7 @@ app.on("second-instance", () => {
 app.whenReady().then(() => {
   openDatabase();
   seedCurriculum();
+  seedBundledContent();
   registerIpc();
   installRpc();
   registerVaultRpc(); registerAiRpc(); registerScriptureRpc(); registerAcademyRpc(); registerSanctumRpc(); registerPrayerRpc(); registerLibraryRpc(); registerNotesRpc();
@@ -54,6 +56,7 @@ app.whenReady().then(() => {
   installProtocolAndNetworkPolicy(path.resolve(__dirname, "../../out"));
   installMenu();
   createMainWindow();
+  void seedReferenceData().then(() => seedLibrary());
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) createMainWindow();
   });

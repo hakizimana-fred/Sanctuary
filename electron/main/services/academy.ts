@@ -36,15 +36,15 @@ const extractJson = (s: string): unknown => {
   return JSON.parse(m[0]);
 };
 
-export function importCourse(raw: string): number {
+export function importCourse(raw: string, bundledHash: string | null = null): number {
   const c = courseFileSchema.parse(JSON.parse(raw));
   c.quizzes.forEach((q) => q.questions.forEach((x) => { if (x.answerIndex < 0 || x.answerIndex >= x.choices.length) throw new Error(`Quiz "${q.title}": answerIndex out of range`); }));
   const d = db();
   const course = d.prepare("SELECT id FROM course WHERE slug = ?").get(c.slug) as { id: number } | undefined;
   if (!course) throw new Error(`No course with slug "${c.slug}". Slugs look like "biblical-studies/introduction-to-the-bible".`);
   d.transaction(() => {
-    d.prepare("UPDATE course SET overview = ?, objectives = ?, status = 'imported', is_sample = ?, source = ?, license = ?, imported_at = datetime('now') WHERE id = ?")
-      .run(c.overview, JSON.stringify(c.objectives), c.sample ? 1 : 0, c.source, c.license, course.id);
+    d.prepare("UPDATE course SET overview = ?, objectives = ?, status = 'imported', is_sample = ?, source = ?, license = ?, imported_at = datetime('now'), bundled_hash = ? WHERE id = ?")
+      .run(c.overview, JSON.stringify(c.objectives), c.sample ? 1 : 0, c.source, c.license, bundledHash, course.id);
     d.prepare("DELETE FROM lesson WHERE course_id = ?").run(course.id);
     d.prepare("DELETE FROM quiz WHERE course_id = ? AND origin = 'imported'").run(course.id);
     d.prepare("DELETE FROM flashcard WHERE course_id = ? AND origin = 'imported'").run(course.id);

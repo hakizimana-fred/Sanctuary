@@ -126,11 +126,10 @@ export function Reader({ pos, setPos }: { pos: { book: number; chapter: number }
             placeholder="Ask about this passage…" className="min-h-0 flex-1" />}
           {side === "xref" && (selected.length !== 1 ? <p className="text-sm text-ivory/55">Select a single verse to see cross-references.</p> : xrefs.loading ? <Spinner /> :
             (xrefs.data?.length ?? 0) === 0 ? (
-              <EmptyState icon={BookOpen} title="No cross-references loaded">
-                <p>Import a cross-reference TSV (e.g. OpenBible.info’s CC-BY dataset) to enable this.</p>
-                <Button className="mt-2" onClick={async () => { const n = await call<number>("scripture.importXrefs"); setMsg(`Imported ${n} references`); xrefs.reload(); }}>Import cross-references…</Button>
+              <EmptyState icon={BookOpen} title="No cross-references for this verse">
+                <p>The bundled cross-reference set links the most-cited parallel passages; not every verse has any. Try a neighbouring verse, or search for a key word in the Search tab.</p>
               </EmptyState>
-            ) : <ul className="space-y-3">{xrefs.data!.map((x, i) => <li key={i} className="rounded-lg border border-line/10 p-3"><button className="font-mono text-[11px] text-gold" onClick={() => { setPos({ book: x.ref.book, chapter: x.ref.chapter }); setSel([x.ref.vStart]); }}>{formatRef(x.ref)}</button><p className="scripture mt-1 text-base">{x.verses.map((v) => v.text).join(" ") || <em className="text-xs text-ivory/40">not in this translation</em>}</p></li>)}</ul>)}
+            ) : <div><p className="mb-2 text-[10px] text-ivory/35">Cross-references: OpenBible.info (CC-BY), compiled largely from the public-domain Treasury of Scripture Knowledge.</p><ul className="space-y-3">{xrefs.data!.map((x, i) => <li key={i} className="rounded-lg border border-line/10 p-3"><button className="font-mono text-[11px] text-gold" onClick={() => { setPos({ book: x.ref.book, chapter: x.ref.chapter }); setSel([x.ref.vStart]); }}>{formatRef(x.ref)}</button><p className="scripture mt-1 text-base">{x.verses.map((v) => v.text).join(" ") || <em className="text-xs text-ivory/40">not in this translation</em>}</p></li>)}</ul></div>)}
           {side === "marks" && (
             <div className="space-y-3">
               <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} placeholder={selected.length ? `Note on ${passageRef}…` : "Select a verse to attach a note"} className={inputCls} />

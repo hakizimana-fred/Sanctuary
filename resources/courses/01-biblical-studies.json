@@ -1,0 +1,585 @@
+[
+ {
+  "slug": "biblical-studies/introduction-to-the-bible",
+  "sample": false,
+  "source": "Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases mainstream scholarship and is not a quotation of any published work; each lesson lists the works it draws on.",
+  "license": "Original content bundled with The Sanctuary",
+  "overview": "This course is a first orientation to the Bible as a whole: what it contains, where it came from, what story it tells and how to read it responsibly. It assumes no prior knowledge. Four lessons move from the *shape* of the library, to its *history*, to its *storyline*, to the *habits of reading* that fit it.\n\nThroughout, the Scripture passages cited can be opened in the Scripture Terminal (bundled World English Bible, public domain). The lessons are original summaries; where a claim rests on specific scholarship it is named in the lesson's sources.\n\n**How to use this course:** read a lesson, answer the discussion questions in your notes, then take the quiz. Use the AI tutor for questions; it runs locally and is told to separate the biblical text, historical fact and interpretation.",
+  "objectives": [
+   "Describe how the Protestant, Catholic and Orthodox Old Testaments differ and why",
+   "Explain, in outline, how the biblical books were written, collected, copied and translated",
+   "Trace the storyline of Scripture from creation to new creation",
+   "Distinguish the major genres of Scripture and say why genre changes how a text is read"
+  ],
+  "lessons": [
+   {
+    "title": "A Library, Not a Single Book",
+    "body": "## Introduction\n\nMost people meet the Bible as one thick book. It is better understood as a **library**: sixty-six books in the Protestant arrangement, composed over roughly a thousand years or more, in three languages, by many authors, in many literary forms — law, story, poetry, proverb, prophecy, letter, gospel and apocalyptic vision. Christians confess that these books together are Scripture; they also recognise that each book was written in a particular time, place and genre. Holding both of these in mind is the first skill of good Bible reading.\n\n## The two testaments\n\nThe **Old Testament** (the Hebrew Bible for Jewish readers) tells of God's creation of the world, his covenant with Abraham and Israel, the giving of the Law, the monarchy and the exile, and a hope for restoration. The **New Testament** announces that this hope is fulfilled in Jesus of Nazareth and describes the early church that grew from his followers.\n\nThe Protestant Old Testament is usually arranged in four groups:\n\n| Group | Books (Protestant order) |\n|---|---|\n| Law (Torah / Pentateuch) | Genesis – Deuteronomy |\n| History | Joshua – Esther |\n| Wisdom and poetry | Job – Song of Solomon |\n| Prophets | Isaiah – Malachi |\n\nThe Hebrew Bible orders the same material differently: **Torah** (Law), **Nevi'im** (Prophets, including the \"former prophets\" Joshua–Kings) and **Ketuvim** (Writings), summarised by the acronym *Tanakh*. The New Testament has four groups: the Gospels (Matthew, Mark, Luke, John), Acts, the Letters (Paul's thirteen and the \"general\" letters) and Revelation.\n\n## Languages\n\nThe Old Testament was written mainly in **Hebrew**, with short sections in **Aramaic** (parts of Daniel and Ezra, a few other verses). The New Testament was written in **Koine Greek**, the common Greek of the Roman East. This is why serious study eventually involves the original languages, and why translations differ.\n\n## Canon: who decided, and how?\n\nNo single council \"chose\" the Bible. Communities recognised books that were widely read in worship, connected to apostolic witness, and consistent with the faith they already held. For the New Testament the earliest surviving list that matches our 27 books is in the Easter letter of **Athanasius of Alexandria** (367 CE); regional councils in North Africa in the 390s endorsed similar lists. For the Old Testament, Jewish and Christian communities used somewhat different collections, which is why Catholic and Orthodox Bibles contain books Protestants place in a separate category (often called the \"Apocrypha\").\n\n## Key terminology\n\n- **Canon** — the list of books regarded as Scripture; also the process that produced it.\n- **Testament** — from the Latin for \"covenant.\"\n- **Deuterocanonical** — \"second canon\"; books in Catholic and Orthodox Old Testaments not in the Protestant canon.\n- **Pentateuch** — \"five scrolls\": Genesis–Deuteronomy.\n- **Tanakh** — the Hebrew Bible, from Torah, Nevi'im, Ketuvim.\n\n## Discussion questions\n\n1. Why might it matter that the Bible is a *collection* of books rather than a single document?\n2. How does Luke 24:44 show that \"the Bible\" was already structured when the New Testament was written?\n3. What are the strengths and the difficulties of saying \"the church recognised the canon\" rather than \"the church created the canon\"?\n\n## Review questions\n\n1. How many books are in the Protestant Old Testament and New Testament?\n2. Name the three divisions of the Hebrew Bible.\n3. In which languages were the biblical books mainly written?",
+    "scriptureRefs": [
+     "Luke 24:44",
+     "2 Timothy 3:16-17",
+     "Hebrews 1:1-2",
+     "Nehemiah 8:1-8"
+    ],
+    "historicalContext": "\"Bible\" comes from the Greek *ta biblia*, \"the books\" (plural). Jewish communities of the Second Temple period already spoke of \"the Law and the Prophets\" (and sometimes a third division of writings). By the first century CE this threefold pattern is visible in Luke 24:44 (\"the law of Moses, the prophets, and the psalms\"). The boundaries of the collection were not identical everywhere, and they were settled at different times in different communities.",
+    "academicNotes": "Canon lists differ by tradition. Protestants receive 39 Old Testament books (the Hebrew Bible, divided differently); Catholics add the deuterocanonical books (Tobit, Judith, 1–2 Maccabees, Wisdom, Sirach, Baruch, and additions to Esther and Daniel); Orthodox churches receive a somewhat larger set again (the exact additions vary by church). The New Testament canon of 27 books is shared by almost all Christians. Scholars use \"canon\" both for the *authoritative list* and for the *process* by which communities came to recognise it.",
+    "sources": "Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased, not quoted): Bruce M. Metzger, The Canon of the New Testament (Oxford: Clarendon Press, 1987); Lee Martin McDonald, The Biblical Canon (Hendrickson, 2007). Primary text: the passages cited, in the bundled World English Bible."
+   },
+   {
+    "title": "How We Got the Bible",
+    "body": "## Introduction\n\nFew of us have seen an ancient manuscript. Yet our Bibles rest on a long chain: authors, scribes, translators, scholars. Understanding this chain does two things: it builds confidence in what we read, and it keeps us honest about what is certain and what is debated.\n\n## From speech to scroll\n\nMany biblical traditions were first spoken, sung or told, then written down. Some books name their own writing process: Jeremiah dictates to the scribe Baruch (Jeremiah 36:1–4); Luke says he investigated carefully before writing \"an orderly account\" (Luke 1:1–4). Paul's letters were circulated and read aloud among churches (Colossians 4:16), and a later letter already speaks of Paul's writings being read alongside \"the other Scriptures\" (2 Peter 3:15–16).\n\n## Copying and the text\n\nScribes copied by hand. They sometimes made mistakes (skipped a line, mixed up similar letters) and occasionally \"improved\" a passage. Textual critics collect all surviving witnesses and reason about the most probable original reading.\n\n- **Old Testament**: the standard Hebrew text is the **Masoretic Text**, preserved and vowel-pointed by Jewish scholars (the Masoretes) in the early Middle Ages. It is checked against the **Dead Sea Scrolls**, the **Samaritan Pentateuch**, and ancient translations such as the **Septuagint (LXX)** — a Greek translation made by Jewish communities beginning in the third century BCE.\n- **New Testament**: thousands of Greek manuscripts, from small papyrus fragments (second–third century) to the great fourth-century codices such as **Sinaiticus** and **Vaticanus**, plus early translations (Latin, Syriac, Coptic) and quotations in early Christian writers.\n\n## Translation\n\nTranslation is not mechanical. Translators choose between **formal equivalence** (staying close to the structure of the source), **dynamic or functional equivalence** (aiming at natural meaning in the target language) and paraphrase. Major milestones: Jerome's Latin **Vulgate** (late fourth century); English translations by John Wycliffe's circle, then **William Tyndale** (1520s–30s); the **King James Version** (1611); and the large number of modern versions. The World English Bible bundled with this app is a modern public-domain translation in the American Standard Version tradition. It is useful for study but, like every translation, is an interpretation; comparing translations is good practice.\n\n## Key terminology\n\n- **Manuscript** — a hand-copied text.\n- **Codex** — an early form of the book, with pages.\n- **Textual criticism** — the discipline of reconstructing the most likely original wording.\n- **Variant** — a difference between manuscripts.\n- **Septuagint** — the ancient Greek translation of the Hebrew Scriptures.\n\n## Discussion questions\n\n1. What does the Dead Sea Scrolls discovery tell us, and what can it not tell us, about the Old Testament text?\n2. Why is it useful to read a passage in two or three translations?\n3. How should the existence of textual variants shape the way a Christian speaks about Scripture's reliability?\n\n## Review questions\n\n1. What is the Masoretic Text?\n2. What is the Septuagint and when did it begin to be produced?\n3. Name two milestones in the history of English Bible translation.",
+    "scriptureRefs": [
+     "Jeremiah 36:1-4",
+     "Luke 1:1-4",
+     "Colossians 4:16",
+     "2 Peter 3:15-16"
+    ],
+    "historicalContext": "Biblical books were written on scrolls (papyrus or parchment) and later copied into codices (the early book form). Before printing in the fifteenth century, every copy was made by hand. That we can reconstruct the text with high confidence is the work of textual criticism, which compares thousands of manuscripts.",
+    "academicNotes": "Key evidence: the Dead Sea Scrolls (discovered from 1947 near Qumran) include Hebrew biblical manuscripts roughly a thousand years older than the medieval Masoretic manuscripts previously known, and generally support the stability of the consonantal text while also showing some textual variety. For the New Testament there are over five thousand Greek manuscripts, together with early translations and quotations by early Christian writers. Most variants are spelling or word-order differences; a small number affect meaning and are flagged in good study Bibles. Claims in popular books that give exact numbers or that \"no doctrine is affected\" should be checked against specialist sources such as Metzger and Ehrman's The Text of the New Testament, which reach different overall emphases from the same data.",
+    "sources": "Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased): Bruce M. Metzger and Bart D. Ehrman, The Text of the New Testament, 4th ed. (Oxford University Press, 2005); Emanuel Tov, Textual Criticism of the Hebrew Bible, 3rd ed. (Fortress/Van Gorcum, 2012); F. F. Bruce, The Books and the Parchments (Revell). Primary texts: passages cited, in the bundled World English Bible."
+   },
+   {
+    "title": "The Storyline of Scripture",
+    "body": "## Introduction\n\nRead straight through, the Bible tells a story with a beginning, a long conflict and a promised end. Knowing the outline is like having a map: individual passages make more sense when you know where they sit.\n\n## Movements of the story\n\n1. **Creation** (Genesis 1–2). God makes a good world and creates humans in his image, to rule and care for creation (Genesis 1:26–28).\n2. **Fall** (Genesis 3–11). Humans distrust God; relationships with God, each other and creation fracture. The pattern of sin and judgement escalates to Babel.\n3. **Promise** (Genesis 12–50). God calls Abraham, promising land, descendants and that \"all the families of the earth\" will be blessed (Genesis 12:1–3).\n4. **Exodus and Covenant** (Exodus–Deuteronomy). God rescues Israel from slavery and at Sinai makes them \"a kingdom of priests and a holy nation\" (Exodus 19:3–6), giving the Law as the shape of covenant life.\n5. **Land and Kingdom** (Joshua–Kings). Israel settles, then asks for a king. God promises David an enduring dynasty (2 Samuel 7:12–16). The kings largely fail.\n6. **Exile and Hope** (the Prophets). The prophets warn of exile, announce it, and promise restoration, a new covenant and an ideal ruler (Isaiah 11:1–9).\n7. **Jesus** (the Gospels). The New Testament presents Jesus as the fulfilment of these hopes: Israel's Messiah, and in Christian confession the Son of God. After his resurrection he explains to disciples how the Scriptures speak of him (Luke 24:25–27).\n8. **The Church** (Acts–Letters). The Spirit forms a community of Jews and Gentiles, sent with the good news.\n9. **New creation** (Revelation 21:1–5). The story ends not with escape from the world but with God dwelling with his people in a renewed creation.\n\n## Themes that run through\n\nCovenant; kingdom; temple and God's presence; exile and return; sacrifice and atonement; wisdom; the \"seed\" promise; justice and mercy; the nations.\n\n## A word of caution\n\nA neat storyline helps, but it can flatten diversity: Job and Ecclesiastes question easy answers; Psalms voice lament and anger; the Gospels give four distinct portraits of Jesus. A good reader lets the whole library complicate the outline.\n\n## Key terminology\n\n- **Covenant** — a binding relationship with promises and obligations.\n- **Messiah** — \"anointed one\" (Greek *Christos*).\n- **Exile** — the removal of Judah's leaders and people to Babylon in 597 and 586 BCE.\n- **New creation** — the Christian hope of a renewed heaven and earth.\n\n## Discussion questions\n\n1. Where in this outline do you see tension between God's promise and Israel's response?\n2. How would a Jewish reader of the Hebrew Bible object to reading it only as preparation for the New Testament?\n3. What is lost if we reduce the Bible to a list of moral rules?\n\n## Review questions\n\n1. What was promised to Abraham in Genesis 12:1–3?\n2. What event is called \"the exile,\" and why does it matter to the prophets?\n3. How does Revelation 21 picture the end of the story?",
+    "scriptureRefs": [
+     "Genesis 1:26-28",
+     "Genesis 12:1-3",
+     "Exodus 19:3-6",
+     "2 Samuel 7:12-16",
+     "Isaiah 11:1-9",
+     "Luke 24:25-27",
+     "Revelation 21:1-5"
+    ],
+    "historicalContext": "The Bible does not present itself as a list of timeless principles alone, but as an unfolding narrative with covenants as major hinges. Different Christian traditions arrange the story differently (for example covenant theology and dispensationalism), and Jewish readers read the first thirty-nine books on their own terms, not as preparation for the New Testament. This lesson sketches a common Christian reading while noting where traditions diverge.",
+    "academicNotes": "The \"storyline\" approach is widely used in biblical theology (for example Graeme Goldsworthy, Gospel and Kingdom; N. T. Wright's \"five-act\" analogy in The New Testament and the People of God). Educational media such as the BibleProject overview videos also trace the narrative arc of Scripture and its recurring motifs. These works disagree on details (the place of Israel in the future, how to read the covenants), so the outline here is deliberately general.",
+    "sources": "Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased): Graeme Goldsworthy, According to Plan (IVP, 1991); N. T. Wright, The New Testament and the People of God (Fortress/SPCK, 1992). Further listening and viewing: BibleProject overview videos, https://bibleproject.com/ (independent resource; this lesson does not reproduce its content). Primary texts: passages cited, in the bundled World English Bible."
+   },
+   {
+    "title": "Reading with Care: Genre, Context and Humility",
+    "body": "## Introduction\n\nThe same words can mean different things in different genres. \"I'm dying\" in a joke, a hospital and a poem is not one statement. Reading the Bible well means asking **what kind of writing this is** before asking what it means for me.\n\n## Four habits\n\n1. **Observe** — read slowly; notice words, repetitions, structure. Who speaks? To whom? What is the flow of thought?\n2. **Place it in context** — the immediate passage, the whole book, the covenant setting (Old or New), and the historical world. Romans 1:1–7, for example, is a letter's greeting with its own conventions and a specific audience in Rome.\n3. **Respect genre** — Psalm 23 is poetry using a shepherd metaphor; Proverbs gives wisdom sayings, not unconditional guarantees (notice that Proverbs 26:4 and 26:5 seem to give opposite advice about answering a fool — each fits a different situation); Jesus' parables (Matthew 13:1–9) teach through story.\n4. **Apply with humility** — ask what the text meant to its first audience before asking what it requires of me; then consider how it speaks within the whole canon and Christian tradition.\n\n## Reading with others\n\nActs 17:11 praises the Bereans for examining the Scriptures daily to check what they were taught. Good reading is neither blind acceptance nor isolated private judgement; it uses commentaries, the church's historic teaching and conversation with people who disagree. In this app, the AI assistant is built to separate the biblical text, historical context, major interpretations and its own synthesis — but it can be wrong, so treat its answers as a starting point for your own checking.\n\n## Key terminology\n\n- **Genre** — the literary kind of a text.\n- **Context** — what surrounds a text: literary, historical, canonical.\n- **Exegesis** — drawing meaning *out of* a text.\n- **Eisegesis** — reading meaning *into* a text.\n\n## Discussion questions\n\n1. Which genre of Scripture do you find easiest to read? Which hardest? Why?\n2. How does Proverbs 26:4–5 illustrate the danger of treating a proverb as a universal rule?\n3. Where can a community of interpretation help when you read alone?\n\n## Review questions\n\n1. What is the difference between exegesis and eisegesis?\n2. List the four habits of careful reading in this lesson.\n3. Why does the lesson call genre a \"contract\"?",
+    "scriptureRefs": [
+     "Psalm 23:1-6",
+     "Proverbs 26:4-5",
+     "Romans 1:1-7",
+     "Matthew 13:1-9",
+     "Acts 17:11"
+    ],
+    "historicalContext": "Responsible Bible reading has been taught in many traditions: the Church Fathers distinguished literal and spiritual senses; Reformers stressed the plain grammatical-historical sense; modern scholarship added literary and social analysis. All agree that a text must be read according to its kind.",
+    "academicNotes": "Genre is a contract between author and reader. Reading Proverbs as promises, apocalyptic imagery as a newspaper report, or a letter as a free-floating list of slogans are classic category mistakes. For fuller treatment see the Biblical Hermeneutics department of this app (Principles of Biblical Interpretation; Biblical Genres).",
+    "sources": "Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased): Gordon D. Fee and Douglas Stuart, How to Read the Bible for All Its Worth, 4th ed. (Zondervan, 2014); Kevin J. Vanhoozer, Is There a Meaning in This Text? (Zondervan, 1998). Primary texts: passages cited, in the bundled World English Bible."
+   }
+  ],
+  "quizzes": [
+   {
+    "title": "Introduction to the Bible — Review quiz",
+    "kind": "quiz",
+    "questions": [
+     {
+      "prompt": "How many books are in the Protestant Bible?",
+      "choices": [
+       "55",
+       "60",
+       "66",
+       "73"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Protestant canon has 39 Old Testament and 27 New Testament books."
+     },
+     {
+      "prompt": "Which language was most of the Old Testament written in?",
+      "choices": [
+       "Hebrew",
+       "Latin",
+       "Syriac",
+       "Koine Greek"
+      ],
+      "answerIndex": 0,
+      "explanation": "Most of the Old Testament is Hebrew, with short Aramaic portions. The New Testament was written in Koine Greek."
+     },
+     {
+      "prompt": "What is the Septuagint?",
+      "choices": [
+       "A medieval Hebrew edition with vowel marks",
+       "An ancient Greek translation of the Hebrew Scriptures",
+       "The Latin translation by Jerome",
+       "A list of New Testament books"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Septuagint (LXX) began in the third century BCE among Greek-speaking Jews."
+     },
+     {
+      "prompt": "Who is the earliest known writer to list exactly the 27 New Testament books?",
+      "choices": [
+       "Origen",
+       "Athanasius of Alexandria (367 CE)",
+       "Martin Luther",
+       "Eusebius"
+      ],
+      "answerIndex": 1,
+      "explanation": "Athanasius's Easter letter of 367 lists the 27 books; regional councils in the 390s endorsed similar lists."
+     },
+     {
+      "prompt": "Why does genre matter for interpretation?",
+      "choices": [
+       "It decides which books are inspired",
+       "Different kinds of writing make different kinds of claims",
+       "It only matters for poetry",
+       "It replaces historical context"
+      ],
+      "answerIndex": 1,
+      "explanation": "Genre is an implicit contract about how the text should be read."
+     }
+    ]
+   }
+  ],
+  "flashcards": [
+   {
+    "front": "Canon",
+    "back": "The list of books recognised as Scripture; also the process of recognition."
+   },
+   {
+    "front": "Deuterocanonical",
+    "back": "Books in Catholic and Orthodox Old Testaments that Protestants do not include in their canon."
+   },
+   {
+    "front": "Masoretic Text",
+    "back": "The standard Hebrew Old Testament text, preserved and vowel-pointed by medieval Jewish scholars."
+   },
+   {
+    "front": "Septuagint",
+    "back": "The ancient Greek translation of the Hebrew Scriptures, begun in the 3rd century BCE."
+   },
+   {
+    "front": "Textual criticism",
+    "back": "The study of manuscripts to establish the most probable original wording."
+   },
+   {
+    "front": "Exegesis",
+    "back": "Drawing out the meaning of a text from within it."
+   },
+   {
+    "front": "Covenant",
+    "back": "A binding relationship with promises and obligations between God and people."
+   }
+  ],
+  "assignments": [
+   {
+    "title": "Compare two translations",
+    "prompt": "Choose a short passage (for example Psalm 23 or John 1:1-14). Read it in the bundled World English Bible and in the parallel translation in the Scripture Terminal. List three differences in wording and say whether each reflects a difference in the source text, in translation philosophy or in a translator's interpretive choice."
+   }
+  ]
+ },
+ {
+  "slug": "biblical-studies/gospels",
+  "sample": false,
+  "source": "Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases mainstream scholarship and is not a quotation of any published work; each lesson lists the works it draws on.",
+  "license": "Original content bundled with The Sanctuary",
+  "overview": "The four canonical Gospels are the church's primary witness to the life, teaching, death and resurrection of Jesus. This course introduces their literary form, their relationships, their central themes and their distinct portraits of Jesus, while staying close to the text.",
+  "objectives": [
+   "Explain what a \"gospel\" is and why there are four",
+   "Describe the Synoptic Problem and the main proposed solutions",
+   "Summarise the kingdom proclamation of Jesus and how parables function",
+   "Read the passion and resurrection accounts with attention to each evangelist's emphases"
+  ],
+  "lessons": [
+   {
+    "title": "Four Gospels, One Jesus",
+    "body": "## Introduction\n\nThe word **gospel** (Greek *euangelion*) means \"good news.\" Mark begins, \"The beginning of the Good News of Jesus Christ, the Son of God\" (Mark 1:1). A gospel is not a modern biography or a transcript; it is a *theologically shaped narrative* about Jesus, written to evoke faith (John 20:30–31) and to give assurance (Luke 1:1–4).\n\n## Why four?\n\nThe early church kept four rather than blending them into one account. (Tatian's second-century *Diatessaron*, a harmony, was used for a time in Syriac churches but did not displace the four.) Four portraits allow different emphases:\n\n- **Matthew** — Jesus as Israel's Messiah and teacher, the new Moses; extensive use of Old Testament fulfilment.\n- **Mark** — brisk, action-centred; Jesus as the suffering Son of God; the disciples often fail to understand.\n- **Luke** — the careful historian-narrator; concern for the poor, outsiders, women, prayer and the Spirit; continued in Acts.\n- **John** — more reflective and symbolic; \"I am\" sayings, signs, the Word made flesh; a distinct set of stories and discourses.\n\n## The Synoptic Problem\n\nMatthew, Mark and Luke (\"synoptic\" = \"seen together\") share much material, sometimes in nearly identical wording, yet also differ. Most scholars think Mark was written first and used by the other two; many posit a lost sayings source (\"Q\"). The question is a literary puzzle and does not decide whether the Gospels are reliable; it does influence how we read each author's editorial emphases.\n\n## Eyewitness and tradition\n\nSome scholars (e.g. Richard Bauckham) argue that the Gospels preserve eyewitness testimony closely tied to named figures; others stress a longer period of oral tradition and community shaping. Both views agree the Gospels are interpretive witnesses, not neutral reports.\n\n## Key terminology\n\n- **Evangelist** — a Gospel writer.\n- **Synoptic Gospels** — Matthew, Mark, Luke.\n- **Markan priority** — the view that Mark was written first.\n- **Q** — a hypothesised sayings source shared by Matthew and Luke.\n\n## Discussion questions\n\n1. What does it mean to say a Gospel is a \"theologically shaped narrative,\" and does this make it less historical?\n2. What does each Gospel's opening verse (Matthew 1:1, Mark 1:1, Luke 1:1–4, John 1:1) tell you about its purpose?\n3. Why might it matter that the church kept four Gospels?\n\n## Review questions\n\n1. What does \"gospel\" mean?\n2. What is the Synoptic Problem?\n3. Which Gospel is usually considered the most \"different\" from the other three, and how?",
+    "scriptureRefs": [
+     "Mark 1:1",
+     "Luke 1:1-4",
+     "John 20:30-31",
+     "Matthew 1:1"
+    ],
+    "historicalContext": "The Gospels were written within roughly 35 to 65 years of Jesus' death, in Greek, in the Greco-Roman world. Ancient biographies (*bioi*) were selective and purposeful, aiming to reveal character, not to record every event in strict sequence. Mark is usually dated to about the 60s–early 70s CE, Matthew and Luke to roughly the 70s–80s, and John to the late first century, though dates are debated.",
+    "academicNotes": "Authorship: church tradition from the second century attributes the Gospels to Matthew, Mark, Luke and John. Many scholars accept these attributions in some form (with varying confidence); others regard the books as anonymous traditions later named. The Synoptic Problem concerns the literary relationships of Matthew, Mark and Luke. The majority view is Markan priority (Mark was a source for Matthew and Luke), with either a hypothetical sayings source \"Q\" (the Two-Source Hypothesis) or Luke's use of Matthew (Farrer hypothesis) accounting for shared non-Markan material. A minority defend Matthean priority (Griesbach/Two-Gospel hypothesis).",
+    "sources": "Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased): Richard A. Burridge, What Are the Gospels? A Comparison with Graeco-Roman Biography, 3rd ed. (Eerdmans, 2018); Richard Bauckham, Jesus and the Eyewitnesses, 2nd ed. (Eerdmans, 2017); Mark Goodacre, The Synoptic Problem: A Way Through the Maze (T&T Clark, 2001). Primary texts: passages cited, in the bundled World English Bible."
+   },
+   {
+    "title": "The Kingdom of God and the Parables",
+    "body": "## Introduction\n\nMark summarises Jesus' early preaching in one line: \"The time is fulfilled, and the kingdom of God is at hand. Repent, and believe in the Good News\" (Mark 1:14–15). The kingdom is the key to his ministry: healings, exorcisms, meals with sinners and parables all show what God's reign looks like.\n\n## What is the kingdom?\n\n\"Kingdom\" means *reign* more than *territory*: God's rule being established. Jesus' announcement in the synagogue at Nazareth (Luke 4:16–21) draws on Isaiah 61, linking the kingdom to good news for the poor, release for the oppressed and the Lord's favour. Across the Gospels the kingdom is:\n\n- **present** — in Jesus' works and in the community around him;\n- **future** — to be fully revealed at the end; and\n- **surprising** — it comes through humble means (the mustard seed, Matthew 13:31–32) and demands total commitment (the treasure and the pearl, Matthew 13:44–46).\n\n## Parables\n\nA parable places an ordinary story beside a truth so that the listener must decide. Some ways to read:\n\n1. Ask who the story's first hearers were, and what they would have assumed.\n2. Look for the *surprise* — the point where the story departs from expectation. A Samaritan, not a priest, becomes the neighbour (Luke 10:25–37); a father runs to meet a wasteful son (Luke 15:11–32).\n3. Notice the **framing** that the evangelist supplies (Luke gives the lawyer's question that prompts the Samaritan story).\n4. Resist treating every detail as allegory unless the text itself does so.\n\n## Key terminology\n\n- **Parable** — a short narrative or comparison with a deeper point (Greek *parabole*).\n- **Eschatology** — teaching about the last things; the kingdom is the heart of Jesus' eschatology.\n- **Already / not yet** — a shorthand for the present and future aspects of the kingdom.\n\n## Discussion questions\n\n1. How does Luke 4:16–21 shape your understanding of the kingdom Jesus proclaims?\n2. What is the \"surprise\" in the parable of the Good Samaritan, and why would it have offended some listeners?\n3. How can a reader avoid both over-allegorising and flattening a parable?\n\n## Review questions\n\n1. What does Jesus say in Mark 1:14–15?\n2. Why is \"already and not yet\" a common description of the kingdom?\n3. Give two interpretive principles for parables.",
+    "scriptureRefs": [
+     "Mark 1:14-15",
+     "Luke 4:16-21",
+     "Matthew 13:31-33",
+     "Matthew 13:44-46",
+     "Luke 10:25-37",
+     "Luke 15:11-32"
+    ],
+    "historicalContext": "Jewish hope in Jesus' day included the expectation that God would act decisively to restore Israel and judge evil. \"Kingdom of God\" (Matthew often says \"kingdom of heaven,\" a reverent circumlocution) recalls God's kingly rule in texts like Daniel 7 and Psalms 93–99. Parables were an established teaching form in Jewish tradition (rabbinic *meshalim*).",
+    "academicNotes": "Debate: Was Jesus' kingdom message mainly about the *future* (a coming judgement and new age), the *present* (an inward or social transformation), or both? Most scholars today speak of \"already and not yet\" tension. Interpreting parables: the older allegorising approach (each detail symbolic) was challenged by Adolf Jülicher; modern work (e.g. C. H. Dodd, Joachim Jeremias, Kenneth Bailey, Klyne Snodgrass) stresses a central point set within first-century Jewish and Mediterranean culture while allowing evangelist-shaped applications.",
+    "sources": "Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased): Klyne R. Snodgrass, Stories with Intent: A Comprehensive Guide to the Parables of Jesus, 2nd ed. (Eerdmans, 2018); N. T. Wright, Jesus and the Victory of God (Fortress, 1996); Kenneth E. Bailey, Poet and Peasant / Through Peasant Eyes (Eerdmans). Primary texts: passages cited, in the bundled World English Bible."
+   },
+   {
+    "title": "Passion and Resurrection",
+    "body": "## Introduction\n\nAll four Gospels devote a disproportionate amount of space to the last week of Jesus' life. Mark has been called \"a passion narrative with an extended introduction.\" For Christians the cross and resurrection are the centre of the story.\n\n## Four ways of telling the passion\n\n- **Mark** emphasises Jesus' anguish in Gethsemane (14:32–42) and the cry of dereliction; the first human confession of him as Son of God comes from a Roman centurion at the cross (15:39).\n- **Luke** stresses forgiveness and mercy: \"Father, forgive them…\" (Luke 23:34, which some manuscripts omit), the promise to the repentant criminal (23:43).\n- **John** presents Jesus as in control: \"It is finished\" (19:30), echoing the language of completion.\n- **Matthew** adds signs at the death (earthquake, tombs opened) and ties events to Scripture fulfilment.\n\n## Resurrection accounts\n\nThe Gospels end with an empty tomb and appearances: to women at the tomb (Matthew 28:1–10), to two disciples on the road to Emmaus (Luke 24:13–35), and to Thomas (John 20:24–29). Paul's earlier summary lists appearances to Cephas, the Twelve, more than five hundred, James and himself (1 Corinthians 15:3–8).\n\n## Reading the differences\n\nDifferences in detail are real. Responsible readers neither ignore them nor assume they negate the shared core: Jesus was crucified, buried, and found by his followers to be alive. Good questions are: what does each evangelist want the reader to see? What do the accounts agree on? What can be harmonised, and what must be left in tension?\n\n## Key terminology\n\n- **Passion** — from the Latin for \"suffering\"; the final events of Jesus' life.\n- **Parousia** — \"arrival,\" the return of Christ (the Gospels' hope after the resurrection).\n- **Empty tomb tradition** — the Gospel claim that Jesus' tomb was found empty.\n\n## Discussion questions\n\n1. Compare Mark 15:33–39 with John 19:28–30. What is different about the picture of Jesus' death?\n2. Why does Paul begin his list of resurrection appearances with the phrase \"I delivered to you first of all that which I also received\" (1 Corinthians 15:3)?\n3. How do you handle differences between the Gospel accounts when you read them?\n\n## Review questions\n\n1. Name two details unique to Luke's passion narrative.\n2. Which text contains the earliest written testimony to the resurrection appearances?\n3. Who is the first to confess Jesus as Son of God in Mark's crucifixion scene?",
+    "scriptureRefs": [
+     "Mark 14:32-42",
+     "Mark 15:33-39",
+     "Luke 23:32-43",
+     "John 19:28-30",
+     "Matthew 28:1-10",
+     "Luke 24:13-35",
+     "John 20:24-29",
+     "1 Corinthians 15:3-8"
+    ],
+    "historicalContext": "Crucifixion was a Roman form of public execution for those deemed threats to order. The Gospels place Jesus' trial and execution during Passover in Jerusalem under Pontius Pilate, prefect of Judea from about 26 to 36 CE. Roman writers such as Tacitus (Annals 15.44) mention that Christ was executed under Pilate, and the Jewish historian Josephus also refers to Jesus, though a passage there has been debated for later Christian expansions.",
+    "academicNotes": "The accounts differ in details (the women at the tomb, the order of appearances, last words from the cross). Some scholars see irreconcilable tension; others harmonise carefully; many see distinct theological portraits (Mark's abandoned yet confessed Son, Luke's merciful and prayerful Jesus, John's sovereign Word). The earliest written testimony to the resurrection is Paul's creed-like list in 1 Corinthians 15:3–8, which most scholars date to within a few years of the events. Historians differ over what can be established historically and what is a matter of faith; this lesson takes no position beyond presenting the texts.",
+    "sources": "Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased): Raymond E. Brown, The Death of the Messiah, 2 vols. (Doubleday/Yale, 1994); N. T. Wright, The Resurrection of the Son of God (Fortress, 2003); Gary R. Habermas and Michael R. Licona, The Case for the Resurrection of Jesus (Kregel, 2004) — an apologetic work, to be read alongside critical alternatives such as Bart D. Ehrman, How Jesus Became God (HarperOne, 2014). Primary texts: passages cited, in the bundled World English Bible."
+   }
+  ],
+  "quizzes": [
+   {
+    "title": "Gospels — Review quiz",
+    "kind": "quiz",
+    "questions": [
+     {
+      "prompt": "What does \"gospel\" (Greek euangelion) mean?",
+      "choices": [
+       "Biography",
+       "Good news",
+       "Teaching",
+       "Revelation"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mark 1:1 calls his entire book \"the beginning of the good news.\""
+     },
+     {
+      "prompt": "Which three Gospels are called \"synoptic\"?",
+      "choices": [
+       "Mark, Luke, John",
+       "Matthew, Mark, Luke",
+       "Matthew, Luke, John",
+       "Matthew, Mark, John"
+      ],
+      "answerIndex": 1,
+      "explanation": "They can be viewed \"together\" in parallel columns because of their shared material."
+     },
+     {
+      "prompt": "What is the most widely held view about the order of writing among the Synoptics?",
+      "choices": [
+       "Mark was written first and used by Matthew and Luke",
+       "Luke was first",
+       "John was used by all three",
+       "They are independent"
+      ],
+      "answerIndex": 0,
+      "explanation": "Markan priority is the majority view, though debated."
+     },
+     {
+      "prompt": "In Luke 4:16–21, which Old Testament prophet does Jesus read from?",
+      "choices": [
+       "Daniel",
+       "Jeremiah",
+       "Isaiah",
+       "Ezekiel"
+      ],
+      "answerIndex": 2,
+      "explanation": "Jesus reads from Isaiah (61:1–2, with 58:6)."
+     },
+     {
+      "prompt": "Which text gives the earliest written list of resurrection appearances?",
+      "choices": [
+       "Mark 16",
+       "Matthew 28",
+       "1 Corinthians 15",
+       "Acts 1"
+      ],
+      "answerIndex": 2,
+      "explanation": "Paul's letter predates the Gospels and reports a tradition he \"received.\""
+     }
+    ]
+   }
+  ],
+  "flashcards": [
+   {
+    "front": "Gospel",
+    "back": "\"Good news\"; a theologically shaped narrative of Jesus' life, death and resurrection."
+   },
+   {
+    "front": "Synoptic Problem",
+    "back": "The question of the literary relationships among Matthew, Mark and Luke."
+   },
+   {
+    "front": "Markan priority",
+    "back": "The view that Mark was written first and used as a source by Matthew and Luke."
+   },
+   {
+    "front": "Parable",
+    "back": "A short story or comparison with a deeper point."
+   },
+   {
+    "front": "Kingdom of God",
+    "back": "God's kingly rule, present in Jesus' ministry and to be fully revealed in the future."
+   },
+   {
+    "front": "Passion",
+    "back": "The last events of Jesus' life, from Gethsemane to the cross."
+   }
+  ],
+  "assignments": [
+   {
+    "title": "Synoptic comparison",
+    "prompt": "Read the Stilling of the Storm in Matthew 8:23-27, Mark 4:35-41 and Luke 8:22-25. List what they share, what each uniquely adds or omits, and one possible theological emphasis for each writer."
+   }
+  ]
+ },
+ {
+  "slug": "biblical-studies/pentateuch",
+  "sample": false,
+  "source": "Original educational synthesis written for The Sanctuary (AI-assisted). It paraphrases mainstream scholarship and is not a quotation of any published work; each lesson lists the works it draws on.",
+  "license": "Original content bundled with The Sanctuary",
+  "overview": "The first five books of the Bible — **Genesis, Exodus, Leviticus, Numbers, Deuteronomy** — are called the Pentateuch by Christians and the Torah (\"instruction\") by Jews. They tell of creation, the promises to the patriarchs, the rescue from Egypt, the covenant at Sinai and Israel's formation on the edge of the promised land. They are the foundation for the rest of Scripture.",
+  "objectives": [
+   "Describe the structure and themes of Genesis through Deuteronomy",
+   "Read Genesis 1–11 with attention to ancient Near Eastern context and literary form",
+   "Explain the purpose of the Sinai covenant and the Law within it"
+  ],
+  "lessons": [
+   {
+    "title": "Genesis 1–11: Origins in Context",
+    "body": "## Introduction\n\nThe opening chapters of the Bible address the deepest questions: Who made the world? Who are we? Why is there suffering and death? Why are there many nations? They answer these in a literary form that is dignified, structured and rich in symbol. Understanding that form is as important as the content.\n\n## Genesis 1:1–2:3 — creation as ordered, good and for relationship\n\nThe account is structured in a pattern: days 1–3 give *forms* (light and dark; sky and sea; land and vegetation) and days 4–6 fill them with *rulers/inhabitants* (lights, creatures, humans). The sabbath day crowns the week. Humanity is made \"in God's image\" (1:26–28), a statement of dignity and vocation: humans represent God's rule in creation. God repeatedly calls what he made \"good\" and, once humans arrive, \"very good.\"\n\n## Genesis 2–3 — the garden and the break\n\nGenesis 2 retells creation from a human-scale perspective: a man formed from the ground, a garden, a command, a partner. Genesis 3 describes distrust of God's word, and its consequences: shame, blame, curse and expulsion. The New Testament reads this as the entrance of sin and death into human experience (Romans 5:12–21 is the classic text). Christians differ on how historically literal the details are and on how original sin should be understood, but all affirm that humanity is both created good and fallen.\n\n## Genesis 4–11 — escalation and a new start\n\nCain and Abel, the line of Cain, the flood, Noah's covenant (never again to destroy the world by flood), the table of nations and Babel move from family violence to global pride. Each cycle includes *sin → speech of God → judgement → grace*. Babel (11:1–9) sets the stage for Abraham: God's answer to the scattered nations will be a family through whom \"all the families of the earth\" will be blessed (12:3).\n\n## How to read these chapters\n\n- Read them as the **prologue to the whole Bible**, setting up themes: creation, image of God, sabbath, sin, covenant, nations.\n- Compare ancient Near Eastern creation and flood accounts to see what is distinctive.\n- Hold secondary questions (the age of the earth, the date of the flood) with humility; the text's own concerns are theological.\n\n## Key terminology\n\n- **Imago Dei** — Latin for \"image of God.\"\n- **Primeval history** — the traditional name for Genesis 1–11.\n- **Etiology** — a story explaining the origin of a custom, name or condition.\n- **Sabbath** — the day of rest (Hebrew *shabbat*, \"to cease\").\n\n## Discussion questions\n\n1. What does \"image of God\" imply about the worth and calling of every human being?\n2. How does the pattern in Genesis 1 (forming and filling) shape the way we read it?\n3. How might you read Genesis 1 alongside, but not in competition with, modern science?\n\n## Review questions\n\n1. What is the \"imago Dei\"?\n2. Name the pattern of Genesis 4–11 narratives (sin, speech, judgement, grace).\n3. How does Babel prepare for Abraham?",
+    "scriptureRefs": [
+     "Genesis 1:1-2:3",
+     "Genesis 2:4-25",
+     "Genesis 3:1-24",
+     "Genesis 6:5-8",
+     "Genesis 11:1-9"
+    ],
+    "historicalContext": "Genesis 1–11 were composed within and against the world of the ancient Near East, which had its own creation and flood accounts (for example Enuma Elish, Atrahasis, and the Epic of Gilgamesh). Parallels invite comparison: scholars debate whether Genesis borrows, polemicises, or independently reflects a common cultural memory. Genesis presents a single creator God who orders the world peacefully and makes humanity in his image, in contrast to many ancient accounts where humans are made to serve gods.",
+    "academicNotes": "Interpretive debates over Genesis 1: whether \"days\" are literal 24-hour days (young-earth), long periods (day-age), a literary framework (framework hypothesis), or functional \"temple inauguration\" days (John Walton). These debates are internal to Christianity and involve scientific, textual and theological questions. This lesson presents the text and the options without adjudicating the age of the earth or evolution. For the authorship of the Pentateuch, the traditional view attributes it to Moses (with minor later updates); critical scholarship proposes composite sources (the Documentary Hypothesis and its successors); there is a wide range of positions among believing scholars.",
+    "sources": "Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased): John H. Walton, The Lost World of Genesis One (IVP Academic, 2009); Gordon J. Wenham, Genesis 1–15, Word Biblical Commentary (Word, 1987); Richard S. Hess and David T. Tsumura, eds., I Studied Inscriptions from before the Flood (Eisenbrauns, 1994). Primary texts: passages cited, in the bundled World English Bible."
+   },
+   {
+    "title": "Sinai: Covenant and Law",
+    "body": "## Introduction\n\nAt Mount Sinai, God does not begin with commandments but with a **rescue and a relationship**: \"I carried you on eagles' wings, and brought you to myself\" (Exodus 19:4). Only after redemption is the Law given. Obedience is the response of a freed people, not the price of freedom.\n\n## The shape of the covenant\n\nExodus 19:1–8 states the covenant offer: Israel will be God's treasured possession, \"a kingdom of priests and a holy nation.\" The Ten Commandments (Exodus 20:1–17) begin with identity (\"I am the LORD your God, who brought you out of the land of Egypt\") and then address worship of God alone and relationships among neighbours. The remainder of the Law elaborates how holiness shapes worship (Leviticus), community life and justice (Leviticus 19:1–18 includes \"love your neighbour as yourself,\" v. 18), and renewal (Deuteronomy).\n\n## The heart of the Law\n\nDeuteronomy 6:4–9, the **Shema**, (\"Hear, Israel: the LORD is our God; the LORD is one\"), calls Israel to love God with the whole self and to teach his words to the next generation. Jesus identifies this and Leviticus 19:18 as the two greatest commandments (Mark 12:28–34). Deuteronomy 30:11–20 presents the covenant choice: life and blessing or death and curse, and insists that the command is \"not too hard\" but near.\n\n## Law and the New Testament\n\nPaul describes the Law as a \"guardian\" until Christ (Galatians 3:23–25) and elsewhere as holy and good (Romans 7:12). Christians debate how the Old Testament law applies today. A common approach is to ask: what does this law teach about God's character and justice? how is it fulfilled in Christ? how does its principle apply in a new covenant setting?\n\n## Key terminology\n\n- **Torah** — \"instruction,\" often translated \"law.\"\n- **Shema** — the Hebrew first word (\"Hear\") and the name of Deuteronomy 6:4–9.\n- **Suzerain treaty** — a treaty between a great king and a vassal; a proposed model for the covenant form.\n- **Holiness** — being set apart for God.\n\n## Discussion questions\n\n1. Why does it matter that the Law follows the Exodus rather than precedes it?\n2. How does the Shema connect love of God to the practice of family and community life?\n3. What approaches to Old Testament law have you encountered, and what are their strengths?\n\n## Review questions\n\n1. What is the Shema?\n2. What does Exodus 19:4–6 say Israel's role will be?\n3. Name two themes in Leviticus 19:1–18.",
+    "scriptureRefs": [
+     "Exodus 19:1-8",
+     "Exodus 20:1-17",
+     "Leviticus 19:1-18",
+     "Deuteronomy 6:4-9",
+     "Deuteronomy 30:11-20",
+     "Galatians 3:23-25"
+    ],
+    "historicalContext": "The Pentateuch's law resembles other ancient Near East legal and treaty texts in form: Exodus–Deuteronomy have been compared with Hittite suzerain treaties (prologue, stipulations, blessings and curses) and with law collections such as the Code of Hammurabi. But Israel's law is unusual in being grounded in a covenant relationship with God, in its concern for the vulnerable (widows, orphans, immigrants) and in its integration of worship, ethics and civil life.",
+    "academicNotes": "Christian traditions interpret the Law in different ways: the Reformation tradition often speaks of three uses of the Law (civil, pedagogical or convicting, and as a guide for believers) and of moral, civil and ceremonial categories; others (some New Covenant theology and dispensational views) emphasise discontinuity. Jewish interpretation understands Torah as an ongoing covenant way of life (halakha). Paul's statements about law (Romans, Galatians) are the subject of the \"New Perspective on Paul\" debate (E. P. Sanders, James Dunn, N. T. Wright) versus traditional Reformation readings.",
+    "sources": "Lesson text: original synthesis, AI-assisted. Scholarly background consulted (paraphrased): Christopher J. H. Wright, Old Testament Ethics for the People of God (IVP Academic, 2004); Jon D. Levenson, Sinai and Zion (Winston Press, 1985); Kenneth A. Kitchen, On the Reliability of the Old Testament (Eerdmans, 2003) for treaty-form comparisons. Primary texts: passages cited, in the bundled World English Bible."
+   }
+  ],
+  "quizzes": [
+   {
+    "title": "Pentateuch — Review quiz",
+    "kind": "quiz",
+    "questions": [
+     {
+      "prompt": "What does \"Torah\" mean?",
+      "choices": [
+       "Prophecy",
+       "Instruction",
+       "Writings",
+       "Covenant"
+      ],
+      "answerIndex": 1,
+      "explanation": "Torah means \"instruction\" or \"teaching,\" often rendered \"law.\""
+     },
+     {
+      "prompt": "In Genesis 1, what is the final act of the first week?",
+      "choices": [
+       "The creation of humans",
+       "The sabbath rest",
+       "The separation of light",
+       "The garden"
+      ],
+      "answerIndex": 1,
+      "explanation": "Humans are made on day six; God rests on the seventh day."
+     },
+     {
+      "prompt": "Which passage is called the Shema?",
+      "choices": [
+       "Exodus 20:1–17",
+       "Genesis 12:1–3",
+       "Deuteronomy 6:4–9",
+       "Leviticus 19:18"
+      ],
+      "answerIndex": 2,
+      "explanation": "It begins \"Hear, Israel…\""
+     },
+     {
+      "prompt": "What ordering does Exodus follow regarding rescue and law?",
+      "choices": [
+       "Law then rescue",
+       "Rescue then law",
+       "Both at once",
+       "Law only"
+      ],
+      "answerIndex": 1,
+      "explanation": "God redeems Israel from Egypt before giving the covenant at Sinai."
+     }
+    ]
+   }
+  ],
+  "flashcards": [
+   {
+    "front": "Pentateuch",
+    "back": "The first five books of the Bible: Genesis, Exodus, Leviticus, Numbers, Deuteronomy."
+   },
+   {
+    "front": "Imago Dei",
+    "back": "The image of God in which humans are made (Genesis 1:26-28)."
+   },
+   {
+    "front": "Shema",
+    "back": "Deuteronomy 6:4-9, the confession of one God and the call to love him wholeheartedly."
+   },
+   {
+    "front": "Covenant",
+    "back": "A binding relationship, with promises and obligations."
+   }
+  ],
+  "assignments": []
+ },
+ {
+  "slug": "biblical-studies/old-testament-survey",
+  "sample": false,
+  "source": "Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.",
+  "license": "Original content bundled with The Sanctuary",
+  "overview": "**Syllabus edition.** This is the complete course plan; the written lessons for this course are still being added. The plan, key passages and reading list below are usable now, and you can work through them with the AI tutor (it runs locally and distinguishes text, history and interpretation).\n\n## What the course covers\n\n1. **Beginnings and Promise** — Genesis; the patriarchs and matriarchs (Genesis 12–50).\n2. **Exodus and Covenant** — Exodus–Deuteronomy.\n3. **Conquest, Judges and Kingdom** — Joshua, Judges, Ruth, 1–2 Samuel, 1–2 Kings.\n4. **Wisdom and Worship** — Job, Psalms, Proverbs, Ecclesiastes, Song of Solomon.\n5. **Prophets of Judgement and Hope** — Isaiah, Jeremiah, Ezekiel and the Twelve.\n6. **Exile and Return** — Ezra, Nehemiah, Esther, Daniel, Chronicles.\n7. **Between the Testaments** — Persian, Hellenistic and Roman periods; the Septuagint.\n\n## Key passages\n\nGenesis 12:1-3; Exodus 19:3-6; 2 Samuel 7:8-16; Psalm 1; Isaiah 53; Jeremiah 31:31-34; Ezekiel 37:1-14; Daniel 7:13-14.\n\n## Reading list (published works)\n\n- Bill T. Arnold and Bryan E. Beyer, *Encountering the Old Testament*, 4th ed. (Baker Academic, 2015).\n- Tremper Longman III and Raymond B. Dillard, *An Introduction to the Old Testament*, 2nd ed. (Zondervan, 2006).\n- Walter Brueggemann, *An Introduction to the Old Testament: The Canon and Christian Imagination*, 2nd ed. (Westminster John Knox, 2012).\n- BibleProject overview videos on each book: https://bibleproject.com/ (independent resource).",
+  "objectives": [
+   "Place each Old Testament book within the storyline of Israel and its literary type",
+   "Name the major historical periods from the patriarchs to the Second Temple",
+   "Identify the major covenants and how the prophets read them"
+  ],
+  "lessons": [],
+  "quizzes": [],
+  "flashcards": [],
+  "assignments": []
+ },
+ {
+  "slug": "biblical-studies/new-testament-survey",
+  "sample": false,
+  "source": "Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.",
+  "license": "Original content bundled with The Sanctuary",
+  "overview": "**Syllabus edition.** This is the complete course plan; the written lessons for this course are still being added. The plan, key passages and reading list are usable now with the AI tutor.\n\n## What the course covers\n\n1. **The first-century world** — Second Temple Judaism, Roman rule, Hellenistic culture.\n2. **The Gospels and Acts** — four portraits of Jesus; the Spirit and the mission.\n3. **Paul and his letters** — Romans, 1–2 Corinthians, Galatians, Ephesians, Philippians, Colossians, 1–2 Thessalonians, the Pastoral Letters, Philemon.\n4. **Hebrews and the General Letters** — James, 1–2 Peter, 1–3 John, Jude.\n5. **Revelation** — apocalyptic literature and Christian hope.\n\n## Key passages\n\nLuke 4:16-21; John 1:1-18; Acts 2:1-41; Romans 3:21-26; 1 Corinthians 15:1-11; Philippians 2:5-11; Hebrews 1:1-4; Revelation 1:1-8.\n\n## Reading list (published works)\n\n- Andreas J. Köstenberger, L. Scott Kellum and Charles L. Quarles, *The Cradle, the Cross, and the Crown: An Introduction to the New Testament*, 2nd ed. (B&H Academic, 2016).\n- Bart D. Ehrman, *The New Testament: A Historical Introduction to the Early Christian Writings* (Oxford University Press; multiple editions) — a historical-critical perspective to read alongside confessional introductions.\n- Craig L. Blomberg, *Jesus and the Gospels*, 2nd ed. (B&H Academic, 2009).",
+  "objectives": [
+   "Outline the contents, authors, settings and purposes of the 27 New Testament books",
+   "Describe the Jewish and Greco-Roman world of the first century",
+   "Explain how the early church moved from Jerusalem to the Roman world"
+  ],
+  "lessons": [],
+  "quizzes": [],
+  "flashcards": [],
+  "assignments": []
+ },
+ {
+  "slug": "biblical-studies/historical-books",
+  "sample": false,
+  "source": "Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.",
+  "license": "Original content bundled with The Sanctuary",
+  "overview": "**Syllabus edition.** Complete course plan; written lessons are still being added. Use the plan with the AI tutor and the bundled Scripture text.\n\n## What the course covers\n\nJoshua (conquest and covenant renewal); Judges (the cycle of sin, oppression, cry and rescue); Ruth (loyalty and redemption); 1–2 Samuel (Samuel, Saul, David); 1–2 Kings (Solomon, the divided kingdom, exile); 1–2 Chronicles (a post-exilic retelling centred on temple and Davidic hope); Ezra–Nehemiah (return and rebuilding); Esther (providence and survival in the diaspora).\n\n## Key passages\n\nJoshua 24:14-28; Judges 2:6-23; Ruth 4:13-22; 1 Samuel 8; 2 Samuel 7; 1 Kings 18; 2 Kings 25; Nehemiah 8.\n\n## Questions the course will treat honestly\n\nThe conquest narratives and the ethics of herem (devoted-to-destruction) warfare; the relationship of Joshua to archaeological evidence; \"minimalist\" versus \"maximalist\" views of Israel's early history.\n\n## Reading list (published works)\n\n- Iain Provan, V. Philips Long and Tremper Longman III, *A Biblical History of Israel*, 2nd ed. (Westminster John Knox, 2015).\n- Paul Copan and Matthew Flannagan, *Did God Really Command Genocide?* (Baker Books, 2014) — one evangelical response to the conquest question; read alongside critical perspectives.\n- Walter Brueggemann, *First and Second Samuel*, Interpretation commentary (John Knox Press, 1990).",
+  "objectives": [
+   "Outline Israel's history from the conquest to the return from exile in the biblical narrative",
+   "Explain the \"Deuteronomistic\" reading of Joshua–Kings and the Chronicler's distinct emphasis",
+   "Discuss how the Bible's historical writing relates to archaeological and extra-biblical evidence"
+  ],
+  "lessons": [],
+  "quizzes": [],
+  "flashcards": [],
+  "assignments": []
+ },
+ {
+  "slug": "biblical-studies/wisdom-literature",
+  "sample": false,
+  "source": "Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.",
+  "license": "Original content bundled with The Sanctuary",
+  "overview": "**Syllabus edition.** Complete course plan; written lessons are still being added.\n\n## What the course covers\n\n- **Proverbs** — the fear of the LORD as the beginning of knowledge; sayings as general truths, not guarantees.\n- **Job** — undeserved suffering, the limits of friends' explanations and God's answer from the whirlwind.\n- **Ecclesiastes** — the search for meaning \"under the sun\" and the call to enjoy God's gifts.\n- **Psalms** — the prayer book of Israel and the church.\n- **Song of Solomon** — poetry of love; Jewish and Christian interpretive traditions (literal, allegorical, both).\n\n## Key passages\n\nProverbs 1:1-7; Proverbs 8:22-31; Job 1-2; Job 38:1-11; Ecclesiastes 1:1-11; Ecclesiastes 12:13-14; Psalm 1; Psalm 22; Psalm 51; Psalm 88.\n\n## Reading list (published works)\n\n- Tremper Longman III, *How to Read the Psalms* (IVP, 1988) and *How to Read Proverbs* (IVP, 2002).\n- Gerald H. Wilson, *Psalms Volume 1*, NIV Application Commentary (Zondervan, 2002).\n- Ellen F. Davis, *Proverbs, Ecclesiastes, and the Song of Songs* (Westminster John Knox, 2000).",
+  "objectives": [
+   "Describe the forms and aims of Hebrew wisdom (proverb, lament, reflection, love poetry)",
+   "Read Job, Proverbs and Ecclesiastes as a dialogue rather than as three versions of one message",
+   "Interpret the Psalms by type (lament, praise, thanksgiving, royal, wisdom)"
+  ],
+  "lessons": [],
+  "quizzes": [],
+  "flashcards": [],
+  "assignments": []
+ },
+ {
+  "slug": "biblical-studies/prophets",
+  "sample": false,
+  "source": "Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.",
+  "license": "Original content bundled with The Sanctuary",
+  "overview": "**Syllabus edition.** Complete course plan; written lessons are still being added.\n\n## What the course covers\n\n- The prophetic office and the \"covenant lawsuit\" form.\n- **Eighth-century prophets**: Amos, Hosea, Isaiah (1–39), Micah.\n- **Late pre-exilic and exilic**: Jeremiah, Ezekiel, Habakkuk, Zephaniah, Nahum, Obadiah, Lamentations.\n- **Post-exilic**: Haggai, Zechariah, Malachi, Isaiah (40–66), Joel, Jonah.\n- Daniel and apocalyptic.\n- How New Testament writers use the prophets (fulfilment, typology).\n\n## Key passages\n\nAmos 5:21-24; Hosea 11:1-9; Isaiah 6; Isaiah 53; Jeremiah 31:31-34; Ezekiel 36:24-28; Micah 6:6-8; Jonah 4.\n\n## Reading list (published works)\n\n- Gordon D. Fee and Douglas Stuart, *How to Read the Bible for All Its Worth*, chapter on the prophets (Zondervan, 4th ed., 2014).\n- Abraham J. Heschel, *The Prophets* (Harper & Row, 1962; Jewish scholarship).\n- Walter Brueggemann, *The Prophetic Imagination*, 2nd ed. (Fortress, 2001).",
+  "objectives": [
+   "Define prophecy in Israel as covenant enforcement and hope, not mere prediction",
+   "Place the writing prophets in their historical settings (Assyrian, Babylonian, Persian periods)",
+   "Trace the promise of a new covenant and a coming king through the prophets"
+  ],
+  "lessons": [],
+  "quizzes": [],
+  "flashcards": [],
+  "assignments": []
+ },
+ {
+  "slug": "biblical-studies/acts",
+  "sample": false,
+  "source": "Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.",
+  "license": "Original content bundled with The Sanctuary",
+  "overview": "**Syllabus edition.** Complete course plan; written lessons are still being added.\n\n## What the course covers\n\nActs 1–7 (Jerusalem); 8–12 (Judea, Samaria and beyond); 13–28 (the Gentile mission and Paul's journeys); speeches in Acts; the Jerusalem Council (Acts 15); Luke-Acts as a two-volume work; chronology relating Acts to Galatians.\n\n## Key passages\n\nActs 1:8; Acts 2:1-41; Acts 10:1-48; Acts 15:1-35; Acts 17:16-34; Acts 28:30-31.\n\n## Reading list (published works)\n\n- I. Howard Marshall, *Acts*, Tyndale New Testament Commentaries (IVP, 1980).\n- Craig S. Keener, *Acts: An Exegetical Commentary*, 4 vols. (Baker Academic, 2012–2015).\n- Joel B. Green and others, eds., *Dictionary of Jesus and the Gospels* / *Dictionary of the Later New Testament* (IVP) for background articles.",
+  "objectives": [
+   "Outline the structure of Acts around the programme in Acts 1:8",
+   "Explain the role of the Spirit, the inclusion of Gentiles and the Jerusalem Council",
+   "Compare Luke's account with Paul's own letters"
+  ],
+  "lessons": [],
+  "quizzes": [],
+  "flashcards": [],
+  "assignments": []
+ },
+ {
+  "slug": "biblical-studies/pauline-epistles",
+  "sample": false,
+  "source": "Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.",
+  "license": "Original content bundled with The Sanctuary",
+  "overview": "**Syllabus edition.** Complete course plan; written lessons are still being added.\n\n## What the course covers\n\nThe structure of an ancient letter; Paul's biography and chronology; Galatians and Romans (justification and the gospel); 1–2 Corinthians (a church in trouble); Philippians and Philemon (prison letters); Ephesians and Colossians (cosmic Christ and the church); 1–2 Thessalonians (eschatology); the Pastoral Letters (1–2 Timothy, Titus) and questions of authorship.\n\n## Key passages\n\nRomans 1:16-17; Romans 3:21-26; Romans 8; Galatians 2:15-21; 1 Corinthians 13; Philippians 2:5-11; Colossians 1:15-20; Philemon.\n\n## Reading list (published works)\n\n- Douglas J. Moo, *The Epistle to the Romans*, NICNT, 2nd ed. (Eerdmans, 2018).\n- N. T. Wright, *Paul: A Biography* (HarperOne, 2018).\n- E. P. Sanders, *Paul and Palestinian Judaism* (Fortress, 1977).",
+  "objectives": [
+   "Read a Pauline letter as occasional correspondence with a particular audience and purpose",
+   "Summarise Paul's teaching on justification, union with Christ, the Spirit and the church",
+   "Describe the main positions in the debate over \"the New Perspective on Paul\""
+  ],
+  "lessons": [],
+  "quizzes": [],
+  "flashcards": [],
+  "assignments": []
+ },
+ {
+  "slug": "biblical-studies/general-epistles",
+  "sample": false,
+  "source": "Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.",
+  "license": "Original content bundled with The Sanctuary",
+  "overview": "**Syllabus edition.** Complete course plan; written lessons are still being added.\n\n## What the course covers\n\nHebrews (priesthood, sacrifice and perseverance); James (practical wisdom and faith that acts); 1 Peter (suffering and hope for exiles); 2 Peter and Jude (false teaching); 1–3 John (love, truth and assurance).\n\n## Key passages\n\nHebrews 1:1-4; Hebrews 4:14-16; Hebrews 11:1-6; James 2:14-26; 1 Peter 2:9-10; 1 John 4:7-21; Jude 3.\n\n## Reading list (published works)\n\n- Peter T. O'Brien, *The Letter to the Hebrews*, Pillar NT Commentary (Eerdmans, 2010).\n- Scot McKnight, *The Letter of James*, NICNT (Eerdmans, 2011).\n- Karen H. Jobes, *1 Peter*, Baker Exegetical Commentary (Baker Academic, 2005).",
+  "objectives": [
+   "Summarise the message of Hebrews, James, 1–2 Peter, 1–3 John and Jude",
+   "Explain Hebrews' argument for the superiority of Christ and the new covenant",
+   "Discuss the relationship of faith and works in James and Paul"
+  ],
+  "lessons": [],
+  "quizzes": [],
+  "flashcards": [],
+  "assignments": []
+ },
+ {
+  "slug": "biblical-studies/revelation",
+  "sample": false,
+  "source": "Original educational synthesis written for The Sanctuary (AI-assisted); syllabus edition. Titles of works listed are real publications; none is quoted.",
+  "license": "Original content bundled with The Sanctuary",
+  "overview": "**Syllabus edition.** Complete course plan; written lessons are still being added.\n\n## What the course covers\n\nApocalyptic genre (visions, symbols, numbers, Old Testament allusion); letters to the seven churches (Revelation 2–3); the heavenly throne room (4–5); seals, trumpets and bowls; the millennium (20) and the main millennial views (premillennial, amillennial, postmillennial); the new Jerusalem (21–22).\n\n## Key passages\n\nRevelation 1:1-8; Revelation 4-5; Revelation 12; Revelation 20:1-10; Revelation 21:1-8; Revelation 22:1-5.\n\n## Reading list (published works)\n\n- G. K. Beale, *The Book of Revelation*, NIGTC (Eerdmans, 1999).\n- Richard Bauckham, *The Theology of the Book of Revelation* (Cambridge University Press, 1993).\n- Craig R. Koester, *Revelation and the End of All Things*, 2nd ed. (Eerdmans, 2018).",
+  "objectives": [
+   "Identify the apocalyptic genre and its conventions",
+   "Compare preterist, historicist, idealist and futurist approaches without prejudging",
+   "Read Revelation's pastoral message to the seven churches and its vision of new creation"
+  ],
+  "lessons": [],
+  "quizzes": [],
+  "flashcards": [],
+  "assignments": []
+ }
+]

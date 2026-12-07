@@ -6,9 +6,10 @@ import { Button, EmptyState, ErrorNote, GlassPanel, inputCls } from "@/component
 import { call } from "@/lib/rpc";
 import { useAsync } from "@/lib/useAsync";
 import { useDefaultTranslation } from "@/stores/app";
+import { LIBRARY_CATEGORIES } from "./library";
 import type { Verse } from "@shared/bible";
 
-export const CATEGORIES = ["Gratitude", "Forgiveness", "Wisdom", "Intercession", "Morning prayer", "Evening prayer", "Prayer during hardship", "Prayer for discipline", "Prayer for compassion", "Scripture-based prayer"];
+export const CATEGORIES = [...LIBRARY_CATEGORIES, "Intercession"];
 interface Prayer { id: number; category: string; title: string; body: string; scriptureRef: string | null; aiGenerated: boolean; updatedAt: string }
 
 export function Composer() {
@@ -45,7 +46,7 @@ export function Composer() {
       <div className="space-y-3">
         <select value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filter by category" className={`${inputCls} !w-60`}><option value="">All categories</option>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
         <ErrorNote error={list.error} />
-        {list.data?.length === 0 && <EmptyState icon={Sparkles} title="No saved prayers">Your prayers stay on this computer (encrypted if you enabled the vault).</EmptyState>}
+        {list.data?.length === 0 && <EmptyState icon={Sparkles} title="You haven’t saved any prayers yet">Write your own with the form, draft one with the local AI, or open the Prayer library tab and save one to start with. Your prayers stay on this computer (encrypted if you enabled the vault).</EmptyState>}
         {list.data?.filter((p) => !filter || p.category === filter).map((p) => (
           <GlassPanel key={p.id} className="p-4"><div className="flex items-start justify-between"><div><p className="meta">{p.category}{p.aiGenerated ? " · AI-generated draft" : ""}</p><h3 className="font-serif text-lg">{p.title}</h3></div>
             <div className="flex gap-2 text-xs"><button className="text-ivory/50 hover:text-gold" onClick={() => setF({ id: p.id, category: p.category, title: p.title, body: p.body, scriptureRef: p.scriptureRef ?? "", aiGenerated: p.aiGenerated })}>edit</button><button className="text-ivory/50 hover:text-gold" onClick={async () => { await call("prayer.delete", { id: p.id }); list.reload(); }}>delete</button></div></div>
