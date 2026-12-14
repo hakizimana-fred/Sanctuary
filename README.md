@@ -21,7 +21,7 @@ A quiet, private desktop app for Bible study and spiritual formation. Everything
 Build the packages with `npm run dist`, then on Debian/Ubuntu:
 
 ```bash
-sudo dpkg -i release/sanctuary_0.1.0_amd64.deb
+sudo dpkg -i release/sanctuary_0.2.0_amd64.deb
 ```
 
 On Linux the installed app launches automatically when you log in. Turn that off any time from **Sanctuary → Launch at login**.
@@ -48,7 +48,7 @@ Everything below is bundled in `resources/` and installed into the local SQLite 
 | Prayer Studio | 30 attributed prayers in ten categories, Lectio Divina, Silent prayer |
 | Inner Sanctum | Urge-session workflow, 10 recovery lessons, starter plans, trigger journal, help directory |
 | Heaven Room | Five environments; ambient sound **on by default** on first entry, with persisted mute/volume/soundscape |
-| Observatory | 15 topics with perspectives, debates and references |
+| Observatory | 14 modules: three deep ones (Witchcraft, Wisdom, Wealth; 18 sections with articles, Scripture, sources, AI tutors), 11 overview modules, search and a local knowledge graph |
 | AI Engine | Detects the locally installed model (Ollama, or an existing llama.cpp + Qwen GGUF); no remote APIs |
 
 Optional: encryption at rest (Settings), an embedding model for semantic library search, your own Bibles/courses/books via the import buttons.
