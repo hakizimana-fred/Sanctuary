@@ -31,10 +31,7 @@ export function SectionView({ m, s, onOpen }: { m: ObsModule; s: Section; onOpen
   const toggle = (id: string) => setOpenArt((o) => { const n = new Set(o); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   return (
     <div className="min-w-0">
-      <p className="meta">{m.title} · section</p>
-      <h2 className="font-serif text-3xl">{s.title}</h2>
-      <p className="mt-1 text-sm text-ivory/60">{s.kicker}</p>
-      <div className="mt-4"><Tabs tabs={[{ id: "study", label: "Study" }, { id: "scripture", label: `Scripture (${s.scripture.length})` }, { id: "context", label: "Context & traditions" }, { id: "sources", label: `Sources (${s.references.length})` }, { id: "research", label: "Research & related" }, { id: "ai", label: "AI tutor" }]} value={tab} onChange={setTab} /></div>
+      <div><Tabs tabs={[{ id: "study", label: "Study" }, { id: "scripture", label: `Scripture (${s.scripture.length})` }, { id: "context", label: "Context & traditions" }, { id: "sources", label: `Sources (${s.references.length})` }, { id: "research", label: "Research & related" }, { id: "ai", label: "AI tutor" }]} value={tab} onChange={setTab} /></div>
 
       {tab === "study" && (
         <div className="max-w-3xl space-y-5">

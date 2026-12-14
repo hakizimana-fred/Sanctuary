@@ -12,8 +12,7 @@ export function TopicView({ t }: { t: Topic }) {
   const [tab, setTab] = useState<Tab>("foundation");
   return (
     <div className="min-w-0">
-      <h3 className="font-serif text-2xl">{t.title}</h3><p className="mt-1 text-sm text-ivory/65">{t.summary}</p>
-      <div className="mt-4"><Tabs tabs={[{ id: "foundation", label: "Scriptural foundation" }, { id: "history", label: "Historical" }, { id: "traditions", label: "Traditions" }, { id: "scholarship", label: "Academic" }, { id: "debates", label: "Debates" }, { id: "reflect", label: "Reflection" }, { id: "ai", label: "Ask the Scholar" }]} value={tab} onChange={setTab} /></div>
+      <div><Tabs tabs={[{ id: "foundation", label: "Scriptural foundation" }, { id: "history", label: "Historical" }, { id: "traditions", label: "Traditions" }, { id: "scholarship", label: "Academic" }, { id: "debates", label: "Debates" }, { id: "reflect", label: "Reflection" }, { id: "ai", label: "Ask the Scholar" }]} value={tab} onChange={setTab} /></div>
       {tab === "foundation" && <div className="grid max-w-3xl gap-3">{t.refs.map((r) => <Passage key={r} refStr={r} compact />)}</div>}
       {tab === "history" && <p className="max-w-2xl text-sm leading-relaxed text-ivory/80">{t.historical}</p>}
       {tab === "traditions" && <div className="grid max-w-4xl gap-3 md:grid-cols-2">{t.perspectives.map((p) => <GlassPanel key={p.tradition} className="p-4"><p className="meta mb-1">{p.tradition}</p><p className="text-sm text-ivory/80">{p.view}</p></GlassPanel>)}</div>}
