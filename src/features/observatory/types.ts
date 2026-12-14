@@ -34,6 +34,8 @@ export interface DeepModule {
   /** Plain-language statement of how this module handles its subject; shown prominently. */
   stance: { title: string; points: string[] };
   sections: Section[];
+  /** Live disputes within the subject, shown under the Debates tab like the original topics. */
+  debates: { question: string; positions: string[] }[];
   /** Instructions given to the local model, in addition to the app-wide safeguards. */
   tutorRules: string;
   tutorQuestions: string[];

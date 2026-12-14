@@ -29,6 +29,14 @@ This chamber examines biblical teaching, then the Christian traditions' reading 
     "How should Christians understand poverty?",
     "What does the Bible say about entrepreneurship?",
   ],
+  debates: [
+    { question: "Does the Bible promise material wealth to the faithful?", positions: ["Yes, in covenant blessing and the Abrahamic promise (prosperity and Word of Faith teaching).", "No: Deuteronomy 28 is covenant language for Israel, the blessing of Abraham is the Spirit (Galatians 3:14), and Job, Psalm 73 and Luke 6:20 resist any formula.", "Blessing is real but not guaranteed or measurable by wealth; God provides what is needed (Matthew 6:33)."] },
+    { question: "Is Jesus' call to the rich ruler for everyone?", positions: ["Universal: disciples should hold possessions loosely to the point of selling (Anabaptist, some liberationist readings).", "Particular: it exposed one man's idol, as Zacchaeus's different response shows (many Reformed and evangelical readings).", "Counsel: a calling for some, with detachment required of all (Catholic evangelical counsels)."] },
+    { question: "Does the tithe bind Christians?", positions: ["Yes: a principle that predates Moses (Abraham) and is affirmed by Jesus (Matthew 23:23).", "No: the New Testament teaches voluntary, cheerful, proportionate giving (2 Corinthians 8–9).", "As a starting point or discipline, not a legal requirement."] },
+    { question: "Is lending at interest ethical?", positions: ["Forbidden for Israelites toward the poor, and for centuries banned by the church as usury.", "Allowed with limits after the Reformation (Calvin); modern finance requires fair terms and protection of the vulnerable.", "Debate continues about payday lending, sovereign debt and predatory practices."] },
+    { question: "Who is primarily responsible for the poor: church, state, or market?", positions: ["The church and voluntary charity, with the family first (many Reformed and Anabaptist voices).", "The state has a duty of justice, supported by subsidiarity (Catholic social teaching).", "All three, with attention to structures that create poverty (liberation, evangelical development writers)."] },
+    { question: "Was the early church's sharing a model or a description?", positions: ["A model of voluntary communal sharing (Acts 2, 4) for the church today (Anabaptist).", "A description of a particular moment and place, not a binding economic system (Acts 5:4 treats property as private).", "An ethos of generosity expressed in many forms over time."] },
+  ],
   sections: [
     {
       id: "biblical", title: "Biblical Wealth", kicker: "From Abraham to the rich fool",

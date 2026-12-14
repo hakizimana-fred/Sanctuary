@@ -26,6 +26,13 @@ The Chamber follows that arc from the fear of the Lord, through divine wisdom an
     "What does Scripture teach about foolishness?",
     "How do Christian traditions understand divine wisdom?",
   ],
+  debates: [
+    { question: "Are the proverbs promises or generalisations?", positions: ["Generalisations about how life usually goes, as the genre and Job and Ecclesiastes indicate.", "Promises that hold for the righteous in God's moral order (some popular readings).", "Both: reliable patterns within a world also marked by suffering and mystery."] },
+    { question: "Is Proverbs 8:22 about a created Wisdom?", positions: ["Arian reading: Wisdom, and so Christ, is the first created being.", "Athanasius and Nicene tradition: it speaks of the Son's incarnate role, and the Word is eternal.", "Many modern scholars: poetic personification of Wisdom, later read christologically."] },
+    { question: "Is philosophy an ally or a threat to biblical wisdom?", positions: ["Threat (Tertullian: what has Athens to do with Jerusalem?).", "Preparation (Justin, Clement of Alexandria): philosophers glimpsed the Logos.", "Servant (Augustine, Aquinas): plunder the Egyptians and bring reason under revelation.", "Neo-orthodox (Barth): God's self-revelation judges all natural theology."] },
+    { question: "Does God have an individual will for each decision?", positions: ["Traditional view: God has a specific plan to be found for each choice.", "Wisdom view (Garry Friesen, Decision Making and the Will of God, 1980): follow moral commands, then choose wisely and freely.", "Ignatian view: attend to consolation and desolation over time, with a spiritual director."] },
+    { question: "Is wisdom primarily moral or intellectual?", positions: ["Moral: wisdom is character, rooted in the fear of the Lord (Proverbs).", "Intellectual: wisdom is ordered understanding of reality (Aristotle's sophia; much medieval thought).", "Integrated: prudence requires right desire as well as right reasoning (Aquinas)."] },
+  ],
   sections: [
     {
       id: "biblical", title: "Biblical Wisdom", kicker: "Proverbs, Job, Ecclesiastes and the voice of Jesus",

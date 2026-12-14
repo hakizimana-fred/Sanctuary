@@ -2,14 +2,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/ui";
 import { KnowledgeGraph } from "@/features/observatory/KnowledgeGraph";
-import { ModulePane } from "@/features/observatory/ModuleView";
+import { ModuleLayout } from "@/features/observatory/ModuleLayout";
+import { deepProps, topicProps } from "@/features/observatory/panels";
 import { MODULES, moduleById, searchObservatory, topicsOf } from "@/features/observatory/modules";
 
 /** Location lives in the URL hash (#module/sub, #graph) so deep links and back/forward work in the static export. */
-type Loc = { graph: true } | { graph?: false; id: string; sub?: string };
+type Loc = { graph: true; focus?: string } | { graph?: false; id: string; sub?: string };
 const parse = (h: string): Loc => {
   const [a, b] = h.replace(/^#/, "").split("/");
-  if (a === "graph") return { graph: true };
+  if (a === "graph") return { graph: true, focus: b && moduleById(b) ? `m:${b}` : undefined };
   return a && moduleById(a) ? { id: a, sub: b || undefined } : { id: MODULES[0].id };
 };
 
@@ -46,8 +47,18 @@ export default function Observatory() {
             </ul>
           )}
         </nav>
-        {loc.graph ? <div className="min-w-0"><h2 className="font-serif text-3xl">Knowledge graph</h2><p className="mb-4 mt-1 text-sm text-ivory/65">Concepts, doctrines, passages, sources and modules, and how they connect.</p><KnowledgeGraph initial="m:wisdom" onOpen={(g) => go(g.module, g.section)} /></div> : m && <ModulePane key={m.id} m={m} sub={loc.sub} onOpen={go} />}
+        {loc.graph ? <div className="min-w-0"><h2 className="font-serif text-3xl">Knowledge graph</h2><p className="mb-4 mt-1 text-sm text-ivory/65">Concepts, doctrines, passages, sources and modules, and how they connect.</p><KnowledgeGraph key={loc.focus} initial={loc.focus ?? "m:wisdom"} onOpen={(g) => go(g.module)} /></div> : m && <Subject m={m} sub={loc.sub} go={go} />}
       </div>
     </>
+  );
+}
+
+function Subject({ m, sub, go }: { m: NonNullable<ReturnType<typeof moduleById>>; sub?: string; go: (module: string, sub?: string) => void }) {
+  const topics = topicsOf(m);
+  const t = !m.deep ? topics.find((x) => x.id === sub) ?? topics[0] : undefined;
+  const props = t ? topicProps(t) : deepProps(m);
+  return (
+    <ModuleLayout key={props.id} {...props} footer={
+      <p className="mt-8 max-w-3xl text-xs text-ivory/50"><span className="meta mr-2">Related</span>{m.related.map((id, i) => <span key={id}>{i > 0 && " · "}<button onClick={() => go(id)} className="hover:text-gold">{moduleById(id)!.title}</button></span>)}<span> · </span><button onClick={() => { window.location.hash = `graph/${m.id}`; }} className="hover:text-gold">View in knowledge graph</button></p>} />
   );
 }

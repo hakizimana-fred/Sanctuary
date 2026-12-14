@@ -21,7 +21,7 @@ A quiet, private desktop app for Bible study and spiritual formation. Everything
 Build the packages with `npm run dist`, then on Debian/Ubuntu:
 
 ```bash
-sudo dpkg -i release/sanctuary_0.2.1_amd64.deb
+sudo dpkg -i release/sanctuary_0.2.2_amd64.deb
 ```
 
 On Linux the installed app launches automatically when you log in. Turn that off any time from **Sanctuary → Launch at login**.
