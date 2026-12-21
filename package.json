@@ -1,6 +1,6 @@
 {
   "name": "sanctuary",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "THE SANCTUARY — offline theology and spiritual formation desktop terminal",
   "main": "dist-electron/main/main.js",
   "author": {
