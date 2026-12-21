@@ -16,7 +16,7 @@ const db = () => openDatabase();
 class Cancelled extends Error { constructor() { super("Cancelled"); } }
 interface JobCtl { cancel: boolean; id?: number; live?: string; lastEmit?: number }
 const jobs = new Map<number, JobCtl>();
-export interface JobState { sermonId: number; kind: string; title: string; stage: string; message: string; pct: number; startedAt: number; sections: { label: string; done: boolean }[]; words: number; targetWords: number }
+export interface JobState { sermonId: number; kind: string; title: string; stage: string; message: string; pct: number; startedAt: number; sections: { label: string; done: boolean }[]; words: number; targetWords: number; writeStartedAt?: number }
 export const jobStates = new Map<number, JobState>();
 /** Called for every section as soon as it is written, so speech can be rendered while later sections are still being written. */
 let sectionHook: ((sermonId: number, sectionId: number) => void) | null = null;
@@ -321,7 +321,7 @@ export async function generateSermon(cfg: SermonConfig): Promise<number> {
 
       const c: Ctx = { cfg, title, message, style, outline, res, used: [], refs: new Set() };
       const labelOf = (s: Planned) => s.kind === "hymn" ? `Hymn: ${s.heading ?? "interlude"}` : `${SECTION_LABELS[s.kind]}${s.kind === "teaching" || s.kind === "example" ? ` ${planned.filter((x) => x.kind === s.kind && x.idx <= s.idx).length}` : ""}`;
-      progress(sermonId, "writing", "Writing the sermon…", 14, { sections: planned.map((s) => ({ label: labelOf(s), done: false })), targetWords: totalWords - planned.filter((s) => s.kind === "hymn").reduce((a, s) => a + s.words, 0) });
+      progress(sermonId, "writing", "Writing the sermon…", 14, { writeStartedAt: Date.now(), sections: planned.map((s) => ({ label: labelOf(s), done: false })), targetWords: totalWords - planned.filter((s) => s.kind === "hymn").reduce((a, s) => a + s.words, 0) });
       const markDone = (i: number) => { const st = jobStates.get(sermonId); if (st && st.sections[i]) st.sections[i].done = true; };
       const partTotals = new Map<SectionKind, number>(), partSeen = new Map<SectionKind, number>();
       for (const s of planned) partTotals.set(s.kind, (partTotals.get(s.kind) ?? 0) + 1);
