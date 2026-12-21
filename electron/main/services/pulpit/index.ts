@@ -154,7 +154,7 @@ async function recall(question: string) {
 export function registerPulpitRpc(): void {
   seedHymns();
   // A crash or quit mid-generation leaves 'writing' rows that no job owns.
-  db().prepare("UPDATE sermon SET status = 'failed', progress = 'Interrupted' WHERE status = 'writing'").run();
+  db().prepare("UPDATE sermon SET status = 'paused', progress = 'Interrupted. Resume to continue where it stopped.' WHERE status = 'writing'").run();
   registerHymnRpc();
   registerSermonRpc();
   setSectionHook((sermonId, sectionId) => enqueue(sermonId, sectionId, false, false));

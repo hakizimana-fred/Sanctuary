@@ -14,7 +14,7 @@ import { hymnById, suggestHymns } from "./hymns";
 
 const db = () => openDatabase();
 class Cancelled extends Error { constructor() { super("Cancelled"); } }
-interface JobCtl { cancel: boolean; id?: number; live?: string; lastEmit?: number }
+interface JobCtl { cancel: boolean; ac?: AbortController; id?: number; live?: string; lastEmit?: number }
 const jobs = new Map<number, JobCtl>();
 export interface JobState { sermonId: number; kind: string; title: string; stage: string; message: string; pct: number; startedAt: number; sections: { label: string; done: boolean }[]; words: number; targetWords: number; writeStartedAt?: number }
 export const jobStates = new Map<number, JobState>();
@@ -60,7 +60,9 @@ async function ask(job: JobCtl, prompt: string, context?: string, json = false, 
     job.live = (job.live ?? "") + t;
     if (Date.now() - (job.lastEmit ?? 0) > 400) { job.lastEmit = Date.now(); emit("pulpit:live", { sermonId: job.id, text: job.live!.slice(-700) }); }
   };
-  const out = await complete("pastor", prompt, context, json, maxTokens ?? (json ? 700 : 1400), onToken);
+  let out: string;
+  try { out = await complete("pastor", prompt, context, json, maxTokens ?? (json ? 700 : 1400), onToken, job.ac?.signal); }
+  catch (e) { if (job.cancel) throw new Cancelled(); throw e; }
   if (job.cancel) throw new Cancelled();
   return json ? out : clean(out);
 }
@@ -282,15 +284,27 @@ export async function generateSermon(cfg: SermonConfig): Promise<number> {
   const plan = (cfg.plan?.length ? cfg.plan : isService ? servicePlan(cfg.minutes) : sermonPlan(cfg.minutes, cfg.hymns, cfg.closingPrayer));
   const sermonId = Number(db().prepare("INSERT INTO sermon (kind, title, subject, central_message, delivery, voice_id, speed, target_minutes, status, config) VALUES (?,?,?,?,?,?,?,?, 'writing', ?)")
     .run(isService ? "service" : "sermon", cfg.title?.trim() || topic?.title || "Untitled message", cfg.subject, cfg.message ?? topic?.message ?? "", cfg.delivery, cfg.voice, cfg.speed, cfg.minutes, JSON.stringify({ ...cfg, topicId: topic?.id ?? cfg.topicId })).lastInsertRowid);
-  const job: JobCtl = { cancel: false, id: sermonId };
+  startJob(sermonId, cfg, false);
+  return sermonId;
+}
+
+/** Runs (or resumes) the writing pipeline for a sermon row. Resuming reuses the saved outline and hymn picks and skips every section already written. */
+function startJob(sermonId: number, cfg: SermonConfig, resume: boolean): void {
+  const isService = cfg.kind === "service";
+  let topic = cfg.topicId ? TOPICS.find((t) => t.id === cfg.topicId) : TOPICS.find((t) => t.title === cfg.title);
+  const style = DELIVERY_STYLES.find((d) => d.id === cfg.delivery)?.prompt ?? cfg.delivery ?? DELIVERY_STYLES[0].prompt;
+  const plan = (cfg.plan?.length ? cfg.plan : isService ? servicePlan(cfg.minutes) : sermonPlan(cfg.minutes, cfg.hymns, cfg.closingPrayer));
+  const job: JobCtl = { cancel: false, ac: new AbortController(), id: sermonId };
   jobs.set(sermonId, job);
-  jobStates.set(sermonId, { sermonId, kind: isService ? "service" : "sermon", title: cfg.title?.trim() || topic?.title || "Today’s Message", stage: "research", message: "Starting…", pct: 1, startedAt: Date.now(), sections: [], words: 0, targetWords: 0 });
+  db().prepare("UPDATE sermon SET status = 'writing' WHERE id = ?").run(sermonId);
+  jobStates.set(sermonId, { sermonId, kind: isService ? "service" : "sermon", title: cfg.title?.trim() || topic?.title || "Today’s Message", stage: "research", message: resume ? "Resuming…" : "Starting…", pct: 1, startedAt: Date.now(), sections: [], words: 0, targetWords: 0 });
   void (async () => {
     try {
-      if (cfg.auto) {
+      const saved = resume ? (JSON.parse((db().prepare("SELECT research FROM sermon WHERE id = ?").get(sermonId) as { research: string }).research || "{}") as { outline?: Outline; title?: string; message?: string; chosen?: number[] }) : {};
+      if (cfg.auto && !resume) {
         progress(sermonId, "topic", "Choosing a subject from the topic library…", 2);
         const t = await todaysMessage(job);
-        cfg = { ...cfg, title: t.title, subject: t.subject, message: t.message, topicId: t.topicId };
+        cfg = { ...cfg, title: t.title, subject: t.subject, message: t.message, topicId: t.topicId, auto: false };
         topic = TOPICS.find((x) => x.id === t.topicId);
         db().prepare("UPDATE sermon SET title = ?, subject = ?, central_message = ?, config = ? WHERE id = ?").run(t.title, t.subject, t.message, JSON.stringify(cfg), sermonId);
         const js = jobStates.get(sermonId); if (js) js.title = t.title;
@@ -302,23 +316,25 @@ export async function generateSermon(cfg: SermonConfig): Promise<number> {
       db().prepare("UPDATE sermon SET research = ? WHERE id = ?").run(JSON.stringify({ passages: res.passages.map((p) => p.ref), library: res.library.map((l) => l.title), keywords: res.keywords }), sermonId);
 
       progress(sermonId, "outline", "Planning the outline (one short model call)…", 8);
-      const outline = await makeOutline(job, cfg, res, topic);
-      const title = cfg.title?.trim() || outline.title?.trim() || topic?.title || "Untitled message";
-      const message = cfg.message?.trim() || outline.central_message?.trim() || topic?.message || cfg.subject;
+      const outline = saved.outline ?? await makeOutline(job, cfg, res, topic);
+      const title = saved.title ?? (cfg.title?.trim() || outline.title?.trim() || topic?.title || "Untitled message");
+      const message = saved.message ?? (cfg.message?.trim() || outline.central_message?.trim() || topic?.message || cfg.subject);
       const planned = expand(plan, cfg.speed);
       const totalWords = planned.reduce((a, s) => a + s.words, 0);
       db().prepare("UPDATE sermon SET title = ?, central_message = ?, key_lessons = ?, reflection_questions = ? WHERE id = ?").run(title, message, JSON.stringify(outline.key_lessons ?? []), JSON.stringify(outline.reflection_questions ?? []), sermonId);
 
       // Hymn choices (recommendations the listener can replace or remove).
       const hymnSlots = planned.filter((s) => s.kind === "hymn");
-      const chosen: number[] = [];
-      if (hymnSlots.length) {
+      const chosen: number[] = saved.chosen ? [...saved.chosen] : [];
+      if (hymnSlots.length && !saved.chosen) {
         const need = hymnSlots.filter((s) => !s.hymnId).length;
         progress(sermonId, "hymns", "Choosing hymns to accompany the message…", 12);
         const recs = need ? await recommendHymns(job, cfg, topic, need, hymnSlots.map((s) => s.hymnId ?? 0)) : [];
         for (const s of hymnSlots) chosen.push(s.hymnId ?? recs.shift() ?? 0);
       }
 
+      // Persist everything a resume needs: the outline and hymn picks must not change between runs.
+      db().prepare("UPDATE sermon SET research = json_set(research, '$.outline', json(?), '$.title', ?, '$.message', ?, '$.chosen', json(?)) WHERE id = ?").run(JSON.stringify(outline), title, message, JSON.stringify(chosen), sermonId);
       const c: Ctx = { cfg, title, message, style, outline, res, used: [], refs: new Set() };
       const labelOf = (s: Planned) => s.kind === "hymn" ? `Hymn: ${s.heading ?? "interlude"}` : `${SECTION_LABELS[s.kind]}${s.kind === "teaching" || s.kind === "example" ? ` ${planned.filter((x) => x.kind === s.kind && x.idx <= s.idx).length}` : ""}`;
       progress(sermonId, "writing", "Writing the sermon…", 14, { writeStartedAt: Date.now(), sections: planned.map((s) => ({ label: labelOf(s), done: false })), targetWords: totalWords - planned.filter((s) => s.kind === "hymn").reduce((a, s) => a + s.words, 0) });
@@ -330,7 +346,19 @@ export async function generateSermon(cfg: SermonConfig): Promise<number> {
       const corpus = res.passages.map((p) => p.text).join(" ");
       const removedAll: string[] = [], verifiedAll = new Set<string>(), quoteWarn: string[] = [];
 
+      const have = new Map((db().prepare("SELECT id, idx, kind, heading, body, scripture_ref AS ref FROM sermon_section WHERE sermon_id = ?").all(sermonId) as { id: number; idx: number; kind: string; heading: string; body: string; ref: string | null }[]).map((r) => [r.idx, r]));
+      for (const r of db().prepare("SELECT ref FROM sermon_scripture WHERE sermon_id = ?").all(sermonId) as { ref: string }[]) verifiedAll.add(r.ref);
+      let baseWords = 0;
+
       for (const s of planned) {
+        const prior = have.get(s.idx);
+        if (prior && (s.kind === "hymn" || prior.body.trim())) { // written before a pause: keep it and move on
+          if (s.kind === "hymn") hymnN++;
+          else { partSeen.set(s.kind, (partSeen.get(s.kind) ?? 0) + 1); written += countWords(prior.body); baseWords = written; if (s.kind === "teaching") c.used.push(prior.heading); if (prior.ref) c.refs.add(prior.ref); prevBody = prior.body; }
+          markDone(s.idx);
+          sectionHook?.(sermonId, prior.id); // voice anything that was not rendered before the pause
+          continue;
+        }
         progress(sermonId, "writing", `Writing: ${labelOf(s)}…`, 15 + (written / Math.max(1, totalWords)) * 80, { words: written });
         if (s.kind === "hymn") {
           const hid = chosen[hymnN++];
@@ -368,16 +396,26 @@ export async function generateSermon(cfg: SermonConfig): Promise<number> {
       db().prepare("UPDATE sermon SET status='ready', duration_sec = ?, word_count = ?, progress = '', validation = ?, model = ? WHERE id = ?")
         .run(dur, written, JSON.stringify({ verified: [...verifiedAll], removed: removedAll, unverifiedQuotes: [...new Set(quoteWarn)].slice(0, 12), source: "Local Bible (default translation)" }), getAllSettings().aiModel, sermonId);
       const secs = (Date.now() - (jobStates.get(sermonId)?.startedAt ?? Date.now())) / 1000;
-      if (written > 100 && secs > 20) db().prepare("INSERT INTO audio_preference (key, value) VALUES ('genWps', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(JSON.stringify(+(written / secs).toFixed(2)));
+      if (written - baseWords > 100 && secs > 20) db().prepare("INSERT INTO audio_preference (key, value) VALUES ('genWps', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(JSON.stringify(+((written - baseWords) / secs).toFixed(2)));
       progress(sermonId, "done", "Sermon ready.", 100);
       emit("pulpit:done", { sermonId });
     } catch (e) {
-      const msg = e instanceof Cancelled ? "Cancelled" : e instanceof Error ? e.message : String(e);
-      db().prepare("UPDATE sermon SET status = 'failed', progress = ? WHERE id = ?").run(msg, sermonId);
-      emit("pulpit:progress", { sermonId, stage: "failed", message: msg, pct: 0, state: { ...(jobStates.get(sermonId) ?? { sermonId, kind: cfg.kind ?? "sermon", title: "", startedAt: Date.now(), sections: [], words: 0, targetWords: 0 }), stage: "failed", message: msg } });
+      const paused = e instanceof Cancelled;
+      const msg = paused ? "Paused. Everything written so far is kept." : e instanceof Error ? e.message : String(e);
+      const stage = paused ? "paused" : "failed";
+      db().prepare("UPDATE sermon SET status = ?, progress = ? WHERE id = ?").run(stage, msg, sermonId);
+      emit("pulpit:progress", { sermonId, stage, message: msg, pct: 0, state: { ...(jobStates.get(sermonId) ?? { sermonId, kind: cfg.kind ?? "sermon", title: "", startedAt: Date.now(), sections: [], words: 0, targetWords: 0 }), stage, message: msg } });
     } finally { jobs.delete(sermonId); setTimeout(() => jobStates.delete(sermonId), 60_000); }
   })();
-  return sermonId;
+}
+
+/** Continues a paused or failed sermon from the first section that has not been written. */
+export function resumeSermon(id: number): void {
+  if (jobs.has(id)) return;
+  const r = db().prepare("SELECT config, status FROM sermon WHERE id = ?").get(id) as { config: string; status: string } | undefined;
+  if (!r) throw new Error("Sermon not found");
+  if (r.status === "ready") return;
+  startJob(id, JSON.parse(r.config) as SermonConfig, true);
 }
 
 // ---------------------------------------------------------------- Today's Message
@@ -410,7 +448,17 @@ export function registerSermonRpc(): void {
     plan: z.array(z.object({ kind: z.string(), minutes: z.number().min(0.5).max(90), heading: z.string().optional(), hymnId: z.number().int().optional() })).max(30).optional(),
   }), (cfg) => generateSermon(cfg as SermonConfig));
   rpc("pulpit.jobs", z.undefined(), () => [...jobStates.values()].filter((j) => jobs.has(j.sermonId)));
-  rpc("pulpit.cancel", z.object({ id: z.number().int() }), ({ id }) => { const j = jobs.get(id); if (j) j.cancel = true; });
+  rpc("pulpit.cancel", z.object({ id: z.number().int() }), ({ id }) => { const j = jobs.get(id); if (j) { j.cancel = true; j.ac?.abort(); } });
+  rpc("pulpit.resume", z.object({ id: z.number().int() }), ({ id }) => resumeSermon(id));
+  /** "Keep what is written": closes a paused sermon as finished, with only the sections that exist. */
+  rpc("pulpit.finish", z.object({ id: z.number().int() }), ({ id }) => {
+    if (jobs.has(id)) throw new Error("Pause the writing first.");
+    reindex(id);
+    const w = (db().prepare("SELECT body FROM sermon_section WHERE sermon_id = ? AND kind != 'hymn'").all(id) as { body: string }[]).reduce((a, r) => a + countWords(r.body), 0);
+    const sp = (db().prepare("SELECT speed FROM sermon WHERE id = ?").get(id) as { speed: number }).speed;
+    db().prepare("UPDATE sermon SET status = 'ready', progress = '', word_count = ?, duration_sec = ? WHERE id = ?").run(w, estimateSeconds(w, sp), id);
+    for (const r of db().prepare("SELECT DISTINCT scripture_ref AS ref FROM sermon_section WHERE sermon_id = ? AND scripture_ref IS NOT NULL").all(id) as { ref: string }[]) db().prepare("INSERT OR IGNORE INTO sermon_scripture (sermon_id, ref, verified) VALUES (?,?,1)").run(id, r.ref);
+  });
   rpc("pulpit.servicePlan", z.object({ minutes: z.number().int().min(10).max(120) }), ({ minutes }) => servicePlan(minutes));
 
   rpc("pulpit.sermon.setHymn", z.object({ sectionId: z.number().int(), hymnId: z.number().int().nullable() }), ({ sectionId, hymnId }) => {

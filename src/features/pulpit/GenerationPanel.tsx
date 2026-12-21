@@ -55,8 +55,8 @@ export function GenerationPanel({ id, onEnter, canListen }: { id: number; onEnte
       {live && job.stage === "writing" && <blockquote className="max-h-28 overflow-hidden border-l-2 border-gold/30 pl-3 font-serif text-sm italic leading-relaxed text-ivory/60 [mask-image:linear-gradient(to_bottom,transparent,black_35%)]">{live}</blockquote>}
       <div className="flex flex-wrap items-center gap-2">
         {canListen && onEnter && <Button variant="primary" onClick={onEnter}>Start listening now</Button>}
-        <Button variant="ghost" onClick={() => void call("pulpit.cancel", { id })}>Cancel</Button>
-        <span className="text-xs text-ivory/45">{canListen ? "Each section is voiced as soon as it is written; you can listen while the rest is prepared." : "Each finished section is voiced automatically so you can start listening early."} You can leave this page: writing continues in the background.</span>
+        <Button onClick={() => void call("pulpit.cancel", { id })}>Pause (keeps what is written)</Button>
+        <span className="text-xs text-ivory/45">{canListen ? "Each section is voiced as soon as it is written; you can listen while the rest is prepared." : "Each finished section is voiced automatically so you can start listening early."} Tired of waiting? Pause now and resume later from the same section. You can also leave this page: writing continues in the background.</span>
       </div>
     </GlassPanel>
   );

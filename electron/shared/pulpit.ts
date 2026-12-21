@@ -88,7 +88,7 @@ export function sermonPlan(minutes: number, hymns: boolean, closingPrayer: boole
     { kind: "teaching", minutes: m("teaching") },
   ];
   if (hymns) plan.push({ kind: "hymn", minutes: hymnMin });
-  plan.push({ kind: "example", minutes: m("example") }, { kind: "application", minutes: m("application") }, { kind: "reflection", minutes: Math.max(1, minutes >= 20 ? m("application") * 0.6 : 1) });
+  plan.push({ kind: "example", minutes: m("example") }, { kind: "application", minutes: m("application") }, { kind: "reflection", minutes: Math.max(1, minutes >= 20 ? m("application") * 0.6 : 0.4) });
   plan.push({ kind: "closing_prayer", minutes: m("closing") });
   return plan;
 }

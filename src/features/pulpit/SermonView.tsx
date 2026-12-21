@@ -63,12 +63,20 @@ export function SermonView({ id, onEnter, onClose, onDeleted }: { id: number; on
             <Button variant="danger" onClick={() => { if (confirm("Delete this sermon and its cached audio?")) void call("pulpit.sermon.delete", { id }).then(() => (onDeleted ?? onClose)?.()); }}><Trash2 className="h-4 w-4" /></Button>
           </div>
         </div>
-        {s.status === "failed" && <p className="mt-3 text-sm text-red-300">Generation stopped: {s.progress || "unknown error"}. The sections written so far are kept below.</p>}
+        {(s.status === "paused" || s.status === "failed") && (
+          <div className="mt-3 rounded-md border border-bronze/40 bg-charcoal/60 p-3 text-sm text-parchment">
+            <p>{s.status === "paused" ? "Writing is paused." : `Writing stopped: ${s.progress || "unknown error"}.`} {s.sections.length} section{s.sections.length === 1 ? "" : "s"} saved ({s.wordCount.toLocaleString()} words). Nothing is lost.</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Button variant="primary" onClick={() => void act(() => call("pulpit.resume", { id }))}>Resume writing from where it stopped</Button>
+              <Button onClick={() => void act(() => call("pulpit.finish", { id }))} disabled={!s.sections.length}>Keep it as it is</Button>
+            </div>
+          </div>
+        )}
         <ErrorNote error={err} />
       </GlassPanel>
 
       {writing && <GenerationPanel id={id} canListen={ready > 0} onEnter={() => onEnter(s.id)} />}
-      {!writing && (
+      {!writing && !!s.sections.length && (
         <GlassPanel className="flex flex-wrap items-center gap-3 p-4">
           <Mic2 className="h-4 w-4 text-bronze" />
           <label className="text-sm text-ivory/70">Voice
@@ -111,7 +119,7 @@ export function SermonView({ id, onEnter, onClose, onDeleted }: { id: number; on
               )}
             </GlassPanel>
           ))}
-          {!writing && s.status !== "failed" && <Button variant="ghost" onClick={() => setPicker({ sectionId: null, afterIdx: Math.max(0, s.sections.length - 2) })}>+ Add a hymn interlude</Button>}
+          {!writing && s.status === "ready" && <Button variant="ghost" onClick={() => setPicker({ sectionId: null, afterIdx: Math.max(0, s.sections.length - 2) })}>+ Add a hymn interlude</Button>}
         </div>
 
         <aside className="space-y-3">

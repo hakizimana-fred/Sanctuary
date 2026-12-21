@@ -22,7 +22,7 @@ export default function VirtualPulpit() {
   const st = useEngine();
   const [writing, setWriting] = useState<Record<string, boolean>>({});
   useEffect(() => { void call<{ kind: string }[]>("pulpit.jobs").then((j) => setWriting(Object.fromEntries(j.map((x) => [x.kind, true])))).catch(() => {}); }, []);
-  useEvent("pulpit:progress", (d) => { if (d.state) setWriting((w) => ({ ...w, [d.state.kind]: d.stage !== "done" && d.stage !== "failed" })); });
+  useEvent("pulpit:progress", (d) => { if (d.state) setWriting((w) => ({ ...w, [d.state.kind]: !["done", "failed", "paused"].includes(d.stage) })); });
   const reload = useCallback(() => { call<Status>("pulpit.status").then(setStatus).catch(() => setStatus(null)); }, []);
   useEffect(() => { reload(); }, [reload]);
   useEffect(() => () => engine.pause(), []);

@@ -36,11 +36,11 @@ function fit(messages: { role: string; content: string }[], numCtx: number) {
   return [sys, ...keep];
 }
 
-export async function complete(profile: ProfileId, prompt: string, context?: string, json = false, maxTokens?: number, onToken?: (t: string) => void): Promise<string> {
+export async function complete(profile: ProfileId, prompt: string, context?: string, json = false, maxTokens?: number, onToken?: (t: string) => void, signal?: AbortSignal): Promise<string> {
   const p = await params(profile);
   let text = "";
   try {
-    await rt.chatStream({ ...p, json, maxTokens, messages: fit([{ role: "system", content: systemPrompt(profile, context) }, { role: "user", content: prompt }], p.numCtx) }, (t) => { text += t; onToken?.(t); }, AbortSignal.timeout(10 * 60_000));
+    await rt.chatStream({ ...p, json, maxTokens, messages: fit([{ role: "system", content: systemPrompt(profile, context) }, { role: "user", content: prompt }], p.numCtx) }, (t) => { text += t; onToken?.(t); }, signal ? AbortSignal.any([signal, AbortSignal.timeout(10 * 60_000)]) : AbortSignal.timeout(10 * 60_000));
   } catch (e) { throw new Error(friendly(e)); }
   return text;
 }
