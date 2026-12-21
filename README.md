@@ -49,9 +49,22 @@ Everything below is bundled in `resources/` and installed into the local SQLite 
 | Inner Sanctum | Urge-session workflow, 10 recovery lessons, starter plans, trigger journal, help directory |
 | Heaven Room | Five environments; ambient sound **on by default** on first entry, with persisted mute/volume/soundscape |
 | Observatory | 14 modules: three deep ones (Witchcraft, Wisdom, Wealth; 18 sections with articles, Scripture, sources, AI tutors), 11 overview modules, search and a local knowledge graph |
+| Virtual Pulpit | AI Pastor (custom or "Today's Message" sermons written by your local Qwen from verified Scripture), Sunday Service builder, Hymn Studio (32 public-domain hymn texts, 12 collections, import your own recordings), sermon archive with AI recall, and an immersive Virtual Church player. Speech is synthesised locally (see below) |
 | AI Engine | Detects the locally installed model (Ollama, or an existing llama.cpp + Qwen GGUF); no remote APIs |
 
 Optional: encryption at rest (Settings), an embedding model for semantic library search, your own Bibles/courses/books via the import buttons.
+
+### Virtual Pulpit voices (one-time download, then fully offline)
+
+Sermon speech uses **Piper** neural TTS (five General-American voices: Pastors Michael, Daniel, James, Grace, Elizabeth). The engine and ~375 MB of voice models are not bundled; install them once while online:
+
+```bash
+node scripts/provision-tts.mjs          # -> ~/.local/share/sanctuary/tts (override with SANCTUARY_TTS_DIR)
+node scripts/provision-tts.mjs --check
+scripts/run-e2e-pulpit.sh               # real Qwen + Piper end-to-end check (PULPIT_MIN=6 PULPIT_VOICE=michael)
+```
+
+Everything afterwards (writing, speech, hymns, archive) runs without a network. FFmpeg, when installed, stores speech as MP3. **Hymns:** lyrics bundled are public-domain texts only; no recordings are bundled because recordings/arrangements are separately copyrighted. Use Hymn Studio → Import audio for your own licensed or public-domain files. Sermons are written section-by-section against a time budget, so a one-hour sermon takes a local model a long time; progress is shown and sections are saved as they finish.
 
 ### Re-provisioning bundled content (development only; needs internet)
 

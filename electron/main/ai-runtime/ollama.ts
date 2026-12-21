@@ -35,7 +35,7 @@ export async function runningModels(): Promise<RunningModel[]> {
 export const loadModel = (model: string, keepAlive = "30m") => j("/api/generate", post({ model, prompt: "", keep_alive: keepAlive }), 600000);
 export const unloadModel = (model: string) => j("/api/generate", post({ model, prompt: "", keep_alive: 0 }));
 
-export interface ChatOpts { model: string; messages: { role: string; content: string }[]; temperature: number; numCtx: number; numThread: number; json?: boolean }
+export interface ChatOpts { model: string; messages: { role: string; content: string }[]; temperature: number; numCtx: number; numThread: number; json?: boolean; maxTokens?: number }
 export interface ChatStats { tokensPerSec: number; evalCount: number }
 
 /** Streams tokens from /api/chat. Resolves with stats; rejects on failure/abort. */
@@ -43,7 +43,7 @@ export async function chatStream(o: ChatOpts, onToken: (t: string) => void, sign
   const res = await fetch(base() + "/api/chat", {
     ...post({
       model: o.model, messages: o.messages, stream: true, keep_alive: "30m", ...(o.json ? { format: "json" } : {}),
-      options: { temperature: o.temperature, num_ctx: o.numCtx, ...(o.numThread > 0 ? { num_thread: o.numThread } : {}) },
+      options: { temperature: o.temperature, num_ctx: o.numCtx, ...(o.maxTokens ? { num_predict: o.maxTokens } : {}), ...(o.numThread > 0 ? { num_thread: o.numThread } : {}) },
     }),
     signal,
   });

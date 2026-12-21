@@ -1,5 +1,5 @@
 import {
-  BookOpen, Brain, Compass, Cpu, FlaskConical, GraduationCap, HandHeart, Home, Library, Mountain, NotebookPen, Settings, Sparkles, type LucideIcon,
+  BookOpen, Brain, Compass, Cpu, FlaskConical, GraduationCap, HandHeart, Home, Library, Mountain, NotebookPen, Church, Settings, Sparkles, type LucideIcon,
 } from "lucide-react";
 
 export interface Section {
@@ -20,6 +20,7 @@ export const SECTIONS: Section[] = [
   { id: "inner-sanctum", label: "Inner Sanctum", href: "/inner-sanctum/", icon: HandHeart, phase: 1, summary: "Private habit recovery and spiritual formation, grace over shame." },
   { id: "prayer", label: "Prayer Studio", href: "/prayer/", icon: Sparkles, phase: 1, summary: "Prayer composer, Lectio Divina and silent prayer." },
   { id: "discernment", label: "Discernment Engine", href: "/discernment/", icon: Brain, phase: 1, summary: "Structured, cautious theological discernment." },
+  { id: "virtual-pulpit", label: "Virtual Pulpit", href: "/virtual-pulpit/", icon: Church, phase: 1, summary: "AI-prepared sermons, Sunday services and hymns, read aloud offline in an immersive church." },
   { id: "heaven-room", label: "Heaven Room", href: "/heaven-room/", icon: Mountain, phase: 1, summary: "Symbolic, fullscreen contemplative environments." },
   { id: "library", label: "Theological Library", href: "/library/", icon: Library, phase: 1, summary: "Import and search your own books, with cited document Q&A." },
   { id: "notebook", label: "Research Notebook", href: "/notebook/", icon: NotebookPen, phase: 1, summary: "Markdown notes linked to Scripture, with backlinks and export." },

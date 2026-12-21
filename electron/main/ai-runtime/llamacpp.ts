@@ -110,7 +110,7 @@ export async function chatStream(o: ChatOpts, onToken: (t: string) => void, sign
   await loadModel(o.model);
   const res = await fetch(`${BASE}/v1/chat/completions`, {
     method: "POST", headers: { "content-type": "application/json" }, signal,
-    body: JSON.stringify({ messages: o.messages, stream: true, temperature: o.temperature, max_tokens: Math.max(256, Math.floor(o.numCtx / 2)), ...(o.json ? { response_format: { type: "json_object" } } : {}) }),
+    body: JSON.stringify({ messages: o.messages, stream: true, temperature: o.temperature, max_tokens: o.maxTokens ?? Math.max(256, Math.floor(o.numCtx / 2)), ...(o.json ? { response_format: { type: "json_object" } } : {}) }),
   });
   if (!res.ok || !res.body) throw new Error(`Model error ${res.status}: ${(await res.text()).slice(0, 300)}`);
   const reader = res.body.getReader();

@@ -13,6 +13,7 @@ import { registerSanctumRpc } from "./services/sanctum";
 import { registerScriptureRpc } from "./services/scripture";
 import { seedBundledContent, seedLibrary, seedReferenceData } from "./services/seed";
 import { registerVaultRpc } from "./services/vault";
+import { registerPulpitRpc, stopTts } from "./services/pulpit";
 import { importBibleFile } from "./services/scripture";
 import { importCourse } from "./services/academy";
 import { importFile as importLibraryFile } from "./services/library";
@@ -46,7 +47,7 @@ app.whenReady().then(() => {
   seedBundledContent();
   registerIpc();
   installRpc();
-  registerVaultRpc(); registerAiRpc(); registerScriptureRpc(); registerAcademyRpc(); registerSanctumRpc(); registerPrayerRpc(); registerLibraryRpc(); registerNotesRpc();
+  registerVaultRpc(); registerAiRpc(); registerScriptureRpc(); registerAcademyRpc(); registerSanctumRpc(); registerPrayerRpc(); registerLibraryRpc(); registerNotesRpc(); registerPulpitRpc();
   void maybeAutoStart();
   if (process.env.SANCTUARY_E2E === "1") {
     // Test-only: lets automated checks load fixtures without a native file dialog. Never registered in normal runs.
@@ -67,4 +68,4 @@ app.whenReady().then(() => {
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();
 });
-app.on("will-quit", () => { shutdownAi(); closeDatabase(); });
+app.on("will-quit", () => { stopTts(); shutdownAi(); closeDatabase(); });

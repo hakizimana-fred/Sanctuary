@@ -7,7 +7,7 @@ import { open, seal } from "../services/vault";
 import type * as ollamaTypes from "./ollama";
 import * as rt from "./runtime";
 
-const profileSchema = z.enum(["scholar", "companion", "formation", "recovery", "examiner", "discernment"]);
+const profileSchema = z.enum(["scholar", "companion", "formation", "recovery", "examiner", "discernment", "pastor"]);
 const inflight = new Map<string, AbortController>();
 
 async function params(_profile: ProfileId) {
@@ -36,11 +36,11 @@ function fit(messages: { role: string; content: string }[], numCtx: number) {
   return [sys, ...keep];
 }
 
-export async function complete(profile: ProfileId, prompt: string, context?: string, json = false): Promise<string> {
+export async function complete(profile: ProfileId, prompt: string, context?: string, json = false, maxTokens?: number): Promise<string> {
   const p = await params(profile);
   let text = "";
   try {
-    await rt.chatStream({ ...p, json, messages: fit([{ role: "system", content: systemPrompt(profile, context) }, { role: "user", content: prompt }], p.numCtx) }, (t) => (text += t), AbortSignal.timeout(10 * 60_000));
+    await rt.chatStream({ ...p, json, maxTokens, messages: fit([{ role: "system", content: systemPrompt(profile, context) }, { role: "user", content: prompt }], p.numCtx) }, (t) => (text += t), AbortSignal.timeout(10 * 60_000));
   } catch (e) { throw new Error(friendly(e)); }
   return text;
 }
