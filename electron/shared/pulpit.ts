@@ -70,7 +70,7 @@ export interface SectionSpec { kind: SectionKind; minutes: number; heading?: str
 
 export interface SermonConfig {
   title?: string; subject: string; message?: string; scripture?: "both" | "ot" | "nt" | "gospels" | "psalms"; extraRefs?: string;
-  minutes: number; voice: string; speed: number; delivery: string; hymns: boolean; closingPrayer: boolean; topicId?: string; kind?: "sermon" | "service";
+  minutes: number; voice: string; speed: number; delivery: string; hymns: boolean; closingPrayer: boolean; topicId?: string; kind?: "sermon" | "service"; auto?: boolean;
   plan?: SectionSpec[]; // service mode: user-customised sequence
 }
 
@@ -82,7 +82,7 @@ export function sermonPlan(minutes: number, hymns: boolean, closingPrayer: boole
   const speak = Math.max(5, minutes - hymnMin);
   const w = { welcome: 3, prayer: 3, intro: 5, scripture: 5, teaching: 20, example: 8, application: 5, closing: closingPrayer ? 6 : 2 };
   const total = Object.values(w).reduce((a, b) => a + b, 0);
-  const m = (k: keyof typeof w) => Math.max(1, (w[k] / total) * speak);
+  const m = (k: keyof typeof w) => Math.max(0.4, (w[k] / total) * speak);
   const plan: SectionSpec[] = [
     { kind: "welcome", minutes: m("welcome") }, { kind: "prayer", minutes: m("prayer") }, { kind: "intro", minutes: m("intro") }, { kind: "scripture", minutes: m("scripture") },
     { kind: "teaching", minutes: m("teaching") },

@@ -8,7 +8,7 @@ import { getAllSettings, openDatabase } from "../../database";
 import { saveFile } from "../../filesystem";
 import { emit, rpc } from "../../rpc";
 import { hymnById, hymnOut, registerHymnRpc, seedHymns } from "./hymns";
-import { registerSermonRpc } from "./sermon";
+import { registerSermonRpc, setSectionHook } from "./sermon";
 import { audioDir, audioHash, mediaUrl, renderSample, renderSection, ttsStatus, stopTts } from "./tts";
 
 const db = () => openDatabase();
@@ -157,6 +157,7 @@ export function registerPulpitRpc(): void {
   db().prepare("UPDATE sermon SET status = 'failed', progress = 'Interrupted' WHERE status = 'writing'").run();
   registerHymnRpc();
   registerSermonRpc();
+  setSectionHook((sermonId, sectionId) => enqueue(sermonId, sectionId, false, false));
 
   rpc("pulpit.status", z.undefined(), async () => {
     const [ai, tts] = await Promise.all([rt.status().catch(() => null), ttsStatus()]);
@@ -203,7 +204,7 @@ export function registerPulpitRpc(): void {
   rpc("pulpit.recall", z.object({ question: z.string().trim().min(3).max(500) }), ({ question }) => recall(question));
 
   rpc("pulpit.pref.get", z.undefined(), () => Object.fromEntries((db().prepare("SELECT key, value FROM audio_preference").all() as { key: string; value: string }[]).map((r) => [r.key, JSON.parse(r.value)])));
-  rpc("pulpit.pref.set", z.object({ key: z.enum(["voice", "speed", "volume", "musicVolume", "fade", "mode", "delivery", "minutes"]), value: z.union([z.string(), z.number(), z.boolean()]) }), ({ key, value }) => { db().prepare("INSERT INTO audio_preference (key, value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(key, JSON.stringify(value)); });
+  rpc("pulpit.pref.set", z.object({ key: z.enum(["voice", "speed", "volume", "musicVolume", "fade", "mode", "delivery", "minutes", "genWps"]), value: z.union([z.string(), z.number(), z.boolean()]) }), ({ key, value }) => { db().prepare("INSERT INTO audio_preference (key, value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(key, JSON.stringify(value)); });
 }
 
 export { stopTts, hymnOut };

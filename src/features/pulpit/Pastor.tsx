@@ -1,9 +1,9 @@
 "use client";
 import { Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Button, ErrorNote, GlassPanel, inputCls, Spinner } from "@/components/ui";
+import { Button, ErrorNote, GlassPanel, inputCls } from "@/components/ui";
 import { DELIVERY_STYLES, SPEECH_WPM, TOPICS, estimateSeconds } from "@shared/pulpit";
-import { call, useEvent } from "@/lib/rpc";
+import { call } from "@/lib/rpc";
 import { fmtMin, type Voice } from "@/lib/pulpit";
 import { SermonView } from "./SermonView";
 
@@ -15,39 +15,33 @@ export function Pastor({ status, onEnter }: { status: Status | null; onEnter: (i
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [jobId, setJobId] = useState<number | null>(null);
-  const [pct, setPct] = useState<{ pct: number; message: string } | null>(null);
+  const [wps, setWps] = useState(3.2);
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((x) => ({ ...x, [k]: v }));
 
   useEffect(() => { void call<Record<string, unknown>>("pulpit.pref.get").then((p) => setF((x) => ({ ...x, ...(p.voice ? { voice: String(p.voice) } : {}), ...(p.speed ? { speed: Number(p.speed) } : {}), ...(p.delivery ? { delivery: String(p.delivery) } : {}), ...(p.minutes ? { minutes: Number(p.minutes) } : {}) }))).catch(() => {}); }, []);
-  useEvent("pulpit:progress", (d) => { if (d.sermonId === jobId) { setPct({ pct: d.pct, message: d.message }); if (d.stage === "failed" || d.stage === "done") setBusy(false); } });
+  // Re-attach to a sermon that is still being written (the job lives in the main process, not in this screen).
+  useEffect(() => { void call<{ sermonId: number; kind: string }[]>("pulpit.jobs").then((j) => { const m = j.find((x) => x.kind === "sermon"); if (m) setJobId(m.sermonId); }).catch(() => {}); void call<Record<string, number>>("pulpit.pref.get").then((p) => p.genWps && setWps(Number(p.genWps))).catch(() => {}); }, []);
 
   const words = Math.round(f.minutes * SPEECH_WPM * f.speed);
-  const generate = async (cfg = f) => {
-    setErr(null); setBusy(true); setPct({ pct: 1, message: "Starting…" });
+  const generate = async (cfg = f, auto = false) => {
+    setErr(null); setBusy(true);
     try {
       for (const [k, v] of [["voice", cfg.voice], ["speed", cfg.speed], ["delivery", cfg.delivery], ["minutes", cfg.minutes]] as const) void call("pulpit.pref.set", { key: k, value: v }).catch(() => {});
-      const id = await call<number>("pulpit.generate", { ...cfg, title: cfg.title || undefined, message: cfg.message || undefined, extraRefs: cfg.extraRefs || undefined, topicId: cfg.topicId || undefined, scripture: cfg.scripture });
+      const id = await call<number>("pulpit.generate", { ...cfg, subject: auto ? "Today’s Message" : cfg.subject, title: cfg.title || undefined, message: cfg.message || undefined, extraRefs: cfg.extraRefs || undefined, topicId: cfg.topicId || undefined, scripture: cfg.scripture, auto });
       setJobId(id);
-    } catch (e) { setErr(e instanceof Error ? e.message : String(e)); setBusy(false); }
-  };
-  const todays = async () => {
-    setErr(null); setBusy(true); setPct({ pct: 1, message: "Choosing today’s message…" });
-    try {
-      const t = await call<{ topicId: string; title: string; subject: string; message: string }>("pulpit.todays");
-      const cfg = { ...f, title: t.title, subject: t.subject, message: t.message, topicId: t.topicId };
-      setF(cfg); await generate(cfg);
-    } catch (e) { setErr(e instanceof Error ? e.message : String(e)); setBusy(false); }
+    } catch (e) { setErr(e instanceof Error ? e.message : String(e)); } finally { setBusy(false); }
   };
   const pick = (id: string) => { const t = TOPICS.find((x) => x.id === id); if (t) setF((x) => ({ ...x, topicId: t.id, title: t.title, subject: t.subject, message: t.message })); };
   const blocked = status && (!status.ai.modelCount || status.bibleVerses < 1000);
 
-  if (jobId && !busy && pct?.pct === 100) return <SermonView id={jobId} onEnter={onEnter} onClose={() => { setJobId(null); setPct(null); }} onDeleted={() => { setJobId(null); setPct(null); }} />;
+  if (jobId) return <SermonView id={jobId} onEnter={onEnter} onClose={() => setJobId(null)} onDeleted={() => setJobId(null)} />;
+  const estSec = Math.round(words / wps);
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
       <GlassPanel className="space-y-4 p-5">
         <div className="flex items-center justify-between">
           <h2 className="font-serif text-2xl text-ivory">Prepare a sermon</h2>
-          <Button variant="primary" onClick={() => void todays()} disabled={busy || !!blocked}><Sparkles className="mr-1.5 inline h-4 w-4" />Today’s Message</Button>
+          <Button variant="primary" onClick={() => void generate({ ...f, title: "", message: "", topicId: "" }, true)} disabled={busy || !!blocked}><Sparkles className="mr-1.5 inline h-4 w-4" />Today’s Message</Button>
         </div>
         <p className="-mt-2 text-xs text-ivory/50">“Today’s Message” lets the AI choose a subject from the topic library, favouring themes you have not heard lately, and prepares the whole sermon.</p>
         <Field label="Topic library"><select className={inputCls} value={f.topicId} onChange={(e) => pick(e.target.value)}><option value="">Custom subject…</option>{TOPICS.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}</select></Field>
@@ -68,15 +62,9 @@ export function Pastor({ status, onEnter }: { status: Status | null; onEnter: (i
           <label className="flex items-center gap-2"><input type="checkbox" checked={f.hymns} onChange={(e) => set("hymns", e.target.checked)} />Include hymns (chosen automatically, replaceable)</label>
           <label className="flex items-center gap-2"><input type="checkbox" checked={f.closingPrayer} onChange={(e) => set("closingPrayer", e.target.checked)} />Closing prayer and reflection</label>
         </div>
-        <ErrorNote error={err ?? (!busy && jobId && pct?.pct === 0 ? `Generation stopped: ${pct.message}` : null)} />
-        {busy ? (
-          <div className="space-y-2">
-            <div className="h-1.5 overflow-hidden rounded bg-ivory/10"><div className="h-full bg-gold/80 transition-all" style={{ width: `${pct?.pct ?? 0}%` }} /></div>
-            <p className="flex items-center gap-2 text-sm text-gold"><Spinner />{pct?.message}</p>
-            {jobId && <Button variant="ghost" onClick={() => void call("pulpit.cancel", { id: jobId })}>Cancel</Button>}
-            <p className="text-xs text-ivory/45">A local model writes every section, so a long sermon can take a while. You can leave this page; the sermon will appear in your library when it is ready.</p>
-          </div>
-        ) : <Button variant="primary" disabled={f.subject.trim().length < 3 || !!blocked} onClick={() => void generate()}>Generate sermon</Button>}
+        <ErrorNote error={err} />
+        <Button variant="primary" disabled={busy || f.subject.trim().length < 3 || !!blocked} onClick={() => void generate()}>Generate sermon</Button>
+        <p className="text-xs text-ivory/50">Estimated writing time on this computer: about <strong className="text-ivory/80">{fmtMin(estSec)}</strong>{wps === 3.2 ? " (a rough guess until you have written one)" : " (from your last sermon)"}. Writing runs in the background and you can start listening after the first sections are ready.{estSec > 1500 ? " Tip: try 15 to 20 minutes first." : ""}</p>
         {blocked && <p className="text-sm text-bronze">{!status.ai.modelCount ? "No local model was detected: open the AI Engine screen." : "No complete Bible translation is installed."}</p>}
       </GlassPanel>
       <aside className="space-y-3">

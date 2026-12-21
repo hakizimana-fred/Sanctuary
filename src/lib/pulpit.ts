@@ -46,6 +46,7 @@ class Engine {
       el.addEventListener("error", () => { if (el === this.el && el.src) { this.patch({ error: "This audio file could not be played.", playing: false }); } });
     }
     window.sanctuary?.onEvent((name, d) => {
+      if ((name === "pulpit:section" || name === "pulpit:progress") && this.s.sermon && (d as { sermonId: number }).sermonId === this.s.sermon.id && this.s.sermon.status === "writing") { void this.refresh(); return; }
       const e = d as { sermonId: number; sectionId?: number; state?: string; done?: number; total?: number; error?: string };
       if (name !== "pulpit:audio" || !this.s.sermon || e.sermonId !== this.s.sermon.id) return;
       if (e.state === "error") this.patch({ error: e.error ?? "Speech generation failed", waiting: false, generating: null });
@@ -114,7 +115,7 @@ class Engine {
   private async startItem(i: number, fade: boolean) {
     const s = this.s.sermon; if (!s) return;
     const sec = s.sections[i];
-    if (!sec) { this.finish(); return; }
+    if (!sec) { if (s.status === "writing") this.patch({ index: i, waiting: true, error: null }); else this.finish(); return; }
     if (this.skipped(sec) || (!sec.needsSpeech && !this.itemUrl(sec))) { await this.advance(1, false); return; }
     const url = this.itemUrl(sec);
     if (!url) { this.patch({ index: i, waiting: true, error: null }); this.prepare(i); return; }
@@ -131,7 +132,7 @@ class Engine {
     const s = this.s.sermon; if (!s) return;
     let i = this.s.index + dir;
     while (s.sections[i] && this.skipped(s.sections[i])) i += dir;
-    if (i >= s.sections.length) { this.finish(); return; }
+    if (i >= s.sections.length) { if (s.status === "writing") { this.els.forEach((e) => e.pause()); this.patch({ index: s.sections.length, waiting: true }); } else this.finish(); return; }
     if (i < 0) i = 0;
     const next = s.sections[i];
     await this.startItem(i, next.kind === "hymn" || s.sections[this.s.index]?.kind === "hymn"); // crossfade only around music

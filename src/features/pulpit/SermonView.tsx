@@ -3,6 +3,7 @@ import { Bookmark, Church as ChurchIcon, Download, Mic2, RefreshCw, Replace, Tra
 import { useCallback, useEffect, useState } from "react";
 import { Button, ErrorNote, GlassPanel, inputCls, Spinner } from "@/components/ui";
 import { call, useEvent } from "@/lib/rpc";
+import { GenerationPanel } from "./GenerationPanel";
 import { fmtMin, getSermon, type Hymn, type Sermon } from "@/lib/pulpit";
 
 /** The prepared sermon: transcript, scripture verification, hymn choices, voice, audio preparation and notes. Shared by the sermon, service and archive screens. */
@@ -20,6 +21,7 @@ export function SermonView({ id, onEnter, onClose, onDeleted }: { id: number; on
   const load = useCallback(() => getSermon(id).then(setS, (e) => setErr(String(e.message ?? e))), [id]);
   useEffect(() => { void load(); void call<typeof voices>("pulpit.voices").then(setVoices).catch(() => {}); void call<Hymn[]>("hymn.list", {}).then(setHymns).catch(() => {}); }, [load]);
   useEvent("pulpit:progress", (d) => { if (d.sermonId === id) void load(); });
+  useEvent("pulpit:section", (d) => { if (d.sermonId === id) void load(); });
   useEvent("pulpit:audio", (d) => {
     if (d.sermonId !== id) return;
     setProg(d.total && d.done < d.total ? { done: d.done, total: d.total } : null);
@@ -47,16 +49,16 @@ export function SermonView({ id, onEnter, onClose, onDeleted }: { id: number; on
           </div>
           <div className="flex flex-wrap gap-2">
             {onClose && <Button variant="ghost" onClick={onClose} aria-label="Close"><X className="h-4 w-4" /></Button>}
-            <Button variant="primary" disabled={writing || !spoken.length} onClick={() => onEnter(s.id)}><ChurchIcon className="mr-1.5 inline h-4 w-4" />Enter the Virtual Church</Button>
+            <Button variant="primary" disabled={!spoken.length || (writing && !ready)} onClick={() => onEnter(s.id)}><ChurchIcon className="mr-1.5 inline h-4 w-4" />Enter the Virtual Church</Button>
             <Button onClick={() => void act(() => call("pulpit.sermon.export", { id }))}><Download className="mr-1.5 inline h-4 w-4" />Export</Button>
             <Button variant="danger" onClick={() => { if (confirm("Delete this sermon and its cached audio?")) void call("pulpit.sermon.delete", { id }).then(() => (onDeleted ?? onClose)?.()); }}><Trash2 className="h-4 w-4" /></Button>
           </div>
         </div>
-        {writing && <p className="mt-3 flex items-center gap-2 text-sm text-gold"><Spinner />{s.progress || "Writing…"}<Button variant="ghost" onClick={() => void call("pulpit.cancel", { id })}>Cancel</Button></p>}
         {s.status === "failed" && <p className="mt-3 text-sm text-red-300">Generation stopped: {s.progress || "unknown error"}. The sections written so far are kept below.</p>}
         <ErrorNote error={err} />
       </GlassPanel>
 
+      {writing && <GenerationPanel id={id} canListen={ready > 0} onEnter={() => onEnter(s.id)} />}
       {!writing && (
         <GlassPanel className="flex flex-wrap items-center gap-3 p-4">
           <Mic2 className="h-4 w-4 text-bronze" />

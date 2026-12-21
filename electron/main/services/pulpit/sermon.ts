@@ -14,7 +14,13 @@ import { hymnById, suggestHymns } from "./hymns";
 
 const db = () => openDatabase();
 class Cancelled extends Error { constructor() { super("Cancelled"); } }
-const jobs = new Map<number, { cancel: boolean }>();
+interface JobCtl { cancel: boolean; id?: number; live?: string; lastEmit?: number }
+const jobs = new Map<number, JobCtl>();
+export interface JobState { sermonId: number; kind: string; title: string; stage: string; message: string; pct: number; startedAt: number; sections: { label: string; done: boolean }[]; words: number; targetWords: number }
+export const jobStates = new Map<number, JobState>();
+/** Called for every section as soon as it is written, so speech can be rendered while later sections are still being written. */
+let sectionHook: ((sermonId: number, sectionId: number) => void) | null = null;
+export const setSectionHook = (fn: typeof sectionHook) => { sectionHook = fn; };
 
 // ---------------------------------------------------------------- Bible access (local, offline)
 function translationId(): number {
@@ -45,11 +51,16 @@ const clean = (t: string) => t
   .replace(/\(?\b(?:word count|approximately \d+ words)[^)\n]*\)?/gi, "")
   .replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
 
-async function ask(job: { cancel: boolean }, prompt: string, context?: string, json = false, maxTokens?: number): Promise<string> {
+async function ask(job: JobCtl, prompt: string, context?: string, json = false, maxTokens?: number): Promise<string> {
   if (job.cancel) throw new Cancelled();
   const st = await rt.status();
   if (!st.reachable) { try { await rt.start(); } catch { /* surfaced by complete() */ } }
-  const out = await complete("pastor", prompt, context, json, maxTokens ?? (json ? 900 : 1400));
+  if (job.id) job.live = "";
+  const onToken = json || !job.id ? undefined : (t: string) => {
+    job.live = (job.live ?? "") + t;
+    if (Date.now() - (job.lastEmit ?? 0) > 400) { job.lastEmit = Date.now(); emit("pulpit:live", { sermonId: job.id, text: job.live!.slice(-700) }); }
+  };
+  const out = await complete("pastor", prompt, context, json, maxTokens ?? (json ? 700 : 1400), onToken);
   if (job.cancel) throw new Cancelled();
   return json ? out : clean(out);
 }
@@ -103,14 +114,14 @@ const outlineSchema = z.object({
 });
 type Outline = z.infer<typeof outlineSchema>;
 
-async function makeOutline(job: { cancel: boolean }, cfg: SermonConfig, res: Research, topic?: SermonTopic): Promise<Outline> {
-  const refList = res.passages.map((p) => `${p.ref}: ${p.text.slice(0, 160)}`).join("\n");
+async function makeOutline(job: JobCtl, cfg: SermonConfig, res: Research, topic?: SermonTopic): Promise<Outline> {
+  const refList = res.passages.slice(0, 10).map((p) => `${p.ref}: ${p.text.slice(0, 90)}`).join("\n");
   const prompt = `Plan a sermon. Subject: ${cfg.subject}${cfg.title ? `\nWorking title: ${cfg.title}` : ""}${cfg.message ? `\nCentral message wanted: ${cfg.message}` : topic ? `\nSuggested central message: ${topic.message}` : ""}
 Use ONLY these passages (do not cite any other reference):
 ${refList}
 ${res.library.length ? "Theological background from the user's library:\n" + res.library.map((l) => `- ${l.title}: ${l.excerpt}`).join("\n") + "\n" : ""}Reply with JSON only, exactly in this shape:
-{"title":"","central_message":"one sentence","reading":"one reference from the list","points":[{"heading":"","summary":"2 sentences","ref":"a reference from the list"}],"examples":[{"who":"a biblical person or event","summary":"1-2 sentences","ref":"from the list"}],"applications":["concrete step"],"reflection_questions":["question"],"key_lessons":["short lesson"],"interpretive_note":"one sentence naming any real disagreement among Christians on this subject, or an empty string"}
-Give 4 points, 2 examples, 3 applications, 3 reflection questions and 3 key lessons. Keep every value short.`;
+{"title":"","central_message":"one sentence","reading":"one reference from the list","points":[{"heading":"","summary":"1 sentence","ref":"a reference from the list"}],"examples":[{"who":"a biblical person or event","summary":"1-2 sentences","ref":"from the list"}],"applications":["concrete step"],"reflection_questions":["question"],"key_lessons":["short lesson"],"interpretive_note":"one sentence naming any real disagreement among Christians on this subject, or an empty string"}
+Give 3 points, 2 examples, 3 applications, 3 reflection questions and 3 key lessons. Keep every value under 20 words.`;
   for (let i = 0; i < 2; i++) {
     const o = parseJson(await ask(job, prompt, undefined, true), outlineSchema);
     if (o) return o;
@@ -132,12 +143,22 @@ interface Planned extends SectionSpec { idx: number; words: number }
 function wordsFor(minutes: number, speed: number) { return Math.round(minutes * SPEECH_WPM * speed); }
 const PART = 420;
 
+const CAPS: Partial<Record<SectionKind, number>> = { welcome: 110, prayer: 150, closing_prayer: 170, reflection: 260, intro: 330 };
+/**
+ * Turns minutes into word budgets. Prayers, welcome and reflection do not need to be padded to fill their time slot (a short
+ * prayer is a better prayer, and a local model pays for every word), so their surplus goes to the teaching sections.
+ */
 function expand(plan: SectionSpec[], speed: number): Planned[] {
+  const base = plan.map((s) => ({ s, w: wordsFor(s.minutes, speed) }));
+  let surplus = 0;
+  for (const b of base) { const cap = CAPS[b.s.kind]; if (cap && b.w > cap) { surplus += b.w - cap; b.w = cap; } }
+  const grow = base.filter((b) => ["teaching", "example", "application"].includes(b.s.kind));
+  const gw = grow.reduce((a, b) => a + b.w, 0);
+  if (gw) for (const b of grow) b.w += Math.round((surplus * b.w) / gw);
   const out: Planned[] = [];
-  for (const s of plan) {
-    const words = wordsFor(s.minutes, speed);
-    const parts = (s.kind === "teaching" || s.kind === "example") ? Math.max(1, Math.round(words / PART)) : 1;
-    for (let p = 0; p < parts; p++) out.push({ ...s, idx: out.length, words: Math.round(words / parts) });
+  for (const { s, w } of base) {
+    const parts = (s.kind === "teaching" || s.kind === "example") ? Math.max(1, Math.round(w / PART)) : 1;
+    for (let p = 0; p < parts; p++) out.push({ ...s, idx: out.length, words: Math.round(w / parts) });
   }
   return out;
 }
@@ -146,14 +167,9 @@ function expand(plan: SectionSpec[], speed: number): Planned[] {
 interface Ctx { cfg: SermonConfig; title: string; message: string; style: string; outline: Outline; res: Research; used: string[]; refs: Set<string> }
 const lastSentences = (t: string, n = 2) => (t.match(/[^.!?]+[.!?]+/g) ?? []).slice(-n).join(" ").trim();
 
-async function writeProse(job: { cancel: boolean }, task: string, targetWords: number, c: Ctx, context: string): Promise<string> {
+async function writeProse(job: JobCtl, task: string, targetWords: number, c: Ctx, context: string): Promise<string> {
   const prompt = `${task}\nLength: about ${targetWords} words. Delivery: ${c.style}. Plain spoken prose in paragraphs separated by blank lines. You may insert the marker [pause] (very sparingly, at most twice) after an important statement.`;
-  let text = await ask(job, prompt, context, false, Math.round(targetWords * 1.7) + 120);
-  const need = targetWords * 0.65;
-  for (let i = 0; i < 2 && countWords(text) < need && targetWords >= 120; i++) {
-    const more = await ask(job, `Here is what has been written so far for this part of the sermon:\n"""${text.slice(-1800)}"""\nContinue from exactly where it stops with about ${Math.max(80, targetWords - countWords(text))} more words, deepening the thought with new substance (context, an illustration, or implications). Do not repeat or summarize anything above. Delivery: ${c.style}. Plain prose.`, context, false, Math.round(targetWords * 1.7) + 120);
-    text = `${text}\n\n${more}`.trim();
-  }
+  const text = await ask(job, prompt, context, false, Math.round(targetWords * 1.5) + 80);
   return trimTo(text, targetWords);
 }
 /** Small local models overshoot their word budget; cut at a sentence boundary so a 30-minute sermon stays near 30 minutes. */
@@ -168,7 +184,7 @@ function trimTo(text: string, targetWords: number): string {
 const ctxHeader = (c: Ctx) => `Sermon: "${c.title}". Central message: ${c.message}. ${c.outline.interpretive_note ? "Note on disagreement among Christians: " + c.outline.interpretive_note : ""}`;
 const verseBlock = (ref?: string, max = 900) => { const v = ref && verifyRef(ref); return v ? `Verses for ${v.ref} (quote only this wording):\n${passageText(v.parsed, 14).slice(0, max)}` : ""; };
 
-async function writeSection(job: { cancel: boolean }, s: Planned, partOf: { n: number; total: number }, c: Ctx): Promise<{ body: string; ref?: string; hymnId?: number; heading?: string }> {
+async function writeSection(job: JobCtl, s: Planned, partOf: { n: number; total: number }, c: Ctx): Promise<{ body: string; ref?: string; hymnId?: number; heading?: string }> {
   const h = ctxHeader(c), o = c.outline;
   switch (s.kind) {
     case "welcome": {
@@ -241,9 +257,11 @@ function unverifiedQuotes(body: string, corpus: string): string[] {
 }
 
 // ---------------------------------------------------------------- generation pipeline
-const progress = (sermonId: number, stage: string, message: string, pct: number) => {
+const progress = (sermonId: number, stage: string, message: string, pct: number, patch: Partial<JobState> = {}) => {
   db().prepare("UPDATE sermon SET progress = ? WHERE id = ?").run(message, sermonId);
-  emit("pulpit:progress", { sermonId, stage, message, pct: Math.round(pct) });
+  const st = jobStates.get(sermonId);
+  if (st) Object.assign(st, { stage, message, pct: Math.round(pct) }, patch);
+  emit("pulpit:progress", { sermonId, stage, message, pct: Math.round(pct), state: st });
 };
 
 function recentTopicIds(): { topicIds: string[]; titles: string[] } {
@@ -251,35 +269,39 @@ function recentTopicIds(): { topicIds: string[]; titles: string[] } {
   return { topicIds: rows.map((r) => { try { return (JSON.parse(r.config) as SermonConfig).topicId ?? ""; } catch { return ""; } }).filter(Boolean), titles: rows.map((r) => r.title) };
 }
 
-async function recommendHymns(job: { cancel: boolean }, cfg: SermonConfig, topic: SermonTopic | undefined, n: number, avoid: number[] = []): Promise<number[]> {
+async function recommendHymns(job: JobCtl, cfg: SermonConfig, topic: SermonTopic | undefined, n: number, avoid: number[] = []): Promise<number[]> {
   const rows = db().prepare("SELECT id, title, themes FROM hymn").all() as { id: number; title: string; themes: string }[];
   const fallback = suggestHymns(`${cfg.subject} ${cfg.title ?? ""} ${topic?.keywords ?? ""}`, topic?.hymns ?? [], n + avoid.length).filter((i) => !avoid.includes(i));
-  try {
-    const raw = await ask(job, `Choose ${n} hymn(s) that suit a sermon on "${cfg.subject}". Choose only from this list (id: title - themes):\n${rows.map((r) => `${r.id}: ${r.title} - ${r.themes.split(" ").slice(0, 6).join(" ")}`).join("\n")}\nReply with JSON only: {"hymn_ids":[ids]}`, undefined, true);
-    const j = parseJson(raw, z.object({ hymn_ids: z.array(z.number().int()) }));
-    const ok = (j?.hymn_ids ?? []).filter((i) => rows.some((r) => r.id === i) && !avoid.includes(i));
-    return [...new Set([...ok, ...fallback])].slice(0, n);
-  } catch (e) { if (e instanceof Cancelled) throw e; return fallback.slice(0, n); }
+  return fallback.slice(0, n); // rule-based (topic hymns + theme keywords): instant, and the listener can replace any hymn
 }
 
 export async function generateSermon(cfg: SermonConfig): Promise<number> {
   const isService = cfg.kind === "service";
-  const topic = cfg.topicId ? TOPICS.find((t) => t.id === cfg.topicId) : TOPICS.find((t) => t.title === cfg.title);
+  let topic = cfg.topicId ? TOPICS.find((t) => t.id === cfg.topicId) : TOPICS.find((t) => t.title === cfg.title);
   const style = DELIVERY_STYLES.find((d) => d.id === cfg.delivery)?.prompt ?? cfg.delivery ?? DELIVERY_STYLES[0].prompt;
   const plan = (cfg.plan?.length ? cfg.plan : isService ? servicePlan(cfg.minutes) : sermonPlan(cfg.minutes, cfg.hymns, cfg.closingPrayer));
   const sermonId = Number(db().prepare("INSERT INTO sermon (kind, title, subject, central_message, delivery, voice_id, speed, target_minutes, status, config) VALUES (?,?,?,?,?,?,?,?, 'writing', ?)")
     .run(isService ? "service" : "sermon", cfg.title?.trim() || topic?.title || "Untitled message", cfg.subject, cfg.message ?? topic?.message ?? "", cfg.delivery, cfg.voice, cfg.speed, cfg.minutes, JSON.stringify({ ...cfg, topicId: topic?.id ?? cfg.topicId })).lastInsertRowid);
-  const job = { cancel: false };
+  const job: JobCtl = { cancel: false, id: sermonId };
   jobs.set(sermonId, job);
+  jobStates.set(sermonId, { sermonId, kind: isService ? "service" : "sermon", title: cfg.title?.trim() || topic?.title || "Today’s Message", stage: "research", message: "Starting…", pct: 1, startedAt: Date.now(), sections: [], words: 0, targetWords: 0 });
   void (async () => {
     try {
-      progress(sermonId, "research", "Gathering Scripture and theological material…", 3);
+      if (cfg.auto) {
+        progress(sermonId, "topic", "Choosing a subject from the topic library…", 2);
+        const t = await todaysMessage(job);
+        cfg = { ...cfg, title: t.title, subject: t.subject, message: t.message, topicId: t.topicId };
+        topic = TOPICS.find((x) => x.id === t.topicId);
+        db().prepare("UPDATE sermon SET title = ?, subject = ?, central_message = ?, config = ? WHERE id = ?").run(t.title, t.subject, t.message, JSON.stringify(cfg), sermonId);
+        const js = jobStates.get(sermonId); if (js) js.title = t.title;
+      }
+      progress(sermonId, "research", "Gathering Scripture from your local Bible…", 5);
       const res = research(cfg, topic);
       if (!res.passages.length) throw new Error("No Scripture passages could be found for this subject in the local Bible.");
       res.library = await libraryNotes(cfg.subject);
       db().prepare("UPDATE sermon SET research = ? WHERE id = ?").run(JSON.stringify({ passages: res.passages.map((p) => p.ref), library: res.library.map((l) => l.title), keywords: res.keywords }), sermonId);
 
-      progress(sermonId, "outline", "Planning the sermon outline…", 8);
+      progress(sermonId, "outline", "Planning the outline (one short model call)…", 8);
       const outline = await makeOutline(job, cfg, res, topic);
       const title = cfg.title?.trim() || outline.title?.trim() || topic?.title || "Untitled message";
       const message = cfg.message?.trim() || outline.central_message?.trim() || topic?.message || cfg.subject;
@@ -298,6 +320,9 @@ export async function generateSermon(cfg: SermonConfig): Promise<number> {
       }
 
       const c: Ctx = { cfg, title, message, style, outline, res, used: [], refs: new Set() };
+      const labelOf = (s: Planned) => s.kind === "hymn" ? `Hymn: ${s.heading ?? "interlude"}` : `${SECTION_LABELS[s.kind]}${s.kind === "teaching" || s.kind === "example" ? ` ${planned.filter((x) => x.kind === s.kind && x.idx <= s.idx).length}` : ""}`;
+      progress(sermonId, "writing", "Writing the sermon…", 14, { sections: planned.map((s) => ({ label: labelOf(s), done: false })), targetWords: totalWords - planned.filter((s) => s.kind === "hymn").reduce((a, s) => a + s.words, 0) });
+      const markDone = (i: number) => { const st = jobStates.get(sermonId); if (st && st.sections[i]) st.sections[i].done = true; };
       const partTotals = new Map<SectionKind, number>(), partSeen = new Map<SectionKind, number>();
       for (const s of planned) partTotals.set(s.kind, (partTotals.get(s.kind) ?? 0) + 1);
       let written = 0, hymnN = 0, prevBody = "";
@@ -306,12 +331,13 @@ export async function generateSermon(cfg: SermonConfig): Promise<number> {
       const removedAll: string[] = [], verifiedAll = new Set<string>(), quoteWarn: string[] = [];
 
       for (const s of planned) {
-        progress(sermonId, "writing", `Writing: ${s.heading ?? SECTION_LABELS[s.kind]}…`, 15 + (written / Math.max(1, totalWords)) * 78);
+        progress(sermonId, "writing", `Writing: ${labelOf(s)}…`, 15 + (written / Math.max(1, totalWords)) * 80, { words: written });
         if (s.kind === "hymn") {
           const hid = chosen[hymnN++];
           const hy = hid ? hymnById(hid) : null;
-          if (hy) { insertSection.run(sermonId, s.idx, "hymn", s.heading ?? hy.title, hy.lyrics, null, hy.id, 0); db().prepare("INSERT OR IGNORE INTO sermon_hymn (sermon_id, hymn_id, suggested) VALUES (?,?,1)").run(sermonId, hy.id); }
+          if (hy) { const rid = Number(insertSection.run(sermonId, s.idx, "hymn", s.heading ?? hy.title, hy.lyrics, null, hy.id, 0).lastInsertRowid); sectionHook?.(sermonId, rid); db().prepare("INSERT OR IGNORE INTO sermon_hymn (sermon_id, hymn_id, suggested) VALUES (?,?,1)").run(sermonId, hy.id); }
           else insertSection.run(sermonId, s.idx, "hymn", s.heading ?? "Worship interlude", "", null, null, 0);
+          markDone(s.idx);
           continue;
         }
         const n = partSeen.get(s.kind) ?? 0; partSeen.set(s.kind, n + 1);
@@ -323,8 +349,12 @@ export async function generateSermon(cfg: SermonConfig): Promise<number> {
         if (s.kind === "teaching" || s.kind === "example") quoteWarn.push(...unverifiedQuotes(body, corpus));
         if (!body.trim() || body === prevBody) continue;
         prevBody = body;
-        insertSection.run(sermonId, s.idx, s.kind, r.heading ?? s.heading ?? SECTION_LABELS[s.kind], body, r.ref ?? null, null, s.words);
+        const rid = Number(insertSection.run(sermonId, s.idx, s.kind, r.heading ?? s.heading ?? SECTION_LABELS[s.kind], body, r.ref ?? null, null, s.words).lastInsertRowid);
         written += countWords(body);
+        markDone(s.idx);
+        progress(sermonId, "writing", `Finished ${labelOf(s)}`, 15 + (written / Math.max(1, totalWords)) * 80, { words: written });
+        emit("pulpit:section", { sermonId });
+        sectionHook?.(sermonId, rid);
         db().prepare("UPDATE sermon SET word_count = ? WHERE id = ?").run(written, sermonId);
       }
 
@@ -337,31 +367,27 @@ export async function generateSermon(cfg: SermonConfig): Promise<number> {
       const dur = estimateSeconds(written, cfg.speed) + hymnSlots.length * 4 * 60;
       db().prepare("UPDATE sermon SET status='ready', duration_sec = ?, word_count = ?, progress = '', validation = ?, model = ? WHERE id = ?")
         .run(dur, written, JSON.stringify({ verified: [...verifiedAll], removed: removedAll, unverifiedQuotes: [...new Set(quoteWarn)].slice(0, 12), source: "Local Bible (default translation)" }), getAllSettings().aiModel, sermonId);
+      const secs = (Date.now() - (jobStates.get(sermonId)?.startedAt ?? Date.now())) / 1000;
+      if (written > 100 && secs > 20) db().prepare("INSERT INTO audio_preference (key, value) VALUES ('genWps', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(JSON.stringify(+(written / secs).toFixed(2)));
       progress(sermonId, "done", "Sermon ready.", 100);
       emit("pulpit:done", { sermonId });
     } catch (e) {
       const msg = e instanceof Cancelled ? "Cancelled" : e instanceof Error ? e.message : String(e);
       db().prepare("UPDATE sermon SET status = 'failed', progress = ? WHERE id = ?").run(msg, sermonId);
-      emit("pulpit:progress", { sermonId, stage: "failed", message: msg, pct: 0 });
-    } finally { jobs.delete(sermonId); }
+      emit("pulpit:progress", { sermonId, stage: "failed", message: msg, pct: 0, state: { ...(jobStates.get(sermonId) ?? { sermonId, kind: cfg.kind ?? "sermon", title: "", startedAt: Date.now(), sections: [], words: 0, targetWords: 0 }), stage: "failed", message: msg } });
+    } finally { jobs.delete(sermonId); setTimeout(() => jobStates.delete(sermonId), 60_000); }
   })();
   return sermonId;
 }
 
 // ---------------------------------------------------------------- Today's Message
-export async function todaysMessage(): Promise<{ topicId: string; title: string; subject: string; message: string }> {
+export async function todaysMessage(job: JobCtl = { cancel: false }): Promise<{ topicId: string; title: string; subject: string; message: string }> {
   const { topicIds, titles } = recentTopicIds();
   const rank = (t: SermonTopic) => { const i = topicIds.indexOf(t.id); return i < 0 ? 1e6 + Math.random() : i; }; // never-used first, then least recently used
   const cands = [...TOPICS].sort((a, b) => rank(b) - rank(a)).slice(0, 4);
-  let pick = cands[0];
-  let title = pick.title, message = pick.message;
-  try {
-    const job = { cancel: false };
-    const raw = await ask(job, `Select the single most fitting theme for today's sermon from this list and phrase a fresh title and one-sentence central message for it. Avoid repeating these recent titles: ${titles.slice(0, 8).join("; ") || "none"}.\n${cands.map((t) => `${t.id}: ${t.title} - ${t.message}`).join("\n")}\nReply with JSON only: {"id":"","title":"","message":""}`, undefined, true);
-    const j = parseJson(raw, z.object({ id: z.string(), title: z.string().min(3).max(120), message: z.string().min(10).max(400) }));
-    const found = cands.find((t) => t.id === j?.id);
-    if (j && found) { pick = found; title = j.title; message = j.message; }
-  } catch { /* offline model unavailable: the rotation alone still gives variety */ }
+  // Rotation alone gives variety and costs no model time: least-recently-used topics first, random among the first few.
+  const pick = cands[Math.floor(Math.random() * Math.min(3, cands.length))];
+  const title = pick.title, message = pick.message;
   return { topicId: pick.id, title, subject: pick.subject, message };
 }
 
@@ -380,9 +406,10 @@ export function registerSermonRpc(): void {
     title: z.string().max(200).optional(), subject: z.string().trim().min(3).max(1000), message: z.string().max(600).optional(),
     scripture: z.enum(["both", "ot", "nt", "gospels", "psalms"]).optional(), extraRefs: z.string().max(400).optional(),
     minutes: z.number().int().min(5).max(120), voice: z.string(), speed: z.number().min(0.7).max(1.4), delivery: z.string().max(80), hymns: z.boolean(), closingPrayer: z.boolean(),
-    topicId: z.string().optional(), kind: z.enum(["sermon", "service"]).optional(),
+    topicId: z.string().optional(), kind: z.enum(["sermon", "service"]).optional(), auto: z.boolean().optional(),
     plan: z.array(z.object({ kind: z.string(), minutes: z.number().min(0.5).max(90), heading: z.string().optional(), hymnId: z.number().int().optional() })).max(30).optional(),
   }), (cfg) => generateSermon(cfg as SermonConfig));
+  rpc("pulpit.jobs", z.undefined(), () => [...jobStates.values()].filter((j) => jobs.has(j.sermonId)));
   rpc("pulpit.cancel", z.object({ id: z.number().int() }), ({ id }) => { const j = jobs.get(id); if (j) j.cancel = true; });
   rpc("pulpit.servicePlan", z.object({ minutes: z.number().int().min(10).max(120) }), ({ minutes }) => servicePlan(minutes));
 

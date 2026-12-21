@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { PageHeader, Tabs } from "@/components/ui";
-import { call } from "@/lib/rpc";
+import { call, useEvent } from "@/lib/rpc";
 import { engine, fmtTime, useEngine } from "@/lib/pulpit";
 import { Archive } from "@/features/pulpit/Archive";
 import { Church } from "@/features/pulpit/Church";
@@ -20,6 +20,9 @@ export default function VirtualPulpit() {
   const [church, setChurch] = useState<number | null>(null);
   const [openId, setOpenId] = useState<number | null>(null);
   const st = useEngine();
+  const [writing, setWriting] = useState<Record<string, boolean>>({});
+  useEffect(() => { void call<{ kind: string }[]>("pulpit.jobs").then((j) => setWriting(Object.fromEntries(j.map((x) => [x.kind, true])))).catch(() => {}); }, []);
+  useEvent("pulpit:progress", (d) => { if (d.state) setWriting((w) => ({ ...w, [d.state.kind]: d.stage !== "done" && d.stage !== "failed" })); });
   const reload = useCallback(() => { call<Status>("pulpit.status").then(setStatus).catch(() => setStatus(null)); }, []);
   useEffect(() => { reload(); }, [reload]);
   useEffect(() => () => engine.pause(), []);
@@ -33,7 +36,7 @@ export default function VirtualPulpit() {
         <Chip ok={!!status?.tts.engine}>Voice: {status?.tts.engine ? `${status.tts.voices.filter((v) => v.installed).length} voices` : "not installed"}</Chip>
         <Chip ok={(status?.bibleVerses ?? 0) > 1000}>Scripture: {status ? `${status.bibleVerses.toLocaleString()} verses` : "…"}</Chip>
       </div>
-      <Tabs tabs={[{ id: "pastor", label: "AI Pastor" }, { id: "service", label: "Sunday Service" }, { id: "hymns", label: "Hymn Studio" }, { id: "library", label: "Sermon Library" }, { id: "setup", label: "Voices & setup" }]} value={tab} onChange={(t) => { setTab(t); if (t === "library") setOpenId(null); }} />
+      <Tabs tabs={[{ id: "pastor", label: writing.sermon ? "AI Pastor ● writing" : "AI Pastor" }, { id: "service", label: writing.service ? "Sunday Service ● writing" : "Sunday Service" }, { id: "hymns", label: "Hymn Studio" }, { id: "library", label: "Sermon Library" }, { id: "setup", label: "Voices & setup" }]} value={tab} onChange={(t) => { setTab(t); if (t === "library") setOpenId(null); }} />
       {tab === "pastor" && <Pastor status={status} onEnter={enter} />}
       {tab === "service" && <Service status={status} onEnter={enter} />}
       {tab === "hymns" && <HymnStudio />}

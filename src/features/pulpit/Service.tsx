@@ -1,9 +1,9 @@
 "use client";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Button, ErrorNote, GlassPanel, inputCls, Spinner } from "@/components/ui";
+import { Button, ErrorNote, GlassPanel, inputCls } from "@/components/ui";
 import { SECTION_LABELS, TOPICS, type SectionKind, type SectionSpec } from "@shared/pulpit";
-import { call, useEvent } from "@/lib/rpc";
+import { call } from "@/lib/rpc";
 import type { Hymn } from "@/lib/pulpit";
 import { SermonView } from "./SermonView";
 import type { Status } from "./Pastor";
@@ -17,12 +17,11 @@ export function Service({ status, onEnter }: { status: Status | null; onEnter: (
   const [plan, setPlan] = useState<SectionSpec[]>([]);
   const [hymns, setHymns] = useState<Hymn[]>([]);
   const [jobId, setJobId] = useState<number | null>(null);
-  const [state, setState] = useState<{ pct: number; message: string; stage: string } | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => { void call<SectionSpec[]>("pulpit.servicePlan", { minutes }).then(setPlan); }, [minutes]);
   useEffect(() => { void call<Hymn[]>("hymn.list", {}).then(setHymns).catch(() => {}); }, []);
-  useEvent("pulpit:progress", (d) => { if (d.sermonId === jobId) setState({ pct: d.pct, message: d.message, stage: d.stage }); });
+  useEffect(() => { void call<{ sermonId: number; kind: string }[]>("pulpit.jobs").then((j) => { const m = j.find((x) => x.kind === "service"); if (m) setJobId(m.sermonId); }).catch(() => {}); }, []);
 
   const total = plan.reduce((a, s) => a + s.minutes, 0);
   const move = (i: number, d: number) => setPlan((p) => { const n = [...p]; const j = i + d; if (j < 0 || j >= n.length) return p; [n[i], n[j]] = [n[j], n[i]]; return n; });
@@ -31,11 +30,10 @@ export function Service({ status, onEnter }: { status: Status | null; onEnter: (
     try {
       const t = TOPICS.find((x) => x.id === topicId);
       const id = await call<number>("pulpit.generate", { kind: "service", title: title || t?.title, subject: subject || t?.subject || "A reflection on God's grace", message: t?.message, minutes, voice, speed: 1, delivery: "warm", hymns: true, closingPrayer: true, topicId: topicId || undefined, plan });
-      setJobId(id); setState({ pct: 1, message: "Starting…", stage: "research" });
+      setJobId(id);
     } catch (e) { setErr(e instanceof Error ? e.message : String(e)); }
   };
-  if (jobId && state?.stage === "done") return <SermonView id={jobId} onEnter={onEnter} onClose={() => { setJobId(null); setState(null); }} />;
-  const running = jobId && state && state.stage !== "failed";
+  if (jobId) return <SermonView id={jobId} onEnter={onEnter} onClose={() => setJobId(null)} onDeleted={() => setJobId(null)} />;
   return (
     <div className="space-y-4">
       <p className="rounded-md border border-bronze/40 bg-charcoal/60 px-3 py-2 text-sm text-parchment">Sunday Service is an <strong>AI-generated devotional service</strong>, prepared and read aloud on your computer. It is not a congregational gathering and not led by an ordained pastor; it is meant to complement, never replace, gathering with a real church.</p>
@@ -48,9 +46,8 @@ export function Service({ status, onEnter }: { status: Status | null; onEnter: (
           <label className="block"><span className="meta mb-1 block">Service length: {minutes} min</span><input type="range" min={20} max={90} step={5} value={minutes} onChange={(e) => setMinutes(Number(e.target.value))} className="w-full" /></label>
           <label className="block"><span className="meta mb-1 block">Pastor voice</span><select className={inputCls} value={voice} onChange={(e) => setVoice(e.target.value)}>{(status?.tts.voices ?? []).map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}</select></label>
           <ErrorNote error={err} />
-          {running ? <div className="space-y-2"><div className="h-1.5 overflow-hidden rounded bg-ivory/10"><div className="h-full bg-gold/80" style={{ width: `${state.pct}%` }} /></div><p className="flex items-center gap-2 text-sm text-gold"><Spinner />{state.message}</p></div>
-            : <Button variant="primary" disabled={!plan.length} onClick={() => void start()}>Prepare the service</Button>}
-          {state?.stage === "failed" && <p className="text-sm text-red-300">{state.message}</p>}
+          <Button variant="primary" disabled={!plan.length} onClick={() => void start()}>Prepare the service</Button>
+          <p className="text-xs text-ivory/50">Writing runs in the background; a 60-minute service takes a local model a long time, so try 20 to 30 minutes first. You can start listening once the first sections are voiced.</p>
         </GlassPanel>
         <GlassPanel className="p-5">
           <div className="mb-3 flex items-baseline justify-between"><h2 className="font-serif text-2xl text-ivory">Order of service</h2><span className="text-xs text-ivory/50">{Math.round(total)} min planned</span></div>
