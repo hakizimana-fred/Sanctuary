@@ -9,7 +9,7 @@ import { useDefaultTranslation } from "@/stores/app";
 import { LIBRARY_CATEGORIES } from "./library";
 import type { Verse } from "@shared/bible";
 
-export const CATEGORIES = [...LIBRARY_CATEGORIES, "Intercession"];
+export const CATEGORIES = [...LIBRARY_CATEGORIES, "Intercession", "Sermon prayers"];
 interface Prayer { id: number; category: string; title: string; body: string; scriptureRef: string | null; aiGenerated: boolean; updatedAt: string }
 
 export function Composer() {

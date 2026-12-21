@@ -17,6 +17,15 @@ export function SermonView({ id, onEnter, onClose, onDeleted }: { id: number; on
   const [note, setNote] = useState("");
   const [picker, setPicker] = useState<{ sectionId: number | null; afterIdx: number } | null>(null);
   const [open, setOpen] = useState<number | null>(null);
+  const [saved, setSaved] = useState<Record<number, boolean>>({});
+  /** Copies a prayer from the sermon into Prayer Studio → My prayers (needs the vault unlocked, like every prayer). */
+  const savePrayer = async (sec: { id: number; kind: string; heading: string; label: string; body: string }, title: string) => {
+    setErr(null);
+    try {
+      await call("prayer.save", { category: "Sermon prayers", title: `${title}: ${sec.label.toLowerCase()}`.slice(0, 200), body: sec.body.replace(/\[pause\]|\[beat\]/gi, "").trim(), aiGenerated: true });
+      setSaved((x) => ({ ...x, [sec.id]: true }));
+    } catch (e) { setErr(`${e instanceof Error ? e.message : String(e)} (Prayer Studio keeps prayers in the private vault: unlock it there, then try again.)`); }
+  };
 
   const load = useCallback(() => getSermon(id).then(setS, (e) => setErr(String(e.message ?? e))), [id]);
   useEffect(() => { void load(); void call<typeof voices>("pulpit.voices").then(setVoices).catch(() => {}); void call<Hymn[]>("hymn.list", {}).then(setHymns).catch(() => {}); }, [load]);
@@ -84,6 +93,7 @@ export function SermonView({ id, onEnter, onClose, onDeleted }: { id: number; on
                   {sec.needsSpeech && <span title={audio[sec.id]}>{audio[sec.id]?.startsWith("error") ? "voice error" : audio[sec.id] === "rendering" ? "rendering…" : sec.speechUrl ? `voiced ${Math.round(sec.speechMs / 1000)}s` : "not voiced"}</span>}
                   {sec.needsSpeech && <Button variant="ghost" title="Regenerate this section’s voice" onClick={() => void act(() => call("pulpit.audio.prepare", { sermonId: id, sectionId: sec.id, force: true, priority: true }))}><RefreshCw className="h-3.5 w-3.5" /></Button>}
                   {sec.kind === "hymn" && <><Button variant="ghost" title="Replace hymn" onClick={() => setPicker({ sectionId: sec.id, afterIdx: sec.idx })}><Replace className="h-3.5 w-3.5" /></Button><Button variant="ghost" title="Remove hymn" onClick={() => void act(() => call("pulpit.sermon.setHymn", { sectionId: sec.id, hymnId: null }))}><Trash2 className="h-3.5 w-3.5" /></Button></>}
+                  {["prayer", "closing_prayer", "benediction"].includes(sec.kind) && <Button variant="ghost" title="Save to Prayer Studio" onClick={() => void savePrayer(sec, s.title)}>{saved[sec.id] ? "Saved ✓" : "Save prayer"}</Button>}
                   <Button variant="ghost" title="Bookmark" onClick={() => void act(() => call("pulpit.note.add", { sermonId: id, sectionId: sec.id, kind: "bookmark", body: sec.heading || sec.label }))}><Bookmark className="h-3.5 w-3.5" /></Button>
                 </div>
               </div>
