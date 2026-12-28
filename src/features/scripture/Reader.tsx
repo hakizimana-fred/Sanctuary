@@ -60,6 +60,7 @@ export function Reader({ pos, setPos }: { pos: { book: number; chapter: number }
     }
     anns.reload();
   };
+  const [editNote, setEditNote] = useState<{ id: number; body: string } | null>(null);
   const saveNote = async () => {
     if (!selected.length || !note.trim()) return;
     await call("ann.set", { targetType: "verse", targetRef: vkey(pos.book, pos.chapter, selected[0].verse), kind: "note", body: note.trim() });
@@ -134,7 +135,7 @@ export function Reader({ pos, setPos }: { pos: { book: number; chapter: number }
             <div className="space-y-3">
               <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} placeholder={selected.length ? `Note on ${passageRef}…` : "Select a verse to attach a note"} className={inputCls} />
               <Button variant="primary" disabled={!selected.length || !note.trim()} onClick={saveNote}>Save note</Button>
-              <ul className="space-y-2">{anns.data?.filter((a) => a.kind === "note").map((a) => <li key={a.id} className="rounded border border-line/10 p-2 text-sm"><span className="font-mono text-[10px] text-bronze">v{a.targetRef.split(".")[2]}</span> {a.body}<button className="ml-2 text-[10px] text-ivory/40 hover:text-gold" onClick={async () => { await call("ann.delete", { id: a.id }); anns.reload(); }}>delete</button></li>)}</ul>
+              <ul className="space-y-2">{anns.data?.filter((a) => a.kind === "note").map((a) => <li key={a.id} className="rounded border border-line/10 p-2 text-sm"><span className="font-mono text-[10px] text-bronze">v{a.targetRef.split(".")[2]}</span> {editNote?.id === a.id ? (<><textarea autoFocus rows={3} value={editNote.body} onChange={(e) => setEditNote({ id: a.id, body: e.target.value })} className={`${inputCls} mt-1`} /><button className="mr-2 text-[10px] text-gold" onClick={async () => { if (editNote.body.trim()) await call("ann.update", { id: a.id, body: editNote.body.trim() }); setEditNote(null); anns.reload(); }}>save</button><button className="text-[10px] text-ivory/40 hover:text-gold" onClick={() => setEditNote(null)}>cancel</button></>) : (<>{a.body}<button className="ml-2 text-[10px] text-ivory/40 hover:text-gold" onClick={() => setEditNote({ id: a.id, body: a.body ?? "" })}>edit</button><button className="ml-2 text-[10px] text-ivory/40 hover:text-gold" onClick={async () => { await call("ann.delete", { id: a.id }); anns.reload(); }}>delete</button></>)}</li>)}</ul>
             </div>
           )}
         </div>

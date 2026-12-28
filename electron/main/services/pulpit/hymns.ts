@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { execFile } from "node:child_process";
+import { app } from "electron";
 import { z } from "zod";
 import { HYMNS, HYMN_COLLECTIONS, HYMN_LICENSE } from "../../../shared/hymns";
 import { VOICES } from "../../../shared/pulpit";
@@ -11,6 +12,9 @@ import { rpc } from "../../rpc";
 import { hymnDir, mediaUrl, pulpitDir } from "./tts";
 
 const db = () => openDatabase();
+/** Public-domain tunes (Open Hymnal Project MIDI) shipped as resources/hymn-midi/<slug>.mid; the renderer turns them into audio. */
+const tuneFile = (slug: string | null) => (slug && /^[a-z0-9-]+$/.test(slug) ? path.join(app.isPackaged ? path.join(process.resourcesPath, "resources") : path.resolve(__dirname, "../../resources"), "hymn-midi", `${slug}.mid`) : null);
+const hasTune = (slug: string | null) => { const f = tuneFile(slug); return !!f && fs.existsSync(f); };
 const AUDIO_EXT = ["mp3", "ogg", "oga", "opus", "wav", "flac", "m4a", "aac"];
 
 /** Idempotent: inserts missing bundled hymns/collections/voices, never overwrites a user's favorites, audio or edits. */
@@ -28,7 +32,7 @@ interface Row { id: number; slug: string | null; title: string; author: string; 
 export const hymnOut = (r: Row) => ({
   id: r.id, slug: r.slug, title: r.title, author: r.author, year: r.year, collection: r.collection_id, themes: r.themes, lyrics: r.lyrics, lyricsLicense: r.lyrics_license,
   audioUrl: r.audio_path && fs.existsSync(path.join(hymnDir(), r.audio_path)) ? mediaUrl(path.join("hymns", r.audio_path)) : null,
-  artist: r.artist, album: r.album, durationSec: r.duration_sec, audioLicense: r.audio_license, favorite: !!r.favorite, bundled: !!r.bundled,
+  artist: r.artist, album: r.album, durationSec: r.duration_sec, audioLicense: r.audio_license, favorite: !!r.favorite, bundled: !!r.bundled, hasTune: hasTune(r.slug),
 });
 export const hymnById = (id: number) => { const r = db().prepare("SELECT * FROM hymn WHERE id = ?").get(id) as Row | undefined; return r ? hymnOut(r) : null; };
 
@@ -70,6 +74,7 @@ export function registerHymnRpc(): void {
     if (a.q?.trim()) { where.push("(title LIKE ? OR lyrics LIKE ? OR author LIKE ? OR themes LIKE ? OR artist LIKE ?)"); const l = `%${a.q.trim()}%`; args.push(l, l, l, l, l); }
     return (db().prepare(`SELECT * FROM hymn ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY title`).all(...args) as Row[]).map(hymnOut);
   });
+  rpc("hymn.tune", z.object({ slug: z.string().max(80) }), ({ slug }) => { const f = tuneFile(slug); return f && fs.existsSync(f) ? fs.readFileSync(f).toString("base64") : null; });
   rpc("hymn.get", pid, ({ id }) => hymnById(id));
   rpc("hymn.import", z.undefined(), async () => {
     const files = await pickFiles("Import hymn recordings", AUDIO_EXT, true);

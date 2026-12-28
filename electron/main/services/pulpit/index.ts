@@ -26,7 +26,7 @@ const state = new Map<number, { total: number; done: number }>();
 function needsSpeech(sec: SecRow): { kind: string; body: string } | null {
   if (sec.kind === "hymn") {
     const h = sec.hymn_id ? hymnById(sec.hymn_id) : null;
-    if (!h || h.audioUrl) return null; // a real recording plays as-is
+    if (!h || h.audioUrl || h.hasTune) return null; // a recording or the bundled organ tune plays as-is
     return { kind: "hymn", body: `${h.title}${h.author ? `, by ${h.author}` : ""}.\n\n${h.lyrics.replace(/\n(?!\n)/g, " ")}` }; // fallback: spoken reading of the hymn text
   }
   return sec.body.trim() ? { kind: sec.kind, body: sec.body } : null;
@@ -197,6 +197,7 @@ export function registerPulpitRpc(): void {
 
   rpc("pulpit.note.add", z.object({ sermonId: z.number().int(), sectionId: z.number().int().nullable().default(null), kind: z.enum(["note", "bookmark"]).default("note"), body: z.string().max(10000).default("") }), (a) =>
     Number(db().prepare("INSERT INTO sermon_note (sermon_id, section_id, kind, body) VALUES (?,?,?,?)").run(a.sermonId, a.sectionId, a.kind, a.body).lastInsertRowid));
+  rpc("pulpit.note.update", z.object({ id: z.number().int(), body: z.string().max(10000) }), ({ id: nid, body }) => { db().prepare("UPDATE sermon_note SET body = ? WHERE id = ?").run(body, nid); });
   rpc("pulpit.note.delete", id, ({ id: nid }) => { db().prepare("DELETE FROM sermon_note WHERE id = ?").run(nid); });
 
   rpc("pulpit.played", z.object({ sermonId: z.number().int(), seconds: z.number().int().min(0).max(86400) }), ({ sermonId, seconds }) => { db().prepare("INSERT INTO playback_history (kind, sermon_id, seconds) VALUES ('sermon', ?, ?)").run(sermonId, seconds); });

@@ -156,6 +156,7 @@ export function registerScriptureRpc(): void {
     if (a.kind !== "note") db().prepare("DELETE FROM annotation WHERE target_type = ? AND target_ref = ? AND kind = ?").run(a.targetType, a.targetRef, a.kind);
     return Number(db().prepare("INSERT INTO annotation (target_type, target_ref, kind, color, body) VALUES (?,?,?,?,?)").run(a.targetType, a.targetRef, a.kind, a.color ?? null, a.body ?? null).lastInsertRowid);
   });
+  rpc("ann.update", z.object({ id: z.number().int(), body: z.string().max(20000) }), ({ id, body }) => { db().prepare("UPDATE annotation SET body = ? WHERE id = ? AND kind = 'note'").run(body, id); });
   rpc("ann.delete", z.object({ id: z.number().int() }), ({ id }) => { db().prepare("DELETE FROM annotation WHERE id = ?").run(id); });
 
   // Reading history & plans

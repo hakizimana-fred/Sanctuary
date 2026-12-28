@@ -3,6 +3,7 @@ import { BookOpen, Bookmark, Headphones, Maximize2, Minimize2, Pause, Play, Repe
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Passage } from "@/components/scripture/Passage";
 import { call } from "@/lib/rpc";
+import { setTunesEnabled, useTunesEnabled } from "@/lib/hymnTunes";
 import { engine, fmtTime, getSermon, useEngine, type Sermon } from "@/lib/pulpit";
 import { useSettings } from "@/stores/settings";
 
@@ -90,6 +91,7 @@ const STYLE = `@keyframes pulpitGlow{0%,100%{opacity:.78}50%{opacity:.95}}@keyfr
 export function Church({ sermonId, onExit }: { sermonId: number; onExit: () => void }) {
   const reduce = useSettings((s) => s.settings.reduceMotion);
   const st = useEngine();
+  const tunes = useTunesEnabled();
   const root = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"listen" | "study">("listen");
   const [ui, setUi] = useState(true);
@@ -150,7 +152,8 @@ export function Church({ sermonId, onExit }: { sermonId: number; onExit: () => v
             <>
               <h3 className="font-serif text-4xl text-gold drop-shadow">{hymn.title}</h3>
               <p className="mt-1 text-sm text-ivory/70">{[hymn.author, hymn.artist, hymn.album].filter(Boolean).join(" · ")}</p>
-              {!hymn.audioUrl && <p className="mt-2 text-xs text-ivory/50">No recording attached; the hymn text is being read aloud.</p>}
+              {!hymn.audioUrl && !hymn.hasTune && <p className="mt-2 text-xs text-ivory/50">No recording attached; the hymn text is being read aloud.</p>}
+              {hymn.hasTune && (!hymn.audioUrl || hymn.audioLicense.startsWith("Tune:")) && <p className="mt-2 text-xs text-ivory/50">Organ tune, public domain (Open Hymnal Project).</p>}
             </>
           ) : (
             <h3 className="font-serif text-3xl text-ivory/95 drop-shadow">{sec?.kind === "scripture" && sec.ref ? sec.ref : sec?.heading && sec.heading !== sec.label ? sec.heading : ""}</h3>
@@ -200,6 +203,7 @@ export function Church({ sermonId, onExit }: { sermonId: number; onExit: () => v
             <div className="flex items-center gap-3 text-xs text-ivory/70">
               <label className="flex items-center gap-1.5"><Volume2 className="h-4 w-4" /><input type="range" min={0} max={1} step={0.05} value={st.volume} onChange={(e) => engine.setVolume(Number(e.target.value))} aria-label="Voice volume" className="w-20" /></label>
               <label className="flex items-center gap-1.5" title="Hymn volume">♪<input type="range" min={0} max={1} step={0.05} value={st.musicVolume} onChange={(e) => engine.setMusicVolume(Number(e.target.value))} aria-label="Hymn volume" className="w-16" /></label>
+              <label className="flex items-center gap-1" title="Play the built-in public-domain organ tune for hymns without a recording"><input type="checkbox" checked={tunes} onChange={(e) => setTunesEnabled(e.target.checked)} />Organ tunes</label>
               <label className="flex items-center gap-1"><input type="checkbox" checked={st.skipMusic} onChange={(e) => engine.setSkipMusic(e.target.checked)} />Skip hymns</label>
             </div>
           </div>

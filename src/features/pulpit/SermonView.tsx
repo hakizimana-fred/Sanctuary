@@ -1,5 +1,5 @@
 "use client";
-import { Bookmark, Church as ChurchIcon, Download, Mic2, RefreshCw, Replace, Trash2, X } from "lucide-react";
+import { Bookmark, Check, Church as ChurchIcon, Download, Mic2, Pencil, RefreshCw, Replace, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Button, ErrorNote, GlassPanel, inputCls, Spinner } from "@/components/ui";
 import { call, useEvent } from "@/lib/rpc";
@@ -15,6 +15,7 @@ export function SermonView({ id, onEnter, onClose, onDeleted }: { id: number; on
   const [audio, setAudio] = useState<Record<number, string>>({});
   const [prog, setProg] = useState<{ done: number; total: number } | null>(null);
   const [note, setNote] = useState("");
+  const [editing, setEditing] = useState<{ id: number; body: string } | null>(null);
   const [picker, setPicker] = useState<{ sectionId: number | null; afterIdx: number } | null>(null);
   const [open, setOpen] = useState<number | null>(null);
   const [saved, setSaved] = useState<Record<number, boolean>>({});
@@ -133,7 +134,15 @@ export function SermonView({ id, onEnter, onClose, onDeleted }: { id: number; on
           {!!s.questions.length && <GlassPanel className="p-4"><p className="meta mb-2">Reflection questions</p><ul className="list-disc space-y-1 pl-4 text-sm text-ivory/80">{s.questions.map((k, i) => <li key={i}>{k}</li>)}</ul></GlassPanel>}
           <GlassPanel className="p-4">
             <p className="meta mb-2">My notes & bookmarks</p>
-            <ul className="mb-2 space-y-1 text-sm text-ivory/80">{s.notes.map((n) => <li key={n.id} className="flex items-start justify-between gap-2"><span>{n.kind === "bookmark" ? "🔖 " : ""}{n.body}</span><button aria-label="Delete note" className="text-ivory/40 hover:text-red-300" onClick={() => void act(() => call("pulpit.note.delete", { id: n.id }))}><X className="h-3 w-3" /></button></li>)}{!s.notes.length && <li className="text-xs text-ivory/45">Nothing yet.</li>}</ul>
+            <ul className="mb-2 space-y-1 text-sm text-ivory/80">{s.notes.map((n) => <li key={n.id} className="flex items-start justify-between gap-2">{editing?.id === n.id ? (<>
+              <textarea autoFocus className={`${inputCls} h-16 flex-1`} value={editing.body} onChange={(e) => setEditing({ id: n.id, body: e.target.value })} />
+              <button aria-label="Save changes" className="text-ivory/60 hover:text-gold" onClick={() => void act(async () => { await call("pulpit.note.update", { id: n.id, body: editing.body }); setEditing(null); })}><Check className="h-3.5 w-3.5" /></button>
+              <button aria-label="Cancel edit" className="text-ivory/40 hover:text-ivory" onClick={() => setEditing(null)}><X className="h-3 w-3" /></button>
+            </>) : (<>
+              <span className="flex-1">{n.kind === "bookmark" ? "🔖 " : ""}{n.body}</span>
+              <button aria-label="Edit note" className="text-ivory/40 hover:text-gold" onClick={() => setEditing({ id: n.id, body: n.body })}><Pencil className="h-3 w-3" /></button>
+              <button aria-label="Delete note" className="text-ivory/40 hover:text-red-300" onClick={() => void act(() => call("pulpit.note.delete", { id: n.id }))}><X className="h-3 w-3" /></button>
+            </>)}</li>)}{!s.notes.length && <li className="text-xs text-ivory/45">Nothing yet.</li>}</ul>
             <textarea className={`${inputCls} h-20`} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Write a note about this sermon…" />
             <Button className="mt-2" disabled={!note.trim()} onClick={() => void act(async () => { await call("pulpit.note.add", { sermonId: id, body: note }); setNote(""); })}>Save note</Button>
           </GlassPanel>

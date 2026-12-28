@@ -1,8 +1,9 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import { onTunesChange, tunesEnabled, withTune } from "./hymnTunes";
 import { call } from "./rpc";
 
-export interface Hymn { id: number; slug: string | null; title: string; author: string; year: number | null; collection: string | null; themes: string; lyrics: string; lyricsLicense: string; audioUrl: string | null; artist: string; album: string; durationSec: number; audioLicense: string; favorite: boolean; bundled: boolean }
+export interface Hymn { id: number; slug: string | null; title: string; author: string; year: number | null; collection: string | null; themes: string; lyrics: string; lyricsLicense: string; audioUrl: string | null; artist: string; album: string; durationSec: number; audioLicense: string; favorite: boolean; bundled: boolean; hasTune?: boolean }
 export interface Section { id: number; idx: number; kind: string; label: string; heading: string; body: string; ref: string | null; hymn: Hymn | null; speechUrl: string | null; speechMs: number; needsSpeech: boolean }
 export interface Voice { id: string; name: string; gender: string; description: string; installed: boolean }
 export interface Note { id: number; sectionId: number | null; kind: string; body: string; at: string }
@@ -54,14 +55,26 @@ class Engine {
       if (e.state === "ready" || e.state === "skip") void this.refresh();
     });
     window.addEventListener("beforeunload", () => this.report());
+    onTunesChange(() => { const s = this.s.sermon; if (s) { this.recompute(s); this.prefetchTunes(s); } });
   }
   private get el() { return this.els[this.cur]; }
   subscribe = (l: () => void) => { this.listeners.add(l); return () => { this.listeners.delete(l); }; };
   getSnapshot = () => this.s;
   private patch(p: Partial<EngineState>) { this.s = { ...this.s, ...p }; this.listeners.forEach((l) => l()); }
 
-  private itemUrl(sec: Section) { return sec.kind === "hymn" && sec.hymn?.audioUrl ? sec.hymn.audioUrl : sec.speechUrl; }
-  private itemMs(sec: Section) { return sec.kind === "hymn" && sec.hymn?.audioUrl ? (sec.hymn.durationSec || 240) * 1000 : sec.speechMs || (sec.kind === "hymn" ? 240000 : (sec.body.split(/\s+/).length / 150) * 60000); }
+  /** Hymn tunes are rendered lazily (never blocking a sermon from opening) and remembered here by hymn id. */
+  private tunes = new Map<number, Hymn>();
+  private hymnOf(sec: Section) { const h = sec.hymn; return h ? (tunesEnabled() && this.tunes.get(h.id)) || h : null; }
+  private prefetchTunes(sermon: Sermon) {
+    void (async () => {
+      for (const sec of sermon.sections) {
+        const h = sec.hymn; if (!h || h.audioUrl || !h.hasTune || this.tunes.has(h.id) || !tunesEnabled()) continue;
+        const r = await withTune(h); if (r.audioUrl) { this.tunes.set(h.id, r); if (this.s.sermon?.id === sermon.id) this.recompute(this.s.sermon); }
+      }
+    })();
+  }
+  private itemUrl(sec: Section) { return sec.kind === "hymn" && this.hymnOf(sec)?.audioUrl ? this.hymnOf(sec)!.audioUrl : sec.speechUrl; }
+  private itemMs(sec: Section) { return sec.kind === "hymn" && this.hymnOf(sec)?.audioUrl ? (this.hymnOf(sec)!.durationSec || 240) * 1000 : sec.speechMs || (sec.kind === "hymn" ? 240000 : (sec.body.split(/\s+/).length / 150) * 60000); }
   private skipped(sec: Section) { return sec.kind === "hymn" && this.s.skipMusic; }
   private recompute(sermon: Sermon) {
     this.durations = sermon.sections.map((x) => (this.skipped(x) ? 0 : this.itemMs(x) / 1000));
@@ -74,6 +87,7 @@ class Engine {
     this.patch({ sermon, index: startIndex, playing: false, waiting: false, error: null, position: 0, duration: 0, elapsed: 0, sessionSeconds: 0 });
     this.recompute(sermon);
     this.prepare();
+    this.prefetchTunes(sermon);
   }
   /** Asks main to render any missing speech, front-loading the section about to be played. */
   prepare(priorityIdx = this.s.index, force = false) {
@@ -85,7 +99,7 @@ class Engine {
   async refresh() {
     const s = this.s.sermon; if (!s) return;
     const fresh = await getSermon(s.id).catch(() => null); if (!fresh) return;
-    this.patch({ sermon: fresh }); this.recompute(fresh);
+    this.patch({ sermon: fresh }); this.recompute(fresh); this.prefetchTunes(fresh);
     if (this.s.waiting && this.s.playing) void this.startItem(this.s.index, false);
   }
 
@@ -115,6 +129,11 @@ class Engine {
   private async startItem(i: number, fade: boolean) {
     const s = this.s.sermon; if (!s) return;
     const sec = s.sections[i];
+    if (sec?.kind === "hymn" && sec.hymn?.hasTune && tunesEnabled() && !sec.hymn.audioUrl && !this.tunes.has(sec.hymn.id) && !this.skipped(sec)) { // tune still rendering: wait for just this one
+      this.patch({ index: i, waiting: true, error: null });
+      const r = await withTune(sec.hymn); if (r.audioUrl) this.tunes.set(sec.hymn.id, r);
+      if (this.s.index !== i || !this.s.playing) return;
+    }
     if (!sec) { if (s.status === "writing") this.patch({ index: i, waiting: true, error: null }); else this.finish(); return; }
     if (this.skipped(sec) || (!sec.needsSpeech && !this.itemUrl(sec))) { await this.advance(1, false); return; }
     const url = this.itemUrl(sec);
