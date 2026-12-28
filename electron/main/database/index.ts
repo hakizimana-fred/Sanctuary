@@ -12,8 +12,10 @@ import m0004 from "./migrations/0004_sanctum_prayer.sql";
 import m0005 from "./migrations/0005_library_notes.sql";
 import m0006 from "./migrations/0006_bundled_content.sql";
 import m0007 from "./migrations/0007_pulpit.sql";
+import m0008 from "./migrations/0008_unseen.sql";
+import m0009 from "./migrations/0009_unseen_journey.sql";
 const MIGRATIONS: { version: number; sql: string }[] = [
-  { version: 1, sql: m0001 }, { version: 2, sql: m0002 }, { version: 3, sql: m0003 }, { version: 4, sql: m0004 }, { version: 5, sql: m0005 }, { version: 6, sql: m0006 }, { version: 7, sql: m0007 },
+  { version: 1, sql: m0001 }, { version: 2, sql: m0002 }, { version: 3, sql: m0003 }, { version: 4, sql: m0004 }, { version: 5, sql: m0005 }, { version: 6, sql: m0006 }, { version: 7, sql: m0007 }, { version: 8, sql: m0008 }, { version: 9, sql: m0009 },
 ];
 
 let db: Database.Database | null = null;

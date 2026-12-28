@@ -57,6 +57,7 @@ const SEALED_COLUMNS: [string, string[]][] = [
   ["urge_session", ["identified", "action_taken", "reflection"]], ["milestone", ["title", "note"]],
   ["support_contact", ["name", "detail"]], ["journal_entry", ["title", "body", "tags"]],
   ["prayer", ["title", "body"]], ["prayer_list", ["name"]], ["prayer_list_item", ["text"]], ["prayer_session", ["notes"]],
+  ["unseen_reflection", ["body"]], ["unseen_collection", ["name"]], ["unseen_journey", ["commitment"]],
 ];
 
 function sealExisting(): void {

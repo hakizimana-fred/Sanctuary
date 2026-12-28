@@ -72,3 +72,13 @@ body { @apply bg-obsidian text-ivory font-sans antialiased; overflow: hidden; }
 .md a { @apply text-gold underline; }
 .md table { @apply my-2 w-full text-xs; } .md th, .md td { @apply border border-line/15 px-2 py-1; }
 mark, .hl { background: rgb(var(--gold) / 0.28); color: inherit; border-radius: 2px; }
+
+/* THE UNSEEN: an ancient-library identity built from the existing tokens (so light and dark both work). */
+.unseen { position: relative; }
+.unseen::before {
+  content: ""; pointer-events: none; position: fixed; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse 70% 40% at 50% 0%, rgb(var(--gold) / 0.07), transparent 70%);
+}
+.unseen-rule { height: 1px; border: 0; background: linear-gradient(90deg, transparent, rgb(var(--gold) / 0.45), transparent); }
+.manuscript { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; line-height: 1.85; color: rgb(var(--parchment)); }
+.manuscript-orig { font-family: "Cormorant Garamond", "SBL Greek", "SBL Hebrew", "Noto Serif Hebrew", "Noto Serif", Georgia, serif; font-size: 1.6rem; line-height: 2; }
